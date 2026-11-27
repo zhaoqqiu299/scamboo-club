@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scamboo Club</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Explore a 3D neon club, meet six scammer characters, and sit down to play Scamboo!, the card game that teaches you to spot scams by thinking like a scammer. English and 中文.">
+<meta name="theme-color" content="#0b0714">
+<meta name="robots" content="noai, noimageai">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='62' r='54' fill='%2317141C'/%3E%3Ccircle cx='60' cy='62' r='46' fill='none' stroke='%23FF3EA5' stroke-width='8'/%3E%3Cpath d='M38 56l17 6-3 6c-6 .6-11-3-14-12zM82 56l-17 6 3 6c6 .6 11-3 14-12z' fill='%23FFE135'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/club.css">
+<script type="importmap">{ "imports": { "three": "./js/vendor/three/build/three.module.min.js", "three/addons/": "./js/vendor/three/addons/" } }</script>
+</head>
+<body>
+<canvas id="club" aria-hidden="true"></canvas>
+<div id="bubbles" hidden></div>
+<div id="hover-label" hidden></div>
+<div id="ui"><p style="padding:1rem">Loading the Scamboo Club…</p></div>
+<div id="sr-polite" class="vh" aria-live="polite" aria-atomic="true"></div>
+<div id="sr-assertive" class="vh" aria-live="assertive" aria-atomic="true"></div>
+<noscript><p style="padding:1rem">The Scamboo Club needs JavaScript. Please turn it on in your browser settings.</p></noscript>
+<script src="js/vendor/preact.umd.js"></script>
+<script src="js/vendor/hooks.umd.js"></script>
+<script src="js/vendor/htm.umd.js"></script>
+<script>window.SB = window.SB || {}; window.SB.BUILD = 'web';</script>
+<script src="js/core/data.js"></script>
+<script src="js/core/engine.js"></script>
+<script src="js/core/bots.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/i18n-club.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/services.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/club/content.js"></script>
+<script src="js/ui/base.js"></script>
+<script src="js/game/table.js"></script>
+<script src="js/club/ui.js"></script>
+<script src="js/app.js"></script>
+<script>SB.app.boot();</script>
+<script type="module" src="js/club/scene.js"></script>
+</body>
+</html>

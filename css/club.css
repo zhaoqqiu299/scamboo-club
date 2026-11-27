@@ -188,7 +188,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 :root[data-contrast="high"] .callout, :root[data-contrast="high"] .item, :root[data-contrast="high"] .stat { border: 2px solid #fff; background: #000; }
 .npc-head { display: flex; flex-wrap: wrap; gap: .9rem; align-items: center; }
 .npc-head > div { min-width: 0; flex: 1 1 10rem; }
-.npc-head img { width: 6.5rem; height: 6.5rem; border-radius: 18px; border: 3px solid var(--c); box-shadow: 0 0 20px var(--c); object-fit: cover; flex: none; }
+.npc-head > img { width: 6.5rem; height: 6.5rem; border-radius: 18px; border: 3px solid var(--c); box-shadow: 0 0 20px var(--c); object-fit: cover; flex: none; }
 .quote { background: #fffdf8; color: #17111f; border-radius: 16px 16px 16px 4px; padding: .5rem .8rem; font-weight: 700; }
 .reg-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: .6rem; }
 .reg { display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; padding: .7rem .5rem; border-radius: var(--r); border: 2px solid var(--line); background: var(--glass-3); cursor: pointer; color: var(--ink); }
@@ -418,12 +418,12 @@ button.tok:hover:not([disabled]) { border-color: var(--line-2); transform: trans
 .stamp--blocked { color: var(--cyan-ink); }
 .stamp--scammed { color: var(--gold); }
 .out-hero { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
-.out-hero img { width: 7rem; height: 7rem; border-radius: 18px; background: #fbf7ea; border: 3px solid var(--gold); }
+.out-hero > img { width: 7rem; height: 7rem; border-radius: 18px; background: #fbf7ea; border: 3px solid var(--gold); }
 /* detail card (inspect) */
 .detail { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 1rem; align-items: start; }
 @media (max-width: 560px) { .detail { grid-template-columns: minmax(0, 1fr); } }
 .g-wrap h1 { overflow-wrap: anywhere; }
-.detail img { width: 100%; border-radius: 18px; background: #fbf7ea; border: 3px solid var(--gold); }
+.detail > img { width: 100%; border-radius: 18px; background: #fbf7ea; border: 3px solid var(--gold); }
 .over { display: flex; flex-direction: column; gap: 1rem; }
 .podium { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .7rem; }
 .podium .seat { flex-direction: column; text-align: center; }

@@ -11,6 +11,7 @@
     'CAST. (2024). Universal Design for Learning Guidelines version 3.0. https://udlguidelines.cast.org',
     'Chi, M. T. H., de Leeuw, N., Chiu, M.-H., & LaVancher, C. (1994). Eliciting self-explanations improves understanding. Cognitive Science, 18(3), 439–477.',
     'Cialdini, R. B. (2021). Influence, new and expanded: The psychology of persuasion. Harper Business.',
+    'Collins, A., Brown, J. S., & Newman, S. E. (1989). Cognitive apprenticeship: Teaching the crafts of reading, writing, and mathematics. In L. B. Resnick (Ed.), Knowing, learning, and instruction: Essays in honor of Robert Glaser (pp. 453–494). Lawrence Erlbaum Associates.',
     'Czaja, S. J., Boot, W. R., Charness, N., & Rogers, W. A. (2019). Designing for older adults: Principles and creative human factors approaches (3rd ed.). CRC Press.',
     'Federal Bureau of Investigation, Internet Crime Complaint Center. (2026). 2025 Internet Crime Report.',
     'Federal Trade Commission. (2026). Protecting older consumers 2025–2026: A report of the Federal Trade Commission.',
@@ -20,11 +21,11 @@
     'McGuire, W. J. (1964). Inducing resistance to persuasion: Some contemporary approaches. Advances in Experimental Social Psychology, 1, 191–229.',
     'Rello, L., & Baeza-Yates, R. (2013). Good fonts for dyslexia. Proceedings of the 15th International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS ’13).',
     'Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science, 17(3), 249–255.',
-    'Ryan, R. M., & Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. American Psychologist, 55(1), 68–78.',
     'Roozenbeek, J., & van der Linden, S. (2019). Fake news game confers psychological resistance against online misinformation. Palgrave Communications, 5, 65.',
+    'Ryan, R. M., & Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. American Psychologist, 55(1), 68–78.',
     'Stajano, F., & Wilson, P. (2011). Understanding scam victims: Seven principles for systems security. Communications of the ACM, 54(3), 70–75.',
-    'W3C. (2023). Web Content Accessibility Guidelines (WCAG) 2.2. https://www.w3.org/TR/WCAG22/',
     'Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. Cognitive Science, 12(2), 257–285.',
+    'W3C. (2023). Web Content Accessibility Guidelines (WCAG) 2.2. https://www.w3.org/TR/WCAG22/',
     'Wery, J. J., & Diliberto, J. A. (2017). The effect of a specialized dyslexia font, OpenDyslexic, on reading rate and accuracy. Annals of Dyslexia, 67(2), 114–127.'
   ];
 
@@ -72,7 +73,8 @@
         { list: [
           'One object, one idea. Each glowing object holds one part of the game: the neon sign (what it is), the glass case (the 10 tricks), the evidence board (the victims), the vault (the defenses), the TV (why it matters), the rulebook and the designer’s notebook.',
           'Social presence. Six scammer characters wander the club and talk in their own voice (“This is serious. You need to cooperate immediately.”). Visitors meet the personas before they meet them at the table, and choose who to invite.',
-          'Learning by doing, even before the game. The ringing phone plays a short scam call; each trick lights up as it is used, and the visitor chooses how to respond.',
+          'Learning by doing, even before the game. The ringing phone plays a short scam call: the caller speaks every line out loud, each trick lights up as it is used, and the visitor chooses how to respond.',
+          'Thinking out loud. Before a regular acts, they pause and say their reasoning (“Lonely Lizard falls for Flattery. After this I still need one more.”), then what they do, then their pitch, each in their own voice. This makes the scammer’s plan visible, the way an expert models a strategy in a cognitive apprenticeship (Collins et al., 1989).',
           'Choice and autonomy. Visitors explore in any order and decide when to sit down, which supports intrinsic motivation (Ryan & Deci, 2000).',
           'A plain path for everyone. Every object is also in the menu, the menu works without 3D, and a simple version opens automatically when a device cannot show 3D.',
           'Play where you sit. There is no separate game screen: you sit down and the game is dealt onto the club’s table, using the Center Mat and Player Mat from the print edition redrawn in the club’s style. Chips fly to whoever takes them and victim cards slide to whoever scams them, so the rules are seen, not only read.',
@@ -171,7 +173,8 @@
         { list: [
           '一件物品，一个理念。每件发光的物品承载游戏的一部分：霓虹招牌（这是什么）、玻璃柜（10种骗术）、线索板（受害者）、保险柜（防骗方法）、电视（为什么重要）、规则书和设计笔记。',
           '社交临场感。六位骗子角色在俱乐部里走动，用自己的口吻说话（“事态严重，请立即配合。”）。访客先在房间里认识这些人设，再在牌桌上与他们交手，并自己决定邀请谁。',
-          '开玩之前就动手学。响铃的电话会播放一段简短的诈骗来电，每用到一种骗术就亮起来，访客自己选择如何应对。',
+          '开玩之前就动手学。响铃的电话会播放一段简短的诈骗来电：来电者会把每一句话都说出来，每用到一种骗术就亮起来，访客自己选择如何应对。',
+          '把想法说出来。常客行动之前会停一下，说出自己的思路（“寂寞蜥蜴会被花言巧语骗到。拿完还差一枚。”），再说要做什么，最后念出骗局台词，每个人都有自己的声音。这让骗子的计划看得见，就像认知学徒制中专家示范策略一样（Collins et al., 1989）。',
           '选择与自主。访客可以按任意顺序探索，自己决定何时坐下，这有助于激发内在动机（Ryan & Deci, 2000）。',
           '人人都有简单通道。每件物品也都在菜单里，菜单不依赖3D；设备无法显示3D时会自动打开简易版。',
           '坐下就开玩。没有单独的游戏界面：一坐下，牌就发在俱乐部的牌桌上，用的是打印版里的中央桌垫和玩家垫，并按俱乐部的风格重新绘制。筹码会飞到拿走它的人面前，受害者卡会滑到骗到他的人那里，规则看得见，而不只是读出来。',

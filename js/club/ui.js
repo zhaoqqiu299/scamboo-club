@@ -123,7 +123,12 @@
   function Call() {
     var a = A(), s = a.state, call = C.CALL;
     var lang = SB.i18n.lang();
-    function next() { var n = s.callStep + 1; a.set({ callStep: n }); var ln = call.lines[n - 1]; if (ln && SB.app.settings().autoRead) SB.services.speech.speak(ln.text[lang] || ln.text.en); if (SB.sound) SB.sound.sfx('tick'); }
+    var sp = SB.services.speech, talk = a.voicesOn();
+    function sayLine(ln) { if (ln) sp.speakAs('officer-whang', L(ln.text)); }
+    // every new line of the call is spoken by the caller as it appears
+    function next() { var n = s.callStep + 1; a.set({ callStep: n }); if (a.voicesOn()) sayLine(call.lines[n - 1]); if (SB.sound) SB.sound.sfx('tick'); }
+    function toggleVoice() { var on = !a.voicesOn(); a.updateSettings({ talk: on }); if (on) sayLine(call.lines[s.callStep - 1]); else sp.stop(); }
+    function choose(i, c) { a.set({ callChoice: i }); SB.sound && SB.sound.sfx(c.good ? 'block' : 'scam'); if (a.voicesOn()) sp.speak(L(c.reply)); }
     if (s.callDeclined) return html`<${U.Fragment}><p class="callout callout--good">${t('club.call.declined')}</p>
       <button type="button" class="btn" onClick=${function () { a.set({ callDeclined: false, callStep: 0 }); }}>${t('club.call.again')}</button><//>`;
     if (!s.callStep) return html`<${U.Fragment}>
@@ -133,7 +138,7 @@
         <strong>${L(call.caller)}</strong>
         <div class="row" style="justify-content:center">
           <button type="button" class="btn btn--cyan btn--lg" onClick=${next}><${U.Icon} name="call" />${t('club.call.answer')}</button>
-          <button type="button" class="btn btn--pink btn--lg" onClick=${function () { a.set({ callDeclined: true }); }}><${U.Icon} name="x" />${t('club.call.decline')}</button>
+          <button type="button" class="btn btn--pink btn--lg" onClick=${function () { sp.stop(); a.set({ callDeclined: true }); }}><${U.Icon} name="x" />${t('club.call.decline')}</button>
         </div>
       </div>
     <//>`;
@@ -142,18 +147,21 @@
     var used = {}; shown.forEach(function (ln) { ln.tactics.forEach(function (k) { used[k] = true; }); });
     return html`<${U.Fragment}>
       <div class="call__screen">
-        <div class="call__who"><img src=${sc('officer-whang')} alt="" width="262" height="262" /><strong>${L(call.caller)}</strong></div>
+        <div class="call__who"><img src=${sc('officer-whang')} alt="" width="262" height="262" /><strong>${L(call.caller)}</strong>
+          <button type="button" class="icon-btn call__voice" aria-pressed=${talk ? 'true' : 'false'} aria-label=${t('club.call.voice')} title=${t('club.call.voice')} onClick=${toggleVoice}><${U.Icon} name=${talk ? 'speaker' : 'mute'} /></button></div>
         <div class="stack-sm" aria-live="polite">${shown.map(function (ln) {
-          return html`<div class="call__line"><p>${L(ln.text)}</p><div class="call__tags">${ln.tactics.map(function (k) { return html`<${U.Chip} id=${k} size="sm" />`; })}</div></div>`;
+          return html`<div class="call__line"><div class="call__say"><p>${L(ln.text)}</p>
+            <button type="button" class="icon-btn icon-btn--sm" aria-label=${t('club.call.replay') + ': ' + L(ln.text)} onClick=${function () { sayLine(ln); }}><${U.Icon} name="speaker" /></button></div>
+            <div class="call__tags">${ln.tactics.map(function (k) { return html`<${U.Chip} id=${k} size="sm" />`; })}</div></div>`;
         })}</div>
       </div>
       ${!done ? html`<button type="button" class="btn btn--cyan" onClick=${next}><${U.Icon} name="next" />${t('club.call.next')}</button>` : null}
       ${done ? html`<div class="stack-sm">
         <p><strong>${L(call.question)}</strong></p>
-        ${s.callChoice == null ? call.choices.map(function (c, i) { return html`<button type="button" class="opt" onClick=${function () { a.set({ callChoice: i }); SB.sound && SB.sound.sfx(c.good ? 'block' : 'scam'); }}>${L(c.label)}</button>`; })
+        ${s.callChoice == null ? call.choices.map(function (c, i) { return html`<button type="button" class="opt" onClick=${function () { choose(i, c); }}>${L(c.label)}</button>`; })
           : html`<p class=${'callout ' + (call.choices[s.callChoice].good ? 'callout--good' : 'callout--bad')} role="status">${L(call.choices[s.callChoice].reply)}</p>
                  <p class="muted">${L(call.defense)}</p>
-                 <div class="row"><button type="button" class="btn" onClick=${function () { a.set({ callStep: 0, callChoice: null }); }}>${t('club.call.again')}</button></div>`}
+                 <div class="row"><button type="button" class="btn" onClick=${function () { sp.stop(); a.set({ callStep: 0, callChoice: null }); }}>${t('club.call.again')}</button></div>`}
       </div>` : null}
       <p class="muted" style="font-size:var(--t-sm)">${t('club.call.tricks')}:</p><${U.ChipList} ids=${D.TACTIC_IDS.filter(function (k) { return used[k]; })} size="sm" />
     <//>`;
@@ -365,6 +373,7 @@
         </div>
         <${U.Seg} name="s-font" stack=${true} legend=${t('set.font')} value=${s.font} options=${[{ value: 'atkinson', label: t('set.fontAtkinson') }, { value: 'lexend', label: t('set.fontLexend') }, { value: 'opendyslexic', label: t('set.fontDyslexic') }, { value: 'system', label: t('set.fontSystem') }]} onChange=${function (v) { up({ font: v }); }} />
         ${sp.supported ? html`<div><${U.Switch} id="s-voice" label=${t('set.voice')} help=${t('comfort.voiceDesc')} checked=${!!s.autoRead} onChange=${function (v) { up({ autoRead: v }); }} />
+          <${U.Switch} id="s-talk" label=${t('set.talk')} help=${t('set.talkHelp')} checked=${a.voicesOn()} onChange=${function (v) { up({ talk: v }); }} />
           <div style="margin-top:.7rem"><${VoicePicker} /></div>
           <div style="margin-top:.7rem"><${U.Seg} name="s-rate" legend=${t('set.rate')} value=${s.rate} options=${[{ value: 0.8, label: t('set.rateSlow') }, { value: 0.95, label: t('set.rateNormal') }]} onChange=${function (v) { up({ rate: v }); }} /></div></div>` : html`<p class="callout">${t('set.noVoice')}</p>`}
         <${U.Seg} name="s-pace" legend=${t('set.pace')} value=${s.pace} options=${[{ value: 'step', label: t('set.paceStep') }, { value: 'slow', label: t('set.paceSlow') }, { value: 'normal', label: t('set.paceNormal') }, { value: 'fast', label: t('set.paceFast') }]} onChange=${function (v) { up({ pace: v }); }} />

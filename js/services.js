@@ -35,7 +35,7 @@
     textScale: 1, theme: 'system', contrast: 'normal', font: 'atkinson', spacing: 'normal',
     autoRead: false, rate: 0.95, motion: 'system', pace: 'normal', coach: true,
     realLife: 'first', defensePrompt: 'always', sound: false, comfortDone: false,
-    voiceEn: '', voiceZh: '', tableView: ''
+    voiceEn: '', voiceZh: '', tableView: '', talk: null
   };
   var hostTheme = null; // a theme the host page may already have set on <html>
 
@@ -126,18 +126,41 @@
       var lang = opts.lang || s.lang;
       if (opts.interrupt !== false) synth.cancel();
       var parts = speech.tidy(text, lang).match(/[^.!?。！？;；]+[.!?。！？;；]*["”’」]?\s*/g) || [text];
-      var v = speech.voice(lang), natural = v && /natural|neural|premium|enhanced|google/i.test(v.name);
+      var v = opts.voice || speech.voice(lang), natural = v && /natural|neural|premium|enhanced|google/i.test(v.name);
       parts = parts.map(function (p) { return p.trim(); }).filter(Boolean);
+      var done = false, finish = function () { if (done) return; done = true; speech.speaking = false; speech._emit(); if (opts.onDone) opts.onDone(); };
+      if (!parts.length) { finish(); return; }
       parts.forEach(function (p, i) {
         var u = new root.SpeechSynthesisUtterance(p);
         u.lang = v ? v.lang : (lang === 'zh' ? 'zh-CN' : 'en-US');
         // natural voices sound best near their own pace; older voices a little slower and warmer
-        u.rate = (s.rate || 0.95) * (natural ? 1.0 : 0.94); u.pitch = natural ? 1 : 0.96; u.volume = 1;
+        u.rate = Math.max(0.6, Math.min(1.6, (s.rate || 0.95) * (natural ? 1.0 : 0.94) * (opts.rate || 1)));
+        u.pitch = Math.max(0.5, Math.min(1.6, (natural ? 1 : 0.96) * (opts.pitch || 1))); u.volume = 1;
         if (v) u.voice = v;
         if (i === 0) u.onstart = function () { speech.speaking = true; speech._emit(); };
-        if (i === parts.length - 1) u.onend = u.onerror = function () { speech.speaking = false; speech._emit(); };
+        if (i === parts.length - 1) u.onend = u.onerror = finish;
         synth.speak(u);
       });
+    },
+    /* Each regular has a voice of their own: a different one of the device's best voices
+       when there are several, and their own pitch and pace. */
+    PROFILES: {
+      'officer-whang': { slot: 1, pitch: 0.82, rate: 0.95 }, 'confidence-man': { slot: 1, pitch: 0.72, rate: 0.9 },
+      'perfect-lover-alex': { slot: 0, pitch: 1.22, rate: 0.97 }, 'scamboo': { slot: 2, pitch: 1.12, rate: 1.12 },
+      'yahooze': { slot: 3, pitch: 1.02, rate: 1.07 }, 'sagi-sushi': { slot: 2, pitch: 0.92, rate: 0.88 }
+    },
+    voiceFor: function (who, lang) {
+      var list = speech.voices(lang); if (!list.length) return null;
+      var best = speech.score(list[0], lang);
+      var good = list.filter(function (v) { return speech.score(v, lang) >= best - 35; }).slice(0, 4);
+      var pr = speech.PROFILES[who];
+      return pr ? good[pr.slot % good.length] : speech.voice(lang);
+    },
+    speakAs: function (who, text, opts) {
+      opts = Object.assign({}, opts || {});
+      var s = SB.app ? SB.app.settings() : DEFAULTS, lang = opts.lang || s.lang, pr = speech.PROFILES[who] || {};
+      opts.voice = speech.voiceFor(who, lang); opts.pitch = pr.pitch || 1; opts.rate = pr.rate || 1;
+      speech.speak(text, opts);
     },
     stop: function () {
       if (!speech.supported) return;

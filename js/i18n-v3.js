@@ -7,6 +7,21 @@
   var D = root.SB.i18n.dict;
 
   Object.assign(D.en, {
+    // the regulars think out loud
+    'th.collect': '{victim} falls for {needs}.', 'th.still': 'After this I still need {missing}.', 'th.next': 'Then {victim} is mine next turn.',
+    'th.collectAny': 'Nobody is close yet. I’ll stock up on {list}.', 'th.attempt': '{victim} is ready to fall for it. Here goes…',
+    'th.pass': 'Nothing useful left for me. I’ll pass.', 'th.return': 'Too many chips. I’ll put back {list}.',
+    'th.defYes': 'Wait… my Defense Card stops this!', 'th.defNo': 'Let me check my card… not this time.', 'th.defMiss': 'Hmm… I’m not sure. I’ll let it go.',
+    'say.take': 'I’ll take {list}.',
+    'fl.officer-whang.1': 'Let me check the file.', 'fl.officer-whang.2': 'By the book, then.',
+    'fl.perfect-lover-alex.1': 'Who needs a little love today?', 'fl.perfect-lover-alex.2': 'Someone lonely, maybe…',
+    'fl.scamboo.1': 'Quick, quick, limited time!', 'fl.scamboo.2': 'Ooh, what’s trending?',
+    'fl.yahooze.1': 'Let’s see what pays best.', 'fl.yahooze.2': 'Money talks.',
+    'fl.confidence-man.1': 'Trust me, I have a plan.', 'fl.confidence-man.2': 'Patience pays.',
+    'fl.sagi-sushi.1': 'Shh… let me think.', 'fl.sagi-sushi.2': 'Quietly now.',
+    'set.talk': 'Regulars speak out loud', 'set.talkHelp': 'The regulars and the scam caller say their lines in their own voices.',
+    'club.call.voice': 'Caller’s voice', 'club.call.replay': 'Hear this line again',
+
     // seat panel (solo: you and the regulars)
     'club.play.lead': 'Pick who sits with you. They play as themselves. You get a secret Scammer Card and a Defense Card.',
     'club.play.who': 'Who plays with you (1–4)', 'club.play.more': 'More options', 'club.play.min': 'Invite at least one regular.',
@@ -58,6 +73,20 @@
   });
 
   Object.assign(D.zh, {
+    'th.collect': '{victim}会被{needs}骗到。', 'th.still': '拿完还差{missing}。', 'th.next': '下一轮{victim}就是我的了。',
+    'th.collectAny': '还没有快到手的。我先囤点{list}。', 'th.attempt': '{victim}快上钩了。开始！',
+    'th.pass': '没什么能用的了，我这轮跳过。', 'th.return': '筹码太多了，我放回{list}。',
+    'th.defYes': '等等……我的防御牌能挡住这个！', 'th.defNo': '我看看我的牌……这次不行。', 'th.defMiss': '嗯……我拿不准，算了吧。',
+    'say.take': '我拿{list}。',
+    'fl.officer-whang.1': '我查一下档案。', 'fl.officer-whang.2': '那就按规矩来。',
+    'fl.perfect-lover-alex.1': '今天谁需要一点爱呢？', 'fl.perfect-lover-alex.2': '也许找个寂寞的人……',
+    'fl.scamboo.1': '快快快，限时优惠！', 'fl.scamboo.2': '哦，现在流行什么？',
+    'fl.yahooze.1': '看看什么最赚钱。', 'fl.yahooze.2': '有钱好办事。',
+    'fl.confidence-man.1': '相信我，我有计划。', 'fl.confidence-man.2': '耐心才有回报。',
+    'fl.sagi-sushi.1': '嘘……让我想想。', 'fl.sagi-sushi.2': '悄悄地来。',
+    'set.talk': '常客们大声说话', 'set.talkHelp': '常客和诈骗来电会用各自的声音说出台词。',
+    'club.call.voice': '来电者的声音', 'club.call.replay': '再听一遍这句',
+
     'club.play.lead': '选几位常客和你同桌。他们扮演自己。你会拿到一张秘密骗子牌和一张防御牌。',
     'club.play.who': '和你一起玩的人（1到4位）', 'club.play.more': '更多选项', 'club.play.min': '请至少邀请一位常客。',
     'club.play.count': '你和{n}位常客',

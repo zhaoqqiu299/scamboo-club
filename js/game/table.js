@@ -150,7 +150,9 @@
       <div class="act__row">
         <div class="row" style="flex-wrap:nowrap;min-width:0"><${Avatar} player=${p} />
           <div style="min-width:0"><h2 class="act__title" id="act-h">${isDef ? t('def.title') : t('g3.botTurn', { name: a.name(p.id) })}</h2>
-          <p class="muted">${isDef ? t('g3.waitingDef') : t('g3.thinking')}</p></div></div>
+          ${ui.botThought && ui.botThought.pid === p.id && ui.botThought.text
+            ? html`<p class="act__thought" aria-live="polite"><span class="vh">${a.name(p.id)}: </span>“${ui.botThought.text}”</p>`
+            : html`<p class="muted">${isDef ? t('g3.waitingDef') : t('g3.thinking')}</p>`}</div></div>
         ${ui.botReady ? html`<button type="button" class="btn btn--gold btn--lg" data-autofocus onClick=${a.botContinue}><${U.Icon} name="next" />${t('game.botStep')}</button>` : null}
       </div>
     </div>`;
@@ -257,12 +259,13 @@
       <ul class="talk__list">${items.map(function (e) {
         var p = e.pid != null ? g.players[e.pid] : null;
         return html`<li key=${e.id}>${p ? html`<${Avatar} player=${p} cls="av" />` : html`<span class="av"><${U.Icon} name="info" /></span>`}
-          <span class=${'msg' + (e.kind !== 'info' ? ' msg--' + (e.kind === 'quote' ? 'hot' : e.kind) : '')}>${p && e.kind === 'quote' ? html`<b>${a.name(p.id)}: </b>` : null}${e.text}</span></li>`;
+          <span class=${'msg' + (e.kind !== 'info' ? ' msg--' + (e.kind === 'quote' ? 'hot' : e.kind) : '')}>${p && (e.kind === 'quote' || e.kind === 'think') ? html`<b>${a.name(p.id)}: </b>` : null}${e.kind === 'think' ? '“' + e.text + '”' : e.text}</span></li>`;
       })}</ul>
     </aside>`;
   }
   function LastEvent() {
-    var a = A(), log = a.state.log, e = log[log.length - 1];
+    var a = A(), log = a.state.log, e = null;
+    for (var i = log.length - 1; i >= 0 && !e; i--) if (log[i].kind !== 'think') e = log[i];
     if (!e) return null;
     return html`<p class="act__last"><${U.Icon} name="info" />${e.text}</p>`;
   }
@@ -379,7 +382,7 @@
       <ul class="talk__list">${log.slice().reverse().slice(0, 40).map(function (e) {
         var p = e.pid != null ? g.players[e.pid] : null;
         return html`<li key=${e.id}>${p ? html`<${Avatar} player=${p} cls="av" />` : html`<span class="av"><${U.Icon} name="info" /></span>`}
-          <span class=${'msg' + (e.kind !== 'info' ? ' msg--' + (e.kind === 'quote' ? 'hot' : e.kind) : '')}>${p && e.kind === 'quote' ? html`<b>${a.name(p.id)}: </b>` : null}${e.text}</span></li>`;
+          <span class=${'msg' + (e.kind !== 'info' ? ' msg--' + (e.kind === 'quote' ? 'hot' : e.kind) : '')}>${p && (e.kind === 'quote' || e.kind === 'think') ? html`<b>${a.name(p.id)}: </b>` : null}${e.kind === 'think' ? '“' + e.text + '”' : e.text}</span></li>`;
       })}</ul>
     </section>`;
   }

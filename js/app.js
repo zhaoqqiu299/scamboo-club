@@ -14,7 +14,7 @@
   var YOU = 0;
 
   function freshUi() {
-    return { mode: 'choose', sel: [], slot: null, ret: {}, botReady: null, intro: false,
+    return { mode: 'choose', sel: [], slot: null, ret: {}, botReady: null, botThought: null, intro: false,
              explained: {}, asked: {}, gameOverPending: false, banner: null };
   }
 
@@ -25,7 +25,7 @@
     table: { skill: 'easy', target: 6 },
     game: null, ui: freshUi(), log: [], modal: null, toast: null, callStep: 0, callChoice: null, callDeclined: false
   };
-  var listeners = [], timer = null, toastTimer = null, bannerTimer = null, logId = 0;
+  var listeners = [], timer = null, toastTimer = null, bannerTimer = null, logId = 0, thinkToken = 0;
 
   function emit() { listeners.forEach(function (fn) { fn(state); }); }
   function set(patch) { Object.assign(state, patch); emit(); }
@@ -141,6 +141,9 @@
     bannerTimer = setTimeout(function () { state.ui.banner = null; emit(); }, 1500);
   }
   function club3d() { return tableView() === '3d' && SB.club && SB.club.say ? SB.club : null; }
+  /* the regulars (and the scam caller) talk out loud: on with sound or read-aloud, unless switched off */
+  function voicesOn() { var s = state.settings; return s.talk === true || (s.talk !== false && (!!s.sound || !!s.autoRead)); }
+  function voice(pid, text) { var npc = npcOf(pid); if (npc && text && voicesOn() && state.route === 'game') { S.speech.speakAs(npc, text, { interrupt: false }); return true; } return false; }
 
   /* ---------------- sit down ---------------- */
   function sitDown() {
@@ -193,22 +196,46 @@
     if (!actor) return;
     var p = g.players[actor.pid];
     if (p.type === 'bot') {
-      if (state.settings.pace === 'step') {
-        if (!state.ui.botReady || state.ui.botReady.pid !== actor.pid || state.ui.botReady.kind !== actor.kind) { state.ui.botReady = actor; emit(); }
-        return;
-      }
-      timer = setTimeout(botStep, actor.kind === 'defense' ? Math.round(paceDelay() * 0.6) : paceDelay());
+      var step = state.settings.pace === 'step', bt = state.ui.botThought;
+      if (bt && bt.pid === actor.pid && bt.kind === actor.kind) { if (!step) timer = setTimeout(botAct, 1400); return; }
+      timer = setTimeout(function () { botThink(actor, !step); }, step ? 60 : actor.kind === 'defense' ? 250 : 550);
       return;
     }
     if (actor.kind === 'defense') openDefense(actor.pid);
   }
-  function botContinue() { state.ui.botReady = null; botStep(); }
-  function botStep() {
-    var g = state.game, actor = whoActs(g);
-    if (!actor || g.players[actor.pid].type !== 'bot') return;
-    state.ui.botReady = null;
-    var a = actor.kind === 'defense' ? { type: 'defend', player: actor.pid, block: B.decideBlock(g, actor.pid) } : B.chooseAction(g, actor.pid);
-    dispatch(a);
+  function thinkDelay(quick) { var p = state.settings.pace; return quick ? (p === 'fast' ? 350 : p === 'slow' ? 1400 : 850) : (p === 'fast' ? 900 : p === 'slow' ? 3600 : 2300); }
+  /* A regular decides, says what they are thinking (bubble, coach bar, voice), waits, then acts. */
+  function botThink(actor, auto) {
+    var g = state.game, now = whoActs(g);
+    if (!g || !now || now.pid !== actor.pid || now.kind !== actor.kind || g.players[actor.pid].type !== 'bot') return;
+    var pid = actor.pid, npc = npcOf(pid);
+    var a = actor.kind === 'defense' ? { type: 'defend', player: pid, block: B.decideBlock(g, pid) } : B.chooseAction(g, pid);
+    var th = SB.thoughts ? SB.thoughts.think(g, pid, a) : null, token = ++thinkToken;
+    state.ui.botThought = { pid: pid, kind: actor.kind, text: th && th.text, action: a, token: token };
+    var c3 = club3d();
+    if (th && th.text) {
+      if (!th.quick) addLog(pid, 'think', th.text);
+      S.announce(name(pid) + ': ' + th.text, { speak: false });
+      if (c3 && npc) { c3.say(npc, th.text, th.quick ? 1800 : 4200); c3.react(npc, 'think', th.quick ? 900 : 2600); }
+    }
+    if (!auto) { state.ui.botReady = actor; emit(); return; }
+    emit();
+    var talking = !!(th && th.text && th.speak && voicesOn() && npc), spoke = false, timeUp = false;
+    var go = function () { if (token === thinkToken) botAct(); };
+    if (talking) S.speech.speakAs(npc, th.text, { interrupt: false, onDone: function () { spoke = true; if (timeUp) setTimeout(go, 250); } });
+    timer = setTimeout(function () { timeUp = true; if (!talking || spoke) go(); else timer = setTimeout(go, 6500); }, thinkDelay(th && th.quick));
+  }
+  function botAct() {
+    var bt = state.ui.botThought, g = state.game;
+    if (!bt || !g) return;
+    var now = whoActs(g);
+    state.ui.botThought = null; state.ui.botReady = null;
+    if (!now || now.pid !== bt.pid || now.kind !== bt.kind) { emit(); schedule(); return; }
+    dispatch(bt.action);
+  }
+  function botContinue() {
+    if (state.ui.botThought) { botAct(); return; }
+    var actor = whoActs(state.game); if (actor) botThink(actor, false);
   }
   function dispatch(action) {
     var r;
@@ -229,7 +256,12 @@
     var g = state.game, c3 = club3d();
     events.forEach(function (ev) {
       switch (ev.type) {
-        case 'collected': { var txt = say('log.collected', ev.player, { list: chipWords(ev.tactics) }); addLog(ev.player, 'info', txt); S.announce(txt); SB.sound && SB.sound.sfx('chip'); break; }
+        case 'collected': {
+          var txt = say('log.collected', ev.player, { list: chipWords(ev.tactics) }); addLog(ev.player, 'info', txt); S.announce(txt); SB.sound && SB.sound.sfx('chip');
+          var cn = npcOf(ev.player), cl = cn && SB.thoughts ? SB.thoughts.line(g, ev) : null;
+          if (cl) { if (c3) c3.say(cn, cl, 2600); voice(ev.player, cl); }
+          break;
+        }
         case 'returned': { var tr = say('log.returned', ev.player, { list: chipWords(ev.tactics) }); addLog(ev.player, 'info', tr); S.announce(tr); break; }
         case 'mustReturn': if (ev.player === YOU) { state.ui.ret = {}; S.announce(t('game.mustReturn', { total: ev.count + 10, n: ev.count }), { assertive: true }); } break;
         case 'attempt': {
@@ -240,7 +272,8 @@
           if (ev.revealed) addLog(ev.player, 'info', say('log.revealed', ev.player, { scammer: L(D.scammer[g.players[ev.player].scammer].name) }));
           if (npc && c3) c3.say(npc, pitchText(ev.player, ev.victim), 5200);
           state.ui.asked = {};
-          S.announce(at + ' ' + pitchText(ev.player, ev.victim), { assertive: true, interrupt: true });
+          var saidIt = npc ? voice(ev.player, pitchText(ev.player, ev.victim)) : false;
+          S.announce(at + ' ' + pitchText(ev.player, ev.victim), { assertive: true, interrupt: true, speak: !saidIt });
           SB.sound && SB.sound.sfx('scam');
           break;
         }
@@ -248,7 +281,8 @@
         case 'blockMismatch': addLog(ev.player, 'info', say('log.mismatch', ev.player)); break;
         case 'blocked': {
           var bt = isSoloYou(ev.blocker) ? t('out.youBlocked') + ' ' + defendText(ev.defense) : t('log.blocked', { blocker: name(ev.blocker), card: L(D.defense[ev.defense].name), victim: L(D.victim[ev.victim].name) });
-          addLog(ev.blocker, 'def', bt); S.announce(bt, { assertive: true }); SB.sound && SB.sound.sfx('block');
+          var saidB = npcOf(ev.blocker) ? voice(ev.blocker, defendText(ev.defense)) : false;
+          addLog(ev.blocker, 'def', bt); S.announce(bt, { assertive: true, speak: !saidB }); SB.sound && SB.sound.sfx('block');
           if (ev.newVictim) addLog(null, 'info', t('log.newVictim', { victim: L(D.victim[ev.newVictim].name) }));
           if (c3) { var bn = npcOf(ev.blocker), an = npcOf(ev.attacker); if (bn) { c3.say(bn, defendText(ev.defense), 4200); c3.react(bn, 'nod'); } if (an) c3.react(an, 'shake'); }
           maybeOutcome(ev); break;
@@ -265,7 +299,7 @@
           state.ui.mode = 'choose'; state.ui.sel = []; state.ui.slot = null; state.ui.botReady = null;
           var tt = say('log.turn', ev.player);
           if (ev.player === YOU) { S.announce(tt, { assertive: true }); SB.sound && SB.sound.sfx('turn'); banner(t('g.banner.you')); }
-          else { S.announce(tt); var tn = npcOf(ev.player); if (tn && c3) c3.react(tn, 'nod'); }
+          else { S.announce(tt, { speak: !voicesOn() }); var tn = npcOf(ev.player); if (tn && c3) c3.react(tn, 'nod'); }
           break;
         }
         case 'roundEnd': addLog(null, 'info', t('log.round', { n: ev.round })); break;
@@ -409,7 +443,7 @@
     get state() { return state; }, settings: settings, updateSettings: updateSettings, subscribe: subscribe, set: set, emit: emit,
     SECTIONS: SECTIONS, NPC_COLORS: NPC_COLORS, YOU: YOU, enter: enter, enterPlain: enterPlain, clubReady: clubReady, clubFailed: clubFailed,
     openSection: openSection, closeSection: closeSection, toggleInvite: toggleInvite, sitDown: sitDown, startPlay: startPlay, leaveTable: leaveTable, playAgain: playAgain,
-    tableView: tableView, setTableView: setTableView, kitUrl: kitUrl,
+    tableView: tableView, setTableView: setTableView, kitUrl: kitUrl, voicesOn: voicesOn,
     name: name, say: say, soloHuman: soloHuman, humans: humans, isSoloYou: isSoloYou, npcOf: npcOf, colorOf: colorOf,
     pitchText: pitchText, defendText: defendText, tacticNames: tacticNames, chipWords: chipWords, toast: toast,
     dispatch: dispatch, whoActs: whoActs, botContinue: botContinue, schedule: schedule, myTurn: myTurn,

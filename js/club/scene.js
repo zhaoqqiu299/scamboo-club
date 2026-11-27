@@ -922,7 +922,7 @@ SB.club = {
   /* the game changed: move chips and cards */
   sync: function (game, ui) { if (mode === 'seated' || mode === 'seating') { gameBoard.sync(game, ui); lastSync = game; } },
   say: function (npcId, text, ms) { const n = npcById(npcId); if (n) say(n, text, ms || 4200); },
-  react: function (npcId, kind) { const n = npcById(npcId); if (n) n.ch.react(kind); },
+  react: function (npcId, kind, ms) { const n = npcById(npcId); if (n) n.ch.react(kind, ms); },
   hover: function (anchorId) {
     if (mode !== 'seated') return;
     const o = gameBoard.hoverObject(anchorId);

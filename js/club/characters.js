@@ -303,8 +303,16 @@
 
       // one-off reactions
       if (st.react) {
-        var k = (now - st.reactStart) / 1000;
-        if (k > 1.4) st.react = null;
+        var k = (now - st.reactStart) / 1000, dur = (st.reactMs || 1400) / 1000;
+        if (k > dur) st.react = null;
+        else if (st.react === 'think') {
+          // hand on chin, head tilted, looking up a little
+          var ease = Math.min(1, k * 4, (dur - k) * 4);
+          armR.g.rotation.set(-2.25 * ease + armR.g.rotation.x * (1 - ease), 0, 0.62 * ease + armR.g.rotation.z * (1 - ease));
+          head.rotation.z += 0.16 * ease; head.rotation.x -= 0.12 * ease;
+          if (!rm) head.rotation.y += Math.sin(k * 2.2) * 0.1 * ease;
+          prop.visible = false;
+        }
         else if (!rm) {
           if (st.react === 'cheer') { armL.g.rotation.set(0, 0, -2.6 + Math.sin(k * 20) * 0.15); armR.g.rotation.set(0, 0, 2.6 - Math.sin(k * 20) * 0.15); hips.position.y += Math.abs(Math.sin(k * Math.PI * 3)) * 0.08; }
           if (st.react === 'shake') { head.rotation.y = Math.sin(k * 26) * 0.35 * (1 - k / 1.4); armL.g.rotation.z = -0.5; armR.g.rotation.z = 0.5; }
@@ -325,7 +333,7 @@
       setPose: function (p) { st.pose = p; },
       pose: function () { return st.pose; },
       talk: function (ms) { st.talkUntil = performance.now() + (ms || 2000); },
-      react: function (kind) { st.react = kind; st.reactStart = performance.now(); },
+      react: function (kind, ms) { st.react = kind; st.reactStart = performance.now(); st.reactMs = ms || 1400; },
       meshes: shadowed
     };
   };

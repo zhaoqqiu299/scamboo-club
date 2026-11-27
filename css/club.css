@@ -587,3 +587,12 @@ details.more > summary { cursor: pointer; font-weight: 700; min-height: 2rem; di
 .cp:disabled { opacity: .4; cursor: not-allowed; }
 .cp__n { position: absolute; top: -.4rem; right: -.3rem; background: var(--gold); color: var(--on-bright); border-radius: 999px; padding: 0 .35rem; font-family: var(--font-display); font-size: .8rem; }
 .coach:focus-visible { outline-offset: -3px; }
+/* the scam call talks; the regulars think out loud */
+.call__voice { margin-left: auto; flex: none; }
+.call__voice[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan-ink); }
+.call__say { display: flex; gap: .5rem; align-items: flex-start; justify-content: space-between; }
+.call__say p { min-width: 0; }
+.icon-btn--sm { min-width: 2.6rem; min-height: 2.6rem; flex: none; }
+.icon-btn--sm svg { width: 1.1rem; height: 1.1rem; }
+.act__thought { font-style: italic; color: var(--ink); background: rgba(255,255,255,.08); border-radius: 4px 14px 14px 14px; padding: .35rem .7rem; margin-top: .25rem; }
+.talk__list .msg--think { font-style: italic; background: rgba(255,255,255,.04); border: 1px dashed var(--line-2); }

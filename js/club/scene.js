@@ -326,7 +326,7 @@ rug.rotation.x = -Math.PI / 2; rug.position.set(0, 0.004, 0.2); rug.receiveShado
 scene.add(new THREE.AmbientLight(0x6a4a9a, 0.75));
 const hemi = new THREE.HemisphereLight(0x8a6acf, 0x1a0a22, 0.55); scene.add(hemi);
 const moon = new THREE.DirectionalLight(0x9fb8ff, 0.9); moon.position.set(6, 9, 7); scene.add(moon);
-const lampLight = new THREE.SpotLight(0xffc47a, 26, 9, 0.78, 0.6, 1.6);
+const lampLight = new THREE.SpotLight(0xffc47a, 13, 9, 0.78, 0.6, 1.6);
 lampLight.position.set(0, 3.0, 0.2); lampLight.target.position.set(0, 0, 0.2);
 lampLight.castShadow = true; lampLight.shadow.mapSize.set(1024, 1024); lampLight.shadow.bias = -0.0005;
 scene.add(lampLight, lampLight.target);
@@ -454,40 +454,34 @@ handset.position.set(0, 0.16, -0.02); tel.add(handset);
 tel.position.set(0, 0.74, 0); phoneT.add(tel);
 at(phoneT, 2.25, 0, 3.55); scene.add(hot(phoneT, 'call', 'club.obj.call'));
 
-/* the game table → play */
+/* the game table → play. An oval card table; the game itself is laid out on it (board3d.js). */
+const TBL = SB.club3d.TABLE;
 const table = new THREE.Group();
+table.position.set(0, 0, 0.2);
 const felt = new THREE.MeshStandardMaterial({ map: feltTex, roughness: 0.95, envMapIntensity: 0.3 });
-const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 0.08, 72), [mat(0x2a160e, { roughness: 0.4 }), felt, mat(0x2a160e)]);
-tableTop.position.y = 0.76; tableTop.receiveShadow = true; tableTop.castShadow = true; table.add(tableTop);
-const rim = new THREE.Mesh(new THREE.TorusGeometry(1.27, 0.06, 16, 80), mat(0x5a2e16, { roughness: 0.35, metalness: 0.2 })); rim.rotation.x = Math.PI / 2; rim.position.y = 0.8; table.add(rim);
-table.add(at(new THREE.Mesh(new THREE.TorusGeometry(1.33, 0.012, 8, 100), glowMat('#ff3ea5', 2.4)), 0, 0.77, 0).rotateX(Math.PI / 2));
-table.add(at(cyl(0.12, 0.16, 0.72, mat(0x2a160e)), 0, 0.36, 0), at(cyl(0.55, 0.6, 0.06, mat(0x2a160e)), 0, 0.03, 0));
-// props on the felt: chip stacks and a few face-down victim cards
-const propChips = ['urgency', 'flattery', 'fear', 'falseIdentity', 'moneyReward'];
-propChips.forEach(function (tid, i) {
-  const a = i / propChips.length * Math.PI * 2 + 0.4;
-  for (let k = 0; k < 2 + (i % 3); k++) { const c = chipMesh(tid, 0.07); c.position.set(Math.cos(a) * 0.55, 0.81 + k * 0.016, Math.sin(a) * 0.55); table.add(c); }
-});
-const cardBack = canvasTex(256, 340, function (g, w, h) {
-  g.fillStyle = '#2f6f6b'; roundRect(g, 0, 0, w, h, 18); g.fill();
-  g.strokeStyle = '#d9fdff'; g.lineWidth = 6; roundRect(g, 14, 14, w - 28, h - 28, 12); g.stroke();
-  g.fillStyle = '#d9fdff'; g.font = '120px ' + DISPLAY; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', w / 2, h / 2);
-});
-for (let i = 0; i < 5; i++) {
-  const c = box(0.2, 0.006, 0.27, [mat(0x2f6f6b), mat(0x2f6f6b), new THREE.MeshStandardMaterial({ map: cardBack, roughness: 0.6 }), mat(0x2f6f6b), mat(0x2f6f6b), mat(0x2f6f6b)]);
-  c.position.set(-0.5 + i * 0.25, 0.805, -0.05); c.rotation.y = (i - 2) * 0.06; table.add(c);
+feltTex.repeat.set(1 / (2 * TBL.A), 1 / (2 * TBL.B)); feltTex.offset.set(0.5, 0.5);
+const ovalShape = new THREE.Shape(); ovalShape.absellipse(0, 0, TBL.A, TBL.B, 0, Math.PI * 2, false, 0);
+const topGeo = new THREE.ExtrudeGeometry(ovalShape, { depth: 0.08, bevelEnabled: false, curveSegments: 96 });
+const tableTop = new THREE.Mesh(topGeo, [felt, mat(0x2a160e, { roughness: 0.4 })]);
+tableTop.rotation.x = -Math.PI / 2; tableTop.position.y = TBL.TOP - 0.08; tableTop.receiveShadow = true; tableTop.castShadow = true; table.add(tableTop);
+function ovalCurve(a, b, y) {
+  const pts = []; for (let i = 0; i < 160; i++) { const t = i / 160 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(t) * a, y, Math.sin(t) * b)); }
+  return new THREE.CatmullRomCurve3(pts, true);
 }
-// chairs
-const SEAT_ANGLES = [0.95, 0.95 + 1.2566, 0.95 + 2.513, 0.95 + 3.77, 0.95 + 5.027];
+table.add(new THREE.Mesh(new THREE.TubeGeometry(ovalCurve(TBL.A + 0.02, TBL.B + 0.02, TBL.TOP - 0.01), 200, 0.06, 12, true), mat(0x5a2e16, { roughness: 0.35, metalness: 0.2 })));
+table.add(new THREE.Mesh(new THREE.TubeGeometry(ovalCurve(TBL.A + 0.08, TBL.B + 0.08, TBL.TOP - 0.05), 200, 0.012, 8, true), glowMat('#ff3ea5', 2.4)));
+for (const x of [-1.05, 1.05]) table.add(at(cyl(0.11, 0.15, 0.72, mat(0x2a160e)), x, 0.36, 0), at(cyl(0.45, 0.5, 0.05, mat(0x2a160e)), x, 0.025, 0));
+// chairs at the six seats (S is yours)
 const velvet = mat(0x6b0f2a, { roughness: 0.9 });
-const chairs = SEAT_ANGLES.map(function (a) {
-  const ch = new THREE.Group();
+const chairs = {};
+Object.keys(TBL.SEATS).forEach(function (key) {
+  const S = TBL.SEATS[key], ch = new THREE.Group();
   ch.add(at(box(0.5, 0.08, 0.5, velvet, 0.03), 0, 0.48, 0));
   ch.add(at(box(0.5, 0.62, 0.08, velvet, 0.03), 0, 0.82, -0.22));
   for (const x of [-0.2, 0.2]) for (const z of [-0.2, 0.2]) ch.add(at(box(0.04, 0.46, 0.04, mat(0x2a160e)), x, 0.23, z));
-  ch.position.set(Math.cos(a) * 1.72, 0, 0.2 + Math.sin(a) * 1.72);
-  ch.lookAt(0, 0, 0.2);
-  table.add(ch); return ch;
+  ch.position.set(S.pos[0], 0, S.pos[1]);
+  ch.rotation.y = Math.atan2(-S.pos[0], -S.pos[1]);
+  table.add(ch); chairs[key] = ch;
 });
 // pendant lamp
 const lamp = new THREE.Group();
@@ -496,9 +490,47 @@ const lshade = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.32, 40, 1, true), m
 lshade.position.y = 3.05; lamp.add(lshade);
 lamp.add(at(new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), glowMat('#ffd9a0', 3)), 0, 2.95, 0));
 table.add(lamp);
-table.position.set(0, 0, 0.2);
-chairs.forEach(function (c) { c.position.z -= 0.2; });
 scene.add(hot(table, 'play', 'club.obj.play'));
+// the board: center mat, decks, chips, and (once you sit down) a mat for every player
+const gameBoard = SB.club3d.makeBoard(THREE, {
+  L: L, tt: tt, lang: lang, asset: asset, loadImg: loadImg, canvasTex: canvasTex, roundRect: roundRect, fitText: fitText, drawLogo: drawLogo,
+  DISPLAY: DISPLAY, BODY: BODY, chipTex: chipTex, relabel: function () { textTextures.forEach(redraw); }
+});
+table.add(gameBoard.group);
+
+/* Print & Play stand by the left wall → print */
+const printStand = new THREE.Group();
+printStand.add(at(box(0.62, 0.9, 0.62, mat(0x1a0d26, { roughness: 0.45 }), 0.03), 0, 0.45, 0));
+printStand.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.02, 0.64), glowMat('#ffcf3a', 1.5)), 0, 0.91, 0));
+const boxTex = canvasTex(512, 512, function (g, w, h) {
+  const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#2b1552'); gr.addColorStop(1, '#120a24');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#ff3ea5'; g.lineWidth = 14; g.shadowColor = '#ff3ea5'; g.shadowBlur = 20; g.strokeRect(14, 14, w - 28, h - 28); g.shadowBlur = 0;
+  drawLogo(g, w / 2 - 110, 40, 220, true);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '96px ' + DISPLAY; g.lineWidth = 10; g.strokeStyle = '#ff3ea5'; g.strokeText('SCAMBOO!', w / 2, 330);
+  g.fillStyle = '#fff'; g.fillText('SCAMBOO!', w / 2, 330);
+  g.fillStyle = '#ffcf3a'; fitText(g, lang() === 'zh' ? '桌游 · 在家打印' : 'BOARD GAME · PRINT & PLAY', w - 60, 40, '{s}px ' + DISPLAY); g.fillText(lang() === 'zh' ? '桌游 · 在家打印' : 'BOARD GAME · PRINT & PLAY', w / 2, 420);
+}, { text: true });
+const boxSide = mat(0xff3ea5, { roughness: 0.4 });
+const gameBox = box(0.44, 0.1, 0.44, [boxSide, boxSide, new THREE.MeshStandardMaterial({ map: boxTex, roughness: 0.5, emissive: 0xffffff, emissiveMap: boxTex, emissiveIntensity: 0.35 }), boxSide, boxSide, boxSide], 0.01);
+gameBox.position.set(0, 0.98, 0); gameBox.rotation.y = 0.35; printStand.add(gameBox);
+// a few printed sheets fanned out next to the box
+const sheetTex = {};
+['rules', 'center-mat', 'chips'].forEach(function (k, i) {
+  const tx = new THREE.TextureLoader().load(asset('print/' + k + '.webp')); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = maxAniso; sheetTex[k] = tx;
+});
+const printSign = canvasTex(1024, 220, function (g, w, h) {
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '120px ' + DISPLAY; g.shadowColor = '#ffcf3a'; g.shadowBlur = 30; g.lineWidth = 8; g.strokeStyle = '#ffcf3a';
+  const s = lang() === 'zh' ? '打印 · 回家玩' : 'PRINT & PLAY'; fitText(g, s, w - 60, 120, '{s}px ' + DISPLAY); g.strokeText(s, w / 2, h / 2); g.shadowBlur = 10; g.fillStyle = '#fff5cc'; g.fillText(s, w / 2, h / 2);
+}, { text: true });
+const pSign = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 0.27), new THREE.MeshBasicMaterial({ map: printSign, transparent: true, toneMapped: false, color: new THREE.Color(1.4, 1.4, 1.4) }));
+pSign.position.set(-0.36, 2.15, 0); pSign.rotation.y = Math.PI / 2; printStand.add(pSign);
+[['rules', 0.21, 0.297, -0.42, 0.08], ['center-mat', 0.3, 0.23, -0.05, -0.12], ['chips', 0.24, 0.18, 0.34, 0.15]].forEach(function (s) {
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(s[1], s[2]), new THREE.MeshStandardMaterial({ map: sheetTex[s[0]], roughness: 0.85, emissive: 0xffffff, emissiveMap: sheetTex[s[0]], emissiveIntensity: 0.06 }));
+  sh.position.set(-0.35, 1.55, s[3]); sh.rotation.y = Math.PI / 2; sh.rotation.z = s[4]; printStand.add(sh);
+});
+at(printStand, -ROOM + 0.42, 0, -0.05); scene.add(hot(printStand, 'print', 'club.obj.print'));
+const printLight = new THREE.PointLight(0xffcf3a, 1.2, 2.6, 2); printLight.position.set(-ROOM + 1.1, 1.8, -0.05); scene.add(printLight);
 
 /* plant in the corner (decoration: never glows) */
 const plant = new THREE.Group();
@@ -516,72 +548,38 @@ const dust = new THREE.Points(dustG, new THREE.PointsMaterial({ color: 0xffd9a0,
 dust.raycast = function () {}; scene.add(dust);
 
 /* ------------------------------------------------------------------ */
-/* the regulars: six scammer standees that wander the club             */
+/* the regulars: six 3D characters who wander the club (characters.js) */
 /* ------------------------------------------------------------------ */
 const NPC_COLORS = { 'yahooze': '#ffb020', 'scamboo': '#ff7a1a', 'sagi-sushi': '#2be38b', 'officer-whang': '#3d8bff', 'confidence-man': '#a25bff', 'perfect-lover-alex': '#ff3b6b' };
-const WAYPOINTS = [[-1.9, -3.2], [-3.4, -2.2], [-3.3, 0.2], [-3.3, 1.9], [2.7, -2.3], [3.4, -0.4], [3.6, 1.6], [3.1, 2.9], [0.5, 3.4], [-1.3, 3.3], [-2.4, 2.4], [-0.4, -2.6], [2.4, 0.7], [1.2, -2.6]];
+const WAYPOINTS = [[-1.9, -3.2], [-3.4, -2.2], [-3.3, 1.0], [-3.3, 2.4], [2.9, -2.4], [3.6, -0.6], [3.7, 1.4], [3.1, 2.9], [0.5, 3.4], [-1.3, 3.3], [-2.4, 2.7], [-0.4, -2.75], [3.5, 0.6], [1.3, -2.75]];
 const TABLE_C = new THREE.Vector2(0, 0.2);
+function insideTable(x, z) { const dx = (x - TABLE_C.x) / (TBL.A + 0.95), dz = (z - TABLE_C.y) / (TBL.B + 0.95); return dx * dx + dz * dz < 1; }
 function clearOfTable(a, b) {
-  // distance from table centre to segment a-b must exceed the chair ring
-  const ab = new THREE.Vector2(b[0] - a[0], b[1] - a[1]), ap = new THREE.Vector2(TABLE_C.x - a[0], TABLE_C.y - a[1]);
-  const k = Math.max(0, Math.min(1, ap.dot(ab) / ab.lengthSq()));
-  const p = new THREE.Vector2(a[0] + ab.x * k, a[1] + ab.y * k);
-  return p.distanceTo(TABLE_C) > 2.15;
+  // the straight walk from a to b must stay outside the ring of chairs
+  for (let i = 1; i < 12; i++) { const k = i / 12; if (insideTable(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)) return false; }
+  return true;
 }
-function standeeTexture(s, img) {
-  return canvasTex(512, 720, function (g, w, h) {
-    const col = NPC_COLORS[s.id];
-    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, col); gr.addColorStop(1, '#1a0b22');
-    g.fillStyle = gr; roundRect(g, 0, 0, w, h, 46); g.fill();
-    g.fillStyle = '#120a18'; roundRect(g, 18, 18, w - 36, h - 36, 34); g.fill();
-    g.save(); roundRect(g, 34, 34, w - 68, w - 68, 26); g.clip(); if (img) g.drawImage(img, 34, 34, w - 68, w - 68); g.restore();
-    g.strokeStyle = col; g.lineWidth = 6; roundRect(g, 34, 34, w - 68, w - 68, 26); g.stroke();
-    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
-    fitText(g, L(s.name), w - 70, 62, '{s}px ' + DISPLAY); g.fillText(L(s.name), w / 2, 540);
-    g.fillStyle = col; fitText(g, L(s.style), w - 80, 34, 'bold {s}px ' + BODY); g.fillText(L(s.style), w / 2, 604);
-    g.fillStyle = 'rgba(255,255,255,.7)'; g.font = 'bold 24px ' + BODY; g.fillText(lang() === 'zh' ? '点我聊天' : 'TAP TO TALK', w / 2, 664);
-  }, { text: true });
-}
-const standeeBack = canvasTex(512, 720, function (g, w, h) {
-  g.fillStyle = '#1a0b22'; roundRect(g, 0, 0, w, h, 46); g.fill();
-  g.strokeStyle = '#ff3ea5'; g.lineWidth = 8; roundRect(g, 20, 20, w - 40, h - 40, 34); g.stroke();
-  drawLogo(g, w / 2 - 150, 160, 300, true);
-  g.fillStyle = '#ffd6ee'; g.font = '72px ' + DISPLAY; g.textAlign = 'center'; g.fillText('SCAMBOO!', w / 2, 560);
-});
 function makeNpc(s, idx) {
-  const grp = new THREE.Group();
-  const col = new THREE.Color(NPC_COLORS[s.id]);
-  grp.add(at(cyl(0.3, 0.34, 0.06, mat(0x111018, { metalness: 0.5, roughness: 0.4 })), 0, 0.03, 0));
-  const ringN = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.018, 8, 40), glowMat(NPC_COLORS[s.id], 2.2)); ringN.rotation.x = Math.PI / 2; ringN.position.y = 0.065; grp.add(ringN);
-  grp.add(at(box(0.05, 0.26, 0.03, mat(0x111018)), 0, 0.18, 0));
-  const body = new THREE.Group();
-  const front = new THREE.Mesh(new THREE.PlaneGeometry(0.98, 1.38), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, emissive: 0xffffff, emissiveIntensity: 0.32, transparent: true, alphaTest: 0.5 }));
-  const back = new THREE.Mesh(new THREE.PlaneGeometry(0.98, 1.38), new THREE.MeshStandardMaterial({ map: standeeBack, roughness: 0.6, transparent: true, alphaTest: 0.5 }));
-  back.rotation.y = Math.PI; back.position.z = -0.004;
-  front.castShadow = true; body.add(front, back);
-  body.position.y = 0.3 + 0.69; grp.add(body);
-  grp.scale.setScalar(0.86);
+  const ch = SB.club3d.makeCharacter(THREE, s.id);
+  const grp = ch.root;
   const start = WAYPOINTS[(idx * 2 + 1) % WAYPOINTS.length];
   grp.position.set(start[0], 0, start[1]);
   scene.add(hot(grp, 'npc', 'club.obj.npc', { npc: s.id }));
-  const npc = { id: s.id, s: s, grp: grp, body: body, front: front, wp: (idx * 2 + 1) % WAYPOINTS.length, target: null, speed: 0.55 + (idx % 3) * 0.12,
-                idleUntil: performance.now() + 1500 + idx * 900, phase: idx * 1.3, seat: null, bubble: null, sayUntil: 0 };
-  loadImg(asset('scammers/' + s.img + '.webp')).then(function (img) {
-    front.material.map = standeeTexture(s, img); front.material.emissiveMap = front.material.map; front.material.needsUpdate = true;
-  });
+  const npc = { id: s.id, s: s, grp: grp, ch: ch, wp: (idx * 2 + 1) % WAYPOINTS.length, target: null, speed: 0.55 + (idx % 3) * 0.12,
+                idleUntil: performance.now() + 1500 + idx * 900, seat: null, seatKey: null, bubble: null, sayUntil: 0, yaw: 0 };
   npcs.push(npc);
   return npc;
 }
 D.SCAMMERS.forEach(makeNpc);
 
-/* speech bubbles (HTML, projected above each standee) */
+/* speech bubbles (HTML, projected above each character) */
 const bubbleLayer = document.getElementById('bubbles');
 npcs.forEach(function (n) {
   const b = document.createElement('div');
   b.className = 'bubble'; b.setAttribute('aria-hidden', 'true'); b.style.setProperty('--c', NPC_COLORS[n.id]);
   bubbleLayer.appendChild(b); n.bubble = b;
 });
-function say(n, text, ms) { n.bubble.textContent = text; n.sayUntil = performance.now() + (ms || 4800); }
+function say(n, text, ms) { n.bubble.textContent = text; n.sayUntil = performance.now() + (ms || 4800); n.ch.talk(Math.min(ms || 4800, 2400)); }
 let nextChatter = performance.now() + 2500;
 
 /* ------------------------------------------------------------------ */
@@ -609,20 +607,26 @@ function sectionView(id) {
     case 'tricks': return view(1.15, 1.05, -3.95, 0.12, 1, 2.9, 0.45, 0.25);
     case 'notes': return view(-3.35, 0.85, 3.6, 0.85, 0.5, 2.6, 1.0, 0.25);
     case 'call': return view(2.25, 0.85, 3.55, 0.3, 1, 1.9, 0.6, 0.25);
-    case 'play': return view(0, 0.8, 0.2, 0.75, 1, 5.4, 2.4, 0.2);
+    case 'print': return view(-ROOM + 0.45, 1.35, -0.05, 1, 0.12, 3.3, 0.35, 0.24);
+    case 'play': return view(0, 0.8, 0.2, 0.55, 1, 6.6, 3.4, 0.2);
     default: return null;
   }
 }
 function npcView(n) {
   const p = n.grp.position;
   const toCam = new THREE.Vector3(HOME.pos.x - p.x, 0, HOME.pos.z - p.z);
-  return view(p.x, 1.1, p.z, toCam.x, toCam.z, 2.5, 0.3, 0.17);
+  return view(p.x, 1.0, p.z, toCam.x, toCam.z, 2.5, 0.3, 0.17);
 }
 const ease = function (k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
 function tweenCam(v, dur, done) {
   controls.enabled = false;
   tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1: v.pos.clone(), t1: v.tgt.clone(), start: performance.now(),
             dur: reduceMotion() ? 10 : (dur || 1500), done: done };
+}
+function roomControls() {
+  camera.fov = 40; camera.clearViewOffset(); camera.updateProjectionMatrix();
+  controls.minPolarAngle = 0.55; controls.maxPolarAngle = 1.32; controls.minAzimuthAngle = 0.12; controls.maxAzimuthAngle = 1.42;
+  controls.enableZoom = false; controls.minDistance = 0; controls.maxDistance = Infinity;
 }
 
 /* ------------------------------------------------------------------ */
@@ -657,7 +661,7 @@ canvas.addEventListener('pointermove', function (e) {
   if (o) { label.textContent = labelFor(o); label.hidden = false; label.style.transform = 'translate(' + (e.clientX + 16) + 'px,' + (e.clientY + 14) + 'px)'; }
   else label.hidden = true;
 });
-canvas.addEventListener('pointerleave', function () { label.hidden = true; hovered = null; outline.selectedObjects = []; });
+canvas.addEventListener('pointerleave', function () { label.hidden = true; hovered = null; if (mode === 'room') outline.selectedObjects = []; });
 canvas.addEventListener('pointerup', function (e) {
   if (!downAt || mode !== 'room') return;
   const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]); downAt = null;
@@ -675,18 +679,88 @@ canvas.addEventListener('wheel', function (e) {
 }, { passive: false });
 
 /* ------------------------------------------------------------------ */
-/* seats                                                               */
+/* seats: walking round the table, sitting down, the seated camera     */
 /* ------------------------------------------------------------------ */
-function seatPos(i) { const a = SEAT_ANGLES[i]; return [Math.cos(a) * 2.15, 0.2 + Math.sin(a) * 2.15]; }
-function seatView() {
-  const a = SEAT_ANGLES[0];
-  const pos = new THREE.Vector3(Math.cos(a) * 2.25, 1.55, 0.2 + Math.sin(a) * 2.25);
-  return { pos: pos, tgt: new THREE.Vector3(-Math.cos(a) * 0.5, 0.95, 0.2 - Math.sin(a) * 0.5) };
+let seatedKeys = [];
+function seatFacing(key) { const p = TBL.SEATS[key].pos; return Math.atan2(-p[0], -p[1]); }
+function sitSpot(key) { const p = TBL.SEATS[key].pos, len = Math.hypot(p[0], p[1]); return [p[0] - p[0] / len * 0.05, 0.2 + p[1] - p[1] / len * 0.05]; }
+const RING = { a: TBL.A + 1.3, b: TBL.B + 1.3 };
+function ringAt(a) { return [Math.cos(a) * RING.a, 0.2 + Math.sin(a) * RING.b]; }
+function ringPath(from, key) {
+  const a0 = Math.atan2((from[1] - 0.2) / RING.b, from[0] / RING.a), a1 = TBL.SEATS[key].th;
+  let d = a1 - a0; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
+  const steps = Math.max(1, Math.ceil(Math.abs(d) / 0.35)), path = [];
+  for (let i = 0; i <= steps; i++) path.push(ringAt(a0 + d * i / steps));
+  path.push(sitSpot(key));
+  return path;
+}
+const SEAT_FIT = { pitchWide: 0.92, pitchTall: 1.2, chestY: 0.95, fov: 42 };
+function hudInsets() { return { top: 72, bottom: Math.round(Math.min(205, Math.max(150, innerHeight * 0.21))) }; }
+function fitSeatView() {
+  const ins = hudInsets(), W = innerWidth, Hh = innerHeight;
+  camera.fov = SEAT_FIT.fov;
+  camera.setViewOffset(W, Hh, 0, (ins.bottom - ins.top) / 2, W, Hh); camera.updateProjectionMatrix();
+  const T = new THREE.Vector3(0, TBL.TOP, 0.2 + 0.1);
+  const pitch = W / Hh < 1 ? SEAT_FIT.pitchTall : SEAT_FIT.pitchWide;
+  const dir = new THREE.Vector3(0, Math.sin(pitch), Math.cos(pitch));
+  table.updateMatrixWorld(true);
+  const pts = gameBoard.fitPoints().map(function (p) { return table.localToWorld(p.clone()); });
+  // keep the regulars across the table in view (at least their upper bodies)
+  seatedKeys.slice(1).forEach(function (k) { if (k === 'W' || k === 'E') return; const p = sitSpot(k); pts.push(new THREE.Vector3(p[0], SEAT_FIT.chestY, p[1])); });
+  const v = new THREE.Vector3();
+  let lo = 1.2, hi = 16;
+  for (let it = 0; it < 24; it++) {
+    const mid = (lo + hi) / 2;
+    camera.position.copy(T).addScaledVector(dir, mid); camera.lookAt(T); camera.updateMatrixWorld();
+    const ok = pts.every(function (p) {
+      v.copy(p).project(camera);
+      const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * Hh;
+      return v.z < 1 && x > 10 && x < W - 10 && y > ins.top + 4 && y < Hh - ins.bottom - 4;
+    });
+    if (ok) hi = mid; else lo = mid;
+  }
+  return { pos: T.clone().addScaledVector(dir, hi), tgt: T };
+}
+function seatedControls(v) {
+  controls.target.copy(v.tgt);
+  const sph = new THREE.Spherical().setFromVector3(v.pos.clone().sub(v.tgt));
+  controls.minAzimuthAngle = sph.theta - 0.5; controls.maxAzimuthAngle = sph.theta + 0.5;
+  controls.minPolarAngle = Math.max(0.12, sph.phi - 0.4); controls.maxPolarAngle = Math.min(1.2, sph.phi + 0.3);
+  controls.enableZoom = true; controls.minDistance = sph.radius * 0.55; controls.maxDistance = sph.radius * 1.12;
+  controls.enabled = true; controls.update();
+}
+
+/* ------------------------------------------------------------------ */
+/* HTML that follows the 3D table: hit buttons and seat tags           */
+/* ------------------------------------------------------------------ */
+const tagV = new THREE.Vector3();
+function placeHtml() {
+  const W = innerWidth, Hh = innerHeight;
+  const els = document.querySelectorAll('[data-anchor]');
+  for (let i = 0; i < els.length; i++) {
+    const el = els[i], r = gameBoard.rectOf(el.getAttribute('data-anchor'), camera, W, Hh);
+    if (!r) { el.style.display = 'none'; continue; }
+    el.style.display = ''; el.style.left = (r.x - 4) + 'px'; el.style.top = (r.y - 4) + 'px'; el.style.width = (r.w + 8) + 'px'; el.style.height = (r.h + 8) + 'px';
+  }
+  const tags = document.querySelectorAll('[data-seat-tag]');
+  for (let j = 0; j < tags.length; j++) {
+    const el = tags[j], n = npcs.find(function (x) { return x.seatPid === +el.getAttribute('data-seat-tag'); });
+    if (!n || !n.seatKey) { el.style.display = 'none'; continue; }
+    // a name plate on the table edge in front of each regular
+    const sp = TBL.SEATS[n.seatKey].pos, len = Math.hypot(sp[0], sp[1]), k = (len - 0.4) / len;
+    tagV.set(sp[0] * k, TBL.TOP, 0.2 + sp[1] * k).project(camera);
+    const ty = Math.max(96, Math.min(Hh - 60, (1 - tagV.y) / 2 * Hh)), tx = Math.max(80, Math.min(W - 80, (tagV.x + 1) / 2 * W));
+    el.style.display = ''; el.style.transform = 'translate(' + tx + 'px,' + ty + 'px) translate(-50%,-50%)';
+  }
 }
 
 /* ------------------------------------------------------------------ */
 /* frame loop                                                          */
 /* ------------------------------------------------------------------ */
+function turnTo(n, yaw, dt) {
+  let d = yaw - n.grp.rotation.y; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
+  n.grp.rotation.y += d * Math.min(1, dt * 6);
+}
 let last = performance.now(), ready = false, tvAcc = 0;
 function step(now) {
   requestAnimationFrame(step);
@@ -701,32 +775,36 @@ function step(now) {
   }
   if (!tween && controls.enabled) controls.update(); else camera.lookAt(controls.target);
 
-  // regulars
+  // the regulars
   const rm = reduceMotion();
   npcs.forEach(function (n) {
     const p = n.grp.position;
-    if (n.target) {
-      const dx = n.target[0] - p.x, dz = n.target[1] - p.z, dist = Math.hypot(dx, dz);
-      const v = n.speed * dt * (rm ? 50 : 1);
-      if (dist <= v) { p.x = n.target[0]; p.z = n.target[1]; n.target = null; n.idleUntil = now + 2500 + Math.random() * 5000; if (n.after) { const f = n.after; n.after = null; f(); } }
-      else { p.x += dx / dist * v; p.z += dz / dist * v; }
-      n.body.position.y = 0.99 + (rm ? 0 : Math.abs(Math.sin(now / 160 + n.phase)) * 0.06);
+    if (n.path && n.path.length) {
+      const tg = n.path[0], dx = tg[0] - p.x, dz = tg[1] - p.z, dist = Math.hypot(dx, dz);
+      const v = n.speed * dt * (rm ? 80 : 1);
+      if (dist <= v) {
+        p.x = tg[0]; p.z = tg[1]; n.path.shift();
+        if (!n.path.length) { n.idleUntil = now + 2500 + Math.random() * 5000; n.ch.setPose(n.seatKey ? 'sit' : 'idle'); n.speed = n.baseSpeed || n.speed; if (n.after) { const f = n.after; n.after = null; f(); } }
+      } else { p.x += dx / dist * v; p.z += dz / dist * v; n.ch.setPose('walk'); turnTo(n, Math.atan2(dx, dz), dt); }
+    } else if (n.seatKey) {
+      turnTo(n, seatFacing(n.seatKey), dt);
     } else {
-      n.body.position.y = 0.99 + (rm ? 0 : Math.sin(now / 700 + n.phase) * 0.015);
-      if (mode === 'room' && !n.seat && now > n.idleUntil && n !== focusNpc) {
+      if ((mode === 'room' || mode === 'seated') && now > n.idleUntil && n !== focusNpc) {
         const opts = WAYPOINTS.map(function (w, i) { return i; }).filter(function (i) {
+          if (mode === 'seated' && WAYPOINTS[i][1] > 2.5 && Math.abs(WAYPOINTS[i][0]) < 2.6) return false;
           return i !== n.wp && clearOfTable([p.x, p.z], WAYPOINTS[i]) && !npcs.some(function (o) { return o !== n && o.wp === i; });
         });
-        if (opts.length) { n.wp = opts[Math.floor(Math.random() * opts.length)]; n.target = WAYPOINTS[n.wp].slice(); }
+        if (opts.length) { n.wp = opts[Math.floor(Math.random() * opts.length)]; n.path = [WAYPOINTS[n.wp].slice()]; }
         else n.idleUntil = now + 2000;
       }
+      if (mode === 'room' || n === focusNpc) turnTo(n, Math.atan2(camera.position.x - p.x, camera.position.z - p.z), dt * 0.5);
     }
-    // face the camera (cardboard standees always show their art)
-    n.grp.rotation.y = Math.atan2(camera.position.x - p.x, camera.position.z - p.z);
+    n.ch.update(dt, now);
     // bubble
     const b = n.bubble;
-    if (now < n.sayUntil && mode === 'room' && !SB.club.panelOpen) {
-      const v3 = new THREE.Vector3(p.x, 1.85, p.z).project(camera);
+    const showB = now < n.sayUntil && ((mode === 'room' && !SB.club.panelOpen) || (mode === 'seated' && n.seatKey));
+    if (showB) {
+      const v3 = new THREE.Vector3(p.x, n.seatKey ? 1.72 : 1.85, p.z).project(camera);
       if (v3.z < 1 && Math.abs(v3.x) < 1.1 && Math.abs(v3.y) < 1.1) {
         b.style.transform = 'translate(' + ((v3.x + 1) / 2 * innerWidth) + 'px,' + ((1 - v3.y) / 2 * innerHeight) + 'px) translate(-50%,-100%)';
         b.classList.add('bubble--on');
@@ -738,6 +816,9 @@ function step(now) {
     if (free.length) { const n = free[Math.floor(Math.random() * free.length)]; say(n, SB.clubContent.line(n.id)); }
     nextChatter = now + 5200 + Math.random() * 3500;
   }
+
+  gameBoard.update(dt, now);
+  if (mode === 'seated' || mode === 'seating') placeHtml();
 
   // phone ringing
   if (ringing && !rm) { const w = Math.sin(now / 38) * (Math.sin(now / 600) > 0 ? 1 : 0); tel.rotation.z = w * 0.06; handset.position.y = 0.16 + Math.max(0, w) * 0.02; }
@@ -755,31 +836,34 @@ addEventListener('resize', function () {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
   bloom.setSize(innerWidth, innerHeight); outline.setSize(innerWidth, innerHeight);
+  if (mode === 'seated' && !tween) { const v = fitSeatView(); camera.position.copy(v.pos); seatedControls(v); }
 });
 
 /* ------------------------------------------------------------------ */
 /* public API                                                          */
 /* ------------------------------------------------------------------ */
+function npcById(id) { return npcs.find(function (x) { return x.id === id; }); }
+let lastSync = null;
 SB.club = {
   ready: false, failed: false, panelOpen: false, onPick: null,
-  sections: ['about', 'tricks', 'victims', 'defenses', 'why', 'call', 'rules', 'notes', 'play'],
+  sections: ['about', 'tricks', 'victims', 'defenses', 'why', 'call', 'rules', 'notes', 'print', 'play'],
   focus: function (id, npcId) {
     paused = false;
     if (id === 'npc') {
-      const n = npcs.find(function (x) { return x.id === npcId; });
+      const n = npcById(npcId);
       if (!n) return;
-      focusNpc = n; n.target = null; n.idleUntil = Infinity;
+      focusNpc = n; n.path = null; n.idleUntil = Infinity; n.ch.setPose('idle');
       const v = npcView(n);
       // regulars standing between the camera and the one you chose step aside
       const b2 = new THREE.Vector2(n.grp.position.x, n.grp.position.z), c2 = new THREE.Vector2(v.pos.x, v.pos.z);
       const toN = b2.clone().sub(c2), dN = toN.length(); toN.normalize();
       npcs.forEach(function (o) {
-        if (o === n || o.seat) return;
+        if (o === n || o.seatKey) return;
         const p2 = new THREE.Vector2(o.grp.position.x, o.grp.position.z), toO = p2.clone().sub(c2), dO = toO.length();
         if (dO < dN + 0.6 && toO.normalize().dot(toN) > 0.82) {
           let far = null, best = -1;
           WAYPOINTS.forEach(function (w, i) { const d = new THREE.Vector2(w[0], w[1]).distanceTo(b2); if (d > best && clearOfTable([o.grp.position.x, o.grp.position.z], w)) { best = d; far = i; } });
-          if (far != null) { o.wp = far; o.target = WAYPOINTS[far].slice(); o.speed = Math.max(o.speed, 1.1); }
+          if (far != null) { o.wp = far; o.path = [WAYPOINTS[far].slice()]; o.speed = Math.max(o.speed, 1.1); }
         }
       });
       tweenCam(v, 1300);
@@ -794,34 +878,65 @@ SB.club = {
     if (focusNpc) { focusNpc.idleUntil = performance.now() + 1500; focusNpc = null; }
     tweenCam(HOME, 1300);
   },
-  sit: function (ids, done) {
-    paused = false; mode = 'seating'; outline.selectedObjects = []; label.hidden = true; controls.enabled = false;
+  /* sit down at the table: game.players[0] is you, the others are regulars (p.npc) */
+  sit: function (game, done) {
+    paused = false; mode = 'seating'; outline.selectedObjects = []; label.hidden = true; controls.enabled = false; focusNpc = null;
     npcs.forEach(function (n) { n.bubble.classList.remove('bubble--on'); });
-    const chosen = ids.map(function (id) { return npcs.find(function (n) { return n.id === id; }); }).filter(Boolean);
-    chosen.forEach(function (n, i) {
-      const s = seatPos(i + 1);
-      n.seat = i + 1;
-      const outer = [Math.cos(SEAT_ANGLES[i + 1]) * 3.0, 0.2 + Math.sin(SEAT_ANGLES[i + 1]) * 3.0];
-      if (reduceMotion()) { n.grp.position.set(s[0], 0, s[1]); return; }
-      n.target = outer; n.after = function () { n.target = s; };
+    const bots = game.players.slice(1);
+    const keys = TBL.LAYOUTS[bots.length] || [];
+    seatedKeys = ['S'].concat(keys);
+    gameBoard.layout(game.players, keys);
+    gameBoard.resetSnap(); gameBoard.sync(game, null); lastSync = game;
+    chairs.S.visible = false; lamp.visible = false; lampLight.intensity = 10; bloom.strength = 0.3;
+    bots.forEach(function (p, i) {
+      const n = npcById(p.npc); if (!n) return;
+      n.seatKey = keys[i]; n.seatPid = p.id; n.baseSpeed = n.baseSpeed || n.speed; n.speed = 2.6; n.after = null;
+      if (reduceMotion()) { const s = sitSpot(keys[i]); n.grp.position.set(s[0], 0, s[1]); n.path = null; n.ch.setPose('sit'); n.grp.rotation.y = seatFacing(keys[i]); return; }
+      n.path = ringPath([n.grp.position.x, n.grp.position.z], keys[i]);
     });
-    let finished = 0;
-    const end = function () { if (++finished === 2) { mode = 'seated'; setTimeout(function () { paused = true; }, 400); if (done) done(); } };
-    tweenCam(seatView(), 2200, end);
-    setTimeout(end, reduceMotion() ? 20 : 2400);
-    setTimeout(function () { chosen.forEach(function (n, i) { const s = seatPos(i + 1); n.target = null; n.after = null; n.grp.position.set(s[0], 0, s[1]); }); }, reduceMotion() ? 10 : 4200);
+    // regulars who are not playing step away from the chairs
+    npcs.forEach(function (n) { if (!n.seatKey && insideTable(n.grp.position.x, n.grp.position.z)) { n.path = [ringAt(Math.atan2(n.grp.position.z - 0.2, n.grp.position.x))]; } });
+    const v = fitSeatView();
+    camera.clearViewOffset(); camera.updateProjectionMatrix();
+    tweenCam(v, 2200, function () {
+      fitSeatView(); mode = 'seated'; seatedControls(v);
+      if (done) done();
+    });
+    camera.setViewOffset(innerWidth, innerHeight, 0, (hudInsets().bottom - hudInsets().top) / 2, innerWidth, innerHeight); camera.updateProjectionMatrix();
+    setTimeout(function () {
+      npcs.forEach(function (n) { if (n.seatKey && n.path && n.path.length) { const s = sitSpot(n.seatKey); n.path = null; n.grp.position.set(s[0], 0, s[1]); n.ch.setPose('sit'); n.speed = n.baseSpeed; } });
+    }, reduceMotion() ? 10 : 5200);
   },
   stand: function () {
-    paused = false; mode = 'room';
-    npcs.forEach(function (n) { n.seat = null; n.idleUntil = performance.now() + 500 + Math.random() * 2500; });
+    paused = false; mode = 'room'; outline.selectedObjects = [];
+    chairs.S.visible = true; lamp.visible = true; lampLight.intensity = 13; bloom.strength = 0.55;
+    npcs.forEach(function (n) {
+      if (n.seatKey) { const out = ringAt(TBL.SEATS[n.seatKey].th); n.path = [out]; n.ch.setPose('walk'); }
+      n.seatKey = null; n.seatPid = null; n.idleUntil = performance.now() + 500 + Math.random() * 2500;
+    });
+    seatedKeys = [];
+    gameBoard.layout([], []); gameBoard.idle(); lastSync = null;
+    roomControls();
     tweenCam(HOME, 1600);
   },
+  /* the game changed: move chips and cards */
+  sync: function (game, ui) { if (mode === 'seated' || mode === 'seating') { gameBoard.sync(game, ui); lastSync = game; } },
+  say: function (npcId, text, ms) { const n = npcById(npcId); if (n) say(n, text, ms || 4200); },
+  react: function (npcId, kind) { const n = npcById(npcId); if (n) n.ch.react(kind); },
+  hover: function (anchorId) {
+    if (mode !== 'seated') return;
+    const o = gameBoard.hoverObject(anchorId);
+    outline.selectedObjects = !o ? [] : Array.isArray(o) ? o.filter(Boolean) : [o];
+  },
+  refit: function () { if (mode === 'seated') { const v = fitSeatView(); tweenCam(v, 600, function () { seatedControls(v); }); } },
   pause: function (b) { paused = !!b; },
   ring: function (b) { ringing = !!b; },
   relabel: function () { textTextures.forEach(redraw); },
   sayAll: function (text) { npcs.forEach(function (n) { say(n, text, 3000); }); },
   regulars: function () { return npcs.map(function (n) { return n.id; }); }
 };
+gameBoard.idle();
+if (SB.app && SB.app.subscribe) SB.app.subscribe(function (s) { if (s.game && (mode === 'seated' || mode === 'seating') && s.route === 'game') { gameBoard.sync(s.game, s.ui); lastSync = s.game; } });
 
 /* build the evidence board once the victim photos have loaded, then start */
 Promise.all(['lonely-lizard', 'generous-giraffe', 'brainless-buffalo', 'curious-capybara', 'obnoxious-owl', 'slow-snail', 'paranoid-pigeon', 'snoopy-shark', 'reckless-rhino', 'friendly-frog']

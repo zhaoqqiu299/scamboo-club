@@ -24,6 +24,7 @@
     'Roozenbeek, J., & van der Linden, S. (2019). Fake news game confers psychological resistance against online misinformation. Palgrave Communications, 5, 65.',
     'Stajano, F., & Wilson, P. (2011). Understanding scam victims: Seven principles for systems security. Communications of the ACM, 54(3), 70–75.',
     'W3C. (2023). Web Content Accessibility Guidelines (WCAG) 2.2. https://www.w3.org/TR/WCAG22/',
+    'Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. Cognitive Science, 12(2), 257–285.',
     'Wery, J. J., & Diliberto, J. A. (2017). The effect of a specialized dyslexia font, OpenDyslexic, on reading rate and accuracy. Annals of Dyslexia, 67(2), 114–127.'
   ];
 
@@ -73,7 +74,9 @@
           'Social presence. Six scammer characters wander the club and talk in their own voice (“This is serious. You need to cooperate immediately.”). Visitors meet the personas before they meet them at the table, and choose who to invite.',
           'Learning by doing, even before the game. The ringing phone plays a short scam call; each trick lights up as it is used, and the visitor chooses how to respond.',
           'Choice and autonomy. Visitors explore in any order and decide when to sit down, which supports intrinsic motivation (Ryan & Deci, 2000).',
-          'A plain path for everyone. Every object is also in the menu, the menu works without 3D, and a simple version opens automatically when a device cannot show 3D.'
+          'A plain path for everyone. Every object is also in the menu, the menu works without 3D, and a simple version opens automatically when a device cannot show 3D.',
+          'Play where you sit. There is no separate game screen: you sit down and the game is dealt onto the club’s table, using the Center Mat and Player Mat from the print edition redrawn in the club’s style. Chips fly to whoever takes them and victim cards slide to whoever scams them, so the rules are seen, not only read.',
+          'From screen to kitchen table. The Print & Play stand, a button that is always on screen and the end of every game all lead to the free print-at-home kit, because the goal is for families to play the real board game together.'
         ] }
       ] },
       { id: 'adaptation', h: 'From the board game to the digital edition', blocks: [
@@ -82,10 +85,12 @@
           ['Players say their pitch out loud', 'The pitch sentence is built for the player, highlighted, and can be read aloud', 'Keeps the learning moment for players who cannot speak, see or type easily'],
           ['Any player may defend; the fastest one wins', 'People are asked to defend before computer players; wrong blocks and missed blocks get feedback', 'Every defense prompt becomes a practice moment that a bot cannot take away'],
           ['Chip counts are not specified', '7 chips per tactic', 'Tested in 300+ simulated games: every game ends, and no piece is ever lost or duplicated'],
-          ['2–5 people at a table', 'One person against computer players (Friendly, Normal, Clever), or pass-and-play with privacy screens', 'Works for a learner at home as well as a group'],
+          ['2–5 people at a table', 'One visitor against 1–4 of the club’s regulars (Friendly, Normal, Clever), on the 3D table or in an accessible list view of the same table', 'Nothing to set up; groups are invited to the Print & Play edition instead'],
+          ['Players read the rulebook first', 'Three short steps before the first turn, a reminder printed on the player mat and a hint for the next move', 'Less to read up front; help arrives at the moment it is needed (Sweller, 1988)'],
+          ['End of each round: optional chip trading', 'Left out of the digital edition', 'Bargaining is the most social part of the game and works best face to face, in the printed version'],
           ['Scammer Cards are dealt at random', 'The club’s regulars play as themselves; the visitor’s own Scammer Card stays a random secret', 'Visitors meet a persona in the room and face the same persona at the table'],
           ['First to 10 points', 'Full game (10) or Short game (6), plus “End the game now”', 'Fits a class period or a senior-center session'],
-          ['Who goes first: most recent scam message', 'Asked as an icebreaker before the game', 'Starts a conversation about real experiences']
+          ['Who goes first: most recent scam message', 'The regulars answer it themselves', 'One less step before playing; the question stays in the printed rules as an icebreaker']
         ] }
       ] },
       { id: 'access', h: 'Accessibility and inclusive design', blocks: [
@@ -98,6 +103,7 @@
           ['Dyslexia', 'Optional Lexend or OpenDyslexic fonts; wider letter, word and line spacing; short sentences; left-aligned text; read-aloud on every card and question', 'BDA style guide (2023); WCAG 1.4.12'],
           ['Older adults', 'Plain language; one action at a time; no time limits (computer players can wait for “Continue”); no drag and drop; a menu that reaches everything without the 3D room', 'WCAG 2.2.1, 3.3; Czaja et al. (2019)'],
           ['Language', 'English and Simplified Chinese throughout, with speech in the chosen language', 'UDL: multiple means of representation'],
+          ['Listening', 'Read-aloud picks the most natural voice the device offers (Edge “Natural”, Apple “Premium” or “Enhanced”, Google voices) and avoids robotic ones; visitors can preview and choose a voice; text is cleaned of symbols and read sentence by sentence', 'UDL: options for perception'],
           ['Motion sensitivity', 'Follows the device’s reduced-motion setting, with a switch in the app', 'WCAG 2.3.3']
         ] },
         'A note on fonts: studies have not found that OpenDyslexic improves reading speed or accuracy on average (Wery & Diliberto, 2017), while clear sans-serif type and spacing do help (Rello & Baeza-Yates, 2013). The “Easier reading” preset therefore uses Lexend with wide spacing, and OpenDyslexic remains available as a personal choice.'
@@ -167,7 +173,9 @@
           '社交临场感。六位骗子角色在俱乐部里走动，用自己的口吻说话（“事态严重，请立即配合。”）。访客先在房间里认识这些人设，再在牌桌上与他们交手，并自己决定邀请谁。',
           '开玩之前就动手学。响铃的电话会播放一段简短的诈骗来电，每用到一种骗术就亮起来，访客自己选择如何应对。',
           '选择与自主。访客可以按任意顺序探索，自己决定何时坐下，这有助于激发内在动机（Ryan & Deci, 2000）。',
-          '人人都有简单通道。每件物品也都在菜单里，菜单不依赖3D；设备无法显示3D时会自动打开简易版。'
+          '人人都有简单通道。每件物品也都在菜单里，菜单不依赖3D；设备无法显示3D时会自动打开简易版。',
+          '坐下就开玩。没有单独的游戏界面：一坐下，牌就发在俱乐部的牌桌上，用的是打印版里的中央桌垫和玩家垫，并按俱乐部的风格重新绘制。筹码会飞到拿走它的人面前，受害者卡会滑到骗到他的人那里，规则看得见，而不只是读出来。',
+          '从屏幕回到餐桌。打印版展台、一直在屏幕上的按钮和每局结束时的提示，都会引向免费的打印版，因为最终目的是让一家人一起玩真正的桌游。'
         ] }
       ] },
       { id: 'adaptation', h: '从桌游到电子版', blocks: [
@@ -176,10 +184,12 @@
           ['玩家要大声说出骗局', '系统自动生成骗局句子，突出关键部分，并可以朗读', '让说话、看字或打字有困难的玩家也能保留这个学习环节'],
           ['任何玩家都可以防御，谁快谁先', '真人玩家先于电脑玩家被询问是否防御；用错卡和错过阻止都会得到反馈', '每一次防御提示都成为练习机会，不会被电脑玩家抢走'],
           ['规则没有写筹码数量', '每种骗术7个筹码', '经过300多局模拟测试：每局都能结束，没有任何配件丢失或重复'],
-          ['2到5个人围坐一桌', '一个人对战电脑玩家（友好、普通、聪明三档），或轮流传递设备并有隐私遮挡页', '既适合在家自学，也适合小组'],
+          ['2到5个人围坐一桌', '一位访客对战1到4位俱乐部常客（友好、普通、聪明三档），可以在3D牌桌上玩，也可以用同一张牌桌的无障碍列表视图', '不需要设置；多人一起玩时推荐打印版'],
+          ['玩家先读规则书', '第一轮之前只有三步简短说明，玩家垫上印着提示，并随时给出下一步的建议', '一开始要读的更少，需要时才出现帮助（Sweller, 1988）'],
+          ['每轮结束时可以交换筹码', '电子版中省略', '讨价还价是最有社交性的环节，在打印版里面对面玩效果最好'],
           ['骗子卡随机发放', '俱乐部常客扮演自己；访客自己的骗子卡仍是随机的秘密', '访客在房间里认识的人设，就是牌桌上的对手'],
           ['先到10分获胜', '完整局（10分）或短局（6分），并可“现在结束游戏”', '适合一节课或一次老年中心活动的时长'],
-          ['最近收到诈骗信息的人先开始', '游戏前作为破冰问题提出', '自然引出关于真实经历的对话']
+          ['最近收到诈骗信息的人先开始', '常客们自己回答', '开玩前少一步；这个问题仍保留在打印版规则里，作为破冰话题']
         ] }
       ] },
       { id: 'access', h: '无障碍与包容性设计', blocks: [
@@ -192,6 +202,7 @@
           ['阅读障碍', '可选 Lexend 或 OpenDyslexic 字体；更宽的字距、词距和行距；短句；左对齐；每张卡和每道题都可以朗读', '英国阅读障碍协会风格指南（2023）；WCAG 1.4.12'],
           ['老年人', '简单直白的语言；一次只做一件事；没有时间限制（电脑玩家可以等你按“继续”）；不需要拖拽；不进入3D房间也能通过菜单到达所有内容', 'WCAG 2.2.1、3.3；Czaja et al.（2019）'],
           ['语言', '全程提供英文和简体中文，朗读使用所选语言', 'UDL：多种表征方式'],
+          ['听', '朗读会选用设备上最自然的声音（Edge 的“Natural”声音、苹果的“高级”或“增强”声音、Google 声音），避开机械感重的声音；访客可以试听并选择声音；朗读前会去掉符号，并逐句朗读', 'UDL：多种感知方式'],
           ['对动画敏感', '遵循设备的“减少动画”设置，应用内也有开关', 'WCAG 2.3.3']
         ] },
         '关于字体：研究没有发现 OpenDyslexic 能普遍提高阅读速度或准确度（Wery & Diliberto, 2017），而清晰的无衬线字体和更大的间距确实有帮助（Rello & Baeza-Yates, 2013）。因此“更易阅读”预设使用 Lexend 加宽间距，OpenDyslexic 作为个人偏好保留。'

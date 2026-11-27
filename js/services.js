@@ -34,7 +34,8 @@
     lang: /^zh/i.test(navLang) ? 'zh' : 'en',
     textScale: 1, theme: 'system', contrast: 'normal', font: 'atkinson', spacing: 'normal',
     autoRead: false, rate: 0.95, motion: 'system', pace: 'normal', coach: true,
-    realLife: 'first', defensePrompt: 'always', sound: false, comfortDone: false
+    realLife: 'first', defensePrompt: 'always', sound: false, comfortDone: false,
+    voiceEn: '', voiceZh: '', tableView: ''
   };
   var hostTheme = null; // a theme the host page may already have set on <html>
 
@@ -81,13 +82,41 @@
     listeners: [],
     onChange: function (fn) { speech.listeners.push(fn); },
     _emit: function () { speech.listeners.forEach(function (fn) { try { fn(speech.speaking); } catch (e) { /* ignore */ } }); },
+    /* Rank the voices this browser offers so the most human-sounding one wins:
+       Edge/Windows "Natural" (neural) voices, Apple "Premium"/"Enhanced" voices and
+       Chrome's Google voices first; novelty and eSpeak voices last. */
+    score: function (v, lang) {
+      var n = (v.name || '') + ' ' + (v.voiceURI || ''), l = (v.lang || '').replace('_', '-'), sc = 0;
+      if (lang === 'zh') { if (/^zh-(CN|Hans)/i.test(l)) sc += 30; else if (/^zh/i.test(l)) sc += 12; else return -999; if (/(HK|yue|Canton)/i.test(l + n)) sc -= 20; }
+      else { if (/^en-US/i.test(l)) sc += 30; else if (/^en-(GB|AU|CA|IE|NZ)/i.test(l)) sc += 24; else if (/^en/i.test(l)) sc += 15; else return -999; }
+      if (/natural|neural/i.test(n)) sc += 70;
+      if (/premium/i.test(n)) sc += 60;
+      if (/enhanced|improved/i.test(n)) sc += 48;
+      if (/google/i.test(n)) sc += 40;
+      if (/(Aria|Jenny|Guy|Ava|Andrew|Emma|Brian|Michelle|Sonia|Libby|Ryan|Xiaoxiao|Xiaoyi|Yunxi|Yunjian|Xiaochen|Xiaohan)/.test(n)) sc += 12;
+      if (/(Samantha|Allison|Susan|Zoe|Evan|Nathan|Joelle|Noelle|Tingting|Ting-Ting|Meijia|Lili|Yu-shu|Lilian|Shanshan)/i.test(n)) sc += 14;
+      if (/(David|Zira|Mark|Hazel|George|Huihui|Kangkang|Yaoyao)/.test(n) && !/natural/i.test(n)) sc -= 25;
+      if (/espeak|e-speak|mbrola/i.test(n)) sc -= 60;
+      if (/(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Princess|Deranged|Hysterical|Grandma|Grandpa|Rocko|Sandy|Shelley|Flo|Eddy|Reed)\b/.test(n)) sc -= 90;
+      if (v['default']) sc += 3;
+      return sc;
+    },
+    voices: function (lang) {
+      if (!speech.supported) return [];
+      return (synth.getVoices() || []).map(function (v) { return { v: v, s: speech.score(v, lang) }; })
+        .filter(function (x) { return x.s > -999; }).sort(function (a, b) { return b.s - a.s; }).map(function (x) { return x.v; });
+    },
     voice: function (lang) {
       if (!speech.supported) return null;
-      var want = lang === 'zh' ? /^zh(-|_)?(CN|Hans)?/i : /^en(-|_)?(US|GB)?/i;
-      var voices = synth.getVoices() || [];
-      var exact = voices.filter(function (v) { return want.test(v.lang); });
-      var local = exact.filter(function (v) { return v.localService; });
-      return (local[0] || exact[0]) || null;
+      var list = speech.voices(lang), s = SB.app ? SB.app.settings() : DEFAULTS;
+      var want = lang === 'zh' ? s.voiceZh : s.voiceEn;
+      if (want) { var hit = list.filter(function (v) { return v.voiceURI === want || v.name === want; })[0]; if (hit) return hit; }
+      return list[0] || null;
+    },
+    /** Make text easier to say: no symbols, "×2" as words. */
+    tidy: function (text, lang) {
+      return String(text).replace(/\s+/g, ' ').replace(/[★☆•·]/g, ', ').replace(/×\s?(\d+)/g, lang === 'zh' ? '$1 个' : 'times $1')
+        .replace(/[“”«»]/g, '"').replace(/\s+,/g, ',').replace(/(,\s*){2,}/g, ', ');
     },
     /** Speak text. Long text is split into sentences (some browsers stop after ~15 s). */
     speak: function (text, opts) {
@@ -96,12 +125,14 @@
       var s = SB.app ? SB.app.settings() : DEFAULTS;
       var lang = opts.lang || s.lang;
       if (opts.interrupt !== false) synth.cancel();
-      var parts = String(text).replace(/\s+/g, ' ').match(/[^.!?。！？]+[.!?。！？]*["”’」]?\s*/g) || [text];
-      var v = speech.voice(lang);
+      var parts = speech.tidy(text, lang).match(/[^.!?。！？;；]+[.!?。！？;；]*["”’」]?\s*/g) || [text];
+      var v = speech.voice(lang), natural = v && /natural|neural|premium|enhanced|google/i.test(v.name);
+      parts = parts.map(function (p) { return p.trim(); }).filter(Boolean);
       parts.forEach(function (p, i) {
-        var u = new root.SpeechSynthesisUtterance(p.trim());
-        u.lang = lang === 'zh' ? 'zh-CN' : 'en-US';
-        u.rate = s.rate || 0.95;
+        var u = new root.SpeechSynthesisUtterance(p);
+        u.lang = v ? v.lang : (lang === 'zh' ? 'zh-CN' : 'en-US');
+        // natural voices sound best near their own pace; older voices a little slower and warmer
+        u.rate = (s.rate || 0.95) * (natural ? 1.0 : 0.94); u.pitch = natural ? 1 : 0.96; u.volume = 1;
         if (v) u.voice = v;
         if (i === 0) u.onstart = function () { speech.speaking = true; speech._emit(); };
         if (i === parts.length - 1) u.onend = u.onerror = function () { speech.speaking = false; speech._emit(); };
@@ -115,7 +146,7 @@
     }
   };
   if (speech.supported && typeof synth.addEventListener === 'function') {
-    synth.addEventListener('voiceschanged', function () { /* voices load lazily */ });
+    synth.addEventListener('voiceschanged', function () { speech._emit(); /* voices load lazily; the settings list refreshes */ });
   }
 
   /* ---------------- screen-reader announcements ---------------- */

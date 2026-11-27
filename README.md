@@ -1,18 +1,25 @@
 # Scamboo Club
 
 An explorable 3D neon club for the **Scamboo!** anti-scam card game. Visitors look around the room, where every
-glowing object explains one idea of the game, meet six scammer characters who wander and talk, and then sit down at
-the game table to play Scamboo! with them. English and 简体中文.
+glowing object explains one idea of the game, meet six scammer characters who wander and talk, sit down at the table
+and play Scamboo! with them right there in 3D, and can download the free Print & Play kit to play the real board game
+at home. English and 简体中文.
 
 - **The club (Three.js):** every object is modelled in code and every texture is drawn on a canvas. Hover glow,
   labels, camera moves, a ringing scam phone, a lounge loop made with the Web Audio API (starts only after “Enter the club”).
-- **The regulars:** Yahooze!, Scamboo…, Sagi-Sushi, Officer Whang, Confidence Man and The Perfect Lover Alex. Invite up
-  to four of them; they play as their own Scammer Card.
-- **The game:** the full printed rules (18 victims, 10 tricks, 10 defenses, 10-chip limit, trading, first to 10 or a
-  6-point short game), against the regulars or with friends passing one device around.
+- **The regulars:** Yahooze! (shiba), Scamboo… (panda), Sagi-Sushi (cat), Officer Whang (owl), Confidence Man (bear) and
+  The Perfect Lover Alex (bunny), each a 3D character built in code that walks, sits, talks and reacts. Invite one to
+  four of them; they play as their own Scammer Card.
+- **The game, on the table:** no separate game screen. The Center Mat and Player Mats from the print edition are
+  redrawn in the club's style on the oval table; chips fly to whoever takes them and victim cards slide to whoever
+  scams them. You play against the regulars (18 victims, 10 tricks, 10 defenses, 10-chip limit; first to 6 or 10).
+  Three short steps before the first turn, a hint for the next move, and real buttons over every chip and card.
+- **Print & Play:** a stand in the room, a button that is always on screen and the end of every game lead to the
+  free print-at-home kit (`assets/print/scamboo-print-at-home.pdf`).
 - **Access:** a menu reaches everything without the 3D room, a simple version opens automatically when a device
-  cannot show 3D, text up to 200%, high contrast, reading fonts (Atkinson Hyperlegible, Lexend, OpenDyslexic),
-  read-aloud, “wait for me” pacing, reduced motion.
+  cannot show 3D, a list view of the game table (the default on phones), text up to 200%, high contrast, reading fonts
+  (Atkinson Hyperlegible, Lexend, OpenDyslexic), “wait for me” pacing, reduced motion, and read-aloud that picks the
+  most natural voice on the device (Edge “Natural”, Apple “Premium”/“Enhanced”, Google voices), with a voice picker.
 
 ## Rooms and sections
 
@@ -26,8 +33,9 @@ the game table to play Scamboo! with them. English and 简体中文.
 | Scam News TV | Why it matters |
 | Red rotary phone | Answer a scam call |
 | Rulebook on the shelf | How to play |
+| Print & Play stand (by the left wall) | Download the print-at-home kit |
 | Notebook on the desk | Designer’s notes |
-| Game table | Take a seat (play) |
+| Game table | Take a seat, then play on the table |
 
 ## Run it
 
@@ -53,16 +61,18 @@ Then open http://localhost:8000.
 ```
 index.html              the page (import map points to the local Three.js copy)
 css/club.css            design tokens, club overlays, game table
-js/club/scene.js        the 3D club (ES module)
+js/club/scene.js        the 3D club (ES module): room, camera, seating, frame loop
+js/club/characters.js   the six regulars as 3D characters (built from primitives)
+js/club/board3d.js      the game on the table: mats, cards, chips and their moves
 js/club/ui.js           enter screen, menu, section panels, settings, simple version
 js/club/content.js      what the regulars say, the scam call script
-js/game/table.js        the game table and its dialogs
+js/game/table.js        the HUD over the 3D table, the list view, and the dialogs
 js/app.js               controller: club flow, game loop, bots, pass-and-play
 js/core/                cards, rules engine, bots (pure logic, tested in Node)
-js/i18n.js, js/i18n-club.js, js/notes.js   text in English and Chinese
+js/i18n.js, js/i18n-club.js, js/i18n-v3.js, js/notes.js   text in English and Chinese
 js/sound.js             Web Audio music and sounds
 js/vendor/              Preact, htm, Three.js r160 (+ the add-ons used)
-assets/img, assets/fonts
+assets/img, assets/fonts, assets/print (the Print & Play PDF)
 tests/                  rules engine tests
 tools/build.py          builds the single-page artifact version (dist/artifact)
 ```
@@ -74,12 +84,15 @@ node --test tests/*.test.js
 ```
 
 ```bash
-python3 tools/build.py
+npm run build:artifact
 ```
 
+Vercel needs no settings: `vercel.json` copies the site into `public/` and serves it.
+
 The tests check every rule, simulate 300 complete bot games, and check that each regular keeps their own Scammer Card.
-During development the HTML interface was audited with axe-core (WCAG 2.2 AA) on 18 screens in 4 setups
-(desktop, phone in Chinese, high contrast at 150%, 200% text with OpenDyslexic): no violations.
+During development the HTML interface was audited with axe-core (WCAG 2.2 AA) on 15 screens (enter, room, sections,
+settings, intro, the 3D table while picking chips, the list view, dialogs, game over) in 4 setups (desktop; phone in
+Chinese at 200% with high contrast; tablet at 150%; 1280 × 720 at 200%): no violations.
 
 ## Credits
 

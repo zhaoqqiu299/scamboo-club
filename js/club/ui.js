@@ -19,7 +19,7 @@
 
   var NAV = [
     ['about', 'text'], ['tricks', 'target'], ['victims', 'user'], ['defenses', 'shield'], ['regulars', 'mask'],
-    ['why', 'info'], ['call', 'call'], ['rules', 'book'], ['notes', 'letter']
+    ['why', 'info'], ['call', 'call'], ['rules', 'book'], ['print', 'print'], ['notes', 'letter']
   ];
 
   /* ---------------- section bodies ---------------- */
@@ -187,7 +187,6 @@
   function Play() {
     var a = A(), tb = a.state.table, inv = a.state.invited;
     function upd(p) { Object.assign(tb, p); a.emit(); }
-    var count = 1 + tb.friends.length + inv.length;
     return html`<${U.Fragment}>
       <p class="lead">${t('club.play.lead')}</p>
       <fieldset class="fs"><legend>${t('club.play.who')}</legend>
@@ -195,29 +194,40 @@
           var on = inv.indexOf(s.id) >= 0;
           return html`<button type="button" class="reg" style=${'--c:' + a.NPC_COLORS[s.id]} aria-pressed=${on ? 'true' : 'false'} onClick=${function () { a.toggleInvite(s.id); }}>
             <img src=${sc(s.id)} alt="" width="262" height="262" /><span class="reg__name">${L(s.name)}</span>
-            <span class="row" style="gap:.2rem;justify-content:center">${s.tactics.map(function (k) { return html`<${U.Chip} id=${k} size="sm" label=${false} />`; })}</span>
-            ${on ? html`<span class="tag tag--gold"><${U.Icon} name="check" cls="inline-ico" /> ${t('club.npc.invited')}</span>` : null}</button>`;
+            ${on ? html`<span class="tag tag--gold"><${U.Icon} name="check" cls="inline-ico" /><span class="vh"> ${t('club.npc.invited')}</span></span>` : null}</button>`;
         })}</div></fieldset>
-      <${U.Seg} name="t-skill" legend=${t('club.play.skill')} value=${tb.skill} options=${['easy', 'normal', 'clever'].map(function (l) { return { value: l, label: t('setup.' + l) }; })} onChange=${function (v) { upd({ skill: v }); }} />
-      <div class="field"><label for="t-you">${t('club.play.you')}</label><input id="t-you" class="input" maxlength="20" autocomplete="nickname" value=${tb.youName} onInput=${function (e) { tb.youName = e.target.value; }} /></div>
-      <div class="stack-sm">
-        <div class="row" style="justify-content:space-between"><span class="label"><strong>${t('club.play.friends')}</strong></span>
-          <span class="stepper"><button type="button" class="icon-btn" aria-label=${t('setup.remove', { name: t('club.play.friendName', { n: tb.friends.length }) })} disabled=${!tb.friends.length} onClick=${function () { tb.friends.pop(); a.emit(); }}><${U.Icon} name="minus" /></button>
-          <span class="tnum" aria-live="polite">${tb.friends.length}</span>
-          <button type="button" class="icon-btn" aria-label=${t('setup.add')} disabled=${count >= 5} onClick=${function () { tb.friends.push({ name: '' }); a.emit(); }}><${U.Icon} name="plus" /></button></span></div>
-        <p class="muted" style="font-size:var(--t-sm)">${t('club.play.friendsHelp')}</p>
-        ${tb.friends.map(function (f, i) { return html`<div class="field"><label for=${'t-f' + i}>${t('club.play.friendName', { n: i + 1 })}</label><input id=${'t-f' + i} class="input" maxlength="20" value=${f.name} onInput=${function (e) { f.name = e.target.value; }} /></div>`; })}
+      <button type="button" class="btn btn--gold btn--lg btn--block" disabled=${!inv.length} onClick=${a.sitDown}><${U.Icon} name="play" />${t('club.play.sit')}</button>
+      <p class="muted" style="font-size:var(--t-sm);text-align:center">${t('club.play.count', { n: inv.length })} · ${t('g3.goal', { n: tb.target })}</p>
+      <details class="more">
+        <summary>${t('club.play.more')}</summary>
+        <div class="stack" style="margin-top:.8rem">
+          <${U.Seg} name="t-skill" legend=${t('club.play.skill')} value=${tb.skill} options=${['easy', 'normal', 'clever'].map(function (l) { return { value: l, label: t('setup.' + l) }; })} onChange=${function (v) { upd({ skill: v }); }} />
+          <${U.Seg} name="t-len" stack=${true} legend=${t('setup.length')} value=${tb.target} options=${[{ value: 6, label: t('setup.short') }, { value: 10, label: t('setup.full') }]} onChange=${function (v) { upd({ target: v }); }} />
+        </div>
+      </details>
+    <//>`;
+  }
+  var KIT_ITEMS = [['rules', 'club.print.i.rules'], ['box', 'club.print.i.box'], ['center-mat', 'club.print.i.center'], ['player-mat', 'club.print.i.player'],
+                   ['chips', 'club.print.i.chips'], ['victims', 'club.print.i.victims'], ['defense', 'club.print.i.defense'], ['scammers', 'club.print.i.scammers']];
+  function Print() {
+    var a = A();
+    return html`<${U.Fragment}>
+      <p class="lead">${t('club.print.lead')}</p>
+      <div class="print-dl">
+        <a class="btn btn--gold btn--lg btn--block" href=${a.kitUrl()} download="Scamboo-Print-and-Play.pdf"><${U.Icon} name="download" />${t('club.print.download')}</a>
+        <p class="muted" style="font-size:var(--t-sm);text-align:center">${t('club.print.meta')} · ${t('club.print.players')}</p>
       </div>
-      <${U.Seg} name="t-len" stack=${true} legend=${t('setup.length')} value=${tb.target} options=${[{ value: 6, label: t('setup.short') }, { value: 10, label: t('setup.full') }]} onChange=${function (v) { upd({ target: v }); }} />
-      <${U.Switch} id="t-trade" label=${t('setup.trading')} help=${t('setup.tradingHelp')} checked=${tb.trading} onChange=${function (v) { upd({ trading: v }); }} />
-      <p class="muted" style="font-size:var(--t-sm)">${t('club.play.first')}</p>
-      <${U.Seg} name="t-first" legend=${t('club.play.firstQ')} value=${tb.lastScam} options=${[0, 1, 2, 3, 4].map(function (v) { return { value: v, label: t('first.' + v) }; })} onChange=${function (v) { upd({ lastScam: v }); }} />
-      <p class="tag tag--gold" style="align-self:flex-start">${t('club.play.count', { n: count })}</p>
-      <button type="button" class="btn btn--gold btn--lg btn--block" disabled=${count < 2} onClick=${a.sitDown}><${U.Icon} name="play" />${t('club.play.sit')}</button>
+      <h3 class="h-gold">${t('club.print.inside')}</h3>
+      <ul class="kit-grid">${KIT_ITEMS.map(function (i) { return html`<li><span class="kit-grid__img"><img src=${U.asset('print/' + i[0] + '.webp')} alt="" width="420" height="320" loading="lazy" /></span><span>${t(i[1])}</span></li>`; })}</ul>
+      <h3 class="h-gold">${t('club.print.how')}</h3>
+      <ol class="stack-sm"><li>${t('club.print.h1')}</li><li>${t('club.print.h2')}</li><li>${t('club.print.h3')}</li><li>${t('club.print.h4')}</li></ol>
+      <p class="callout">${t('club.print.share')}</p>
+      <div class="row"><button type="button" class="btn" onClick=${function () { a.openSection('play'); }}><${U.Icon} name="play" />${t('club.print.tryFirst')}</button>
+        <${U.ReadAloud} text=${t('club.print.title') + '. ' + t('club.print.lead') + ' ' + t('club.print.h1') + ' ' + t('club.print.h2') + ' ' + t('club.print.h3')} /></div>
     <//>`;
   }
 
-  var BODIES = { about: About, tricks: Tricks, victims: Victims, defenses: Defenses, regulars: Regulars, why: Why, call: Call, rules: RulesBody, notes: Notes, play: Play };
+  var BODIES = { about: About, tricks: Tricks, victims: Victims, defenses: Defenses, regulars: Regulars, why: Why, call: Call, rules: RulesBody, notes: Notes, print: Print, play: Play };
   function titleFor(sec) {
     if (sec.id === 'npc') return { eyebrow: t('club.npc.eyebrow'), title: L(D.scammer[sec.npc].name) };
     if (sec.id === 'notes') return { eyebrow: t('club.notes.eyebrow'), title: (SB.notes[SB.i18n.lang()] || SB.notes.en).title };
@@ -270,6 +280,7 @@
   function TopRight() {
     var a = A(), s = a.settings();
     return html`<div class="topright">
+      <button type="button" class="btn btn--ghost print-cta-btn" onClick=${function () { a.openSection('print'); }}><${U.Icon} name="print" /><span class="btn__lbl">${t('club.print.ctaShort')}</span></button>
       <button type="button" class="btn btn--gold play-cta" onClick=${function () { a.openSection('play'); }}><${U.Icon} name="play" />${t('club.nav.play')}</button>
       <div class="seg-pill" role="group" aria-label=${t('lang.switch')}>
         <button type="button" lang="en" aria-pressed=${s.lang === 'en' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'en' }); }}>EN</button>
@@ -301,6 +312,7 @@
           <button type="button" class="btn btn--lg" onClick=${function () { a.enter(false); }}>${t('club.enter.quiet')}</button>
         </div>
         <button type="button" class="btn btn--ghost" onClick=${a.enterPlain}>${t('club.enter.plain')}</button>
+        <a class="enter__kit" href=${a.kitUrl()} download="Scamboo-Print-and-Play.pdf"><${U.Icon} name="download" />${t('club.print.cta')} ${t('club.print.download')}</a>
         <div class="seg-pill" role="group" aria-label=${t('lang.switch')}>
           <button type="button" lang="en" aria-pressed=${a.settings().lang === 'en' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'en' }); }}>English</button>
           <button type="button" lang="zh-Hans" aria-pressed=${a.settings().lang === 'zh' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'zh' }); }}>中文</button>
@@ -322,6 +334,23 @@
     </div></div>`;
   }
 
+  var voiceTick = 0;
+  function VoicePicker() {
+    var a = A(), s = a.settings(), sp = SB.services.speech, lang = s.lang === 'zh' ? 'zh' : 'en';
+    var st = useState(0), force = st[1];
+    useEffect(function () { var alive = true; sp.onChange(function () { if (alive) force(++voiceTick); }); return function () { alive = false; }; }, []);
+    var list = sp.voices(lang).slice(0, 16), key = lang === 'zh' ? 'voiceZh' : 'voiceEn', cur = s[key] || '';
+    var best = list[0];
+    return html`<div class="field"><label for="s-voice-pick">${t('set.voicePick')}</label>
+      <div class="row" style="flex-wrap:wrap">
+        <select id="s-voice-pick" class="input" style="flex:1 1 16rem;min-width:0" value=${cur} onChange=${function (e) { var p = {}; p[key] = e.target.value; a.updateSettings(p); }}>
+          <option value="">${t('set.voiceAuto')}${best ? ' (' + best.name + ')' : ''}</option>
+          ${list.map(function (v, i) { return html`<option value=${v.voiceURI}>${v.name}${i === 0 ? ' · ' + t('set.recommended') : ''}</option>`; })}
+        </select>
+        <button type="button" class="btn" onClick=${function () { sp.speak(t('set.voiceSample')); }}><${U.Icon} name="speaker" />${t('set.voiceTry')}</button>
+      </div>
+      <p class="muted" style="font-size:var(--t-sm);margin-top:.4rem">${t('set.voiceTip')}</p></div>`;
+  }
   function SettingsModal() {
     var a = A(), s = a.settings(), up = a.updateSettings, sp = SB.services.speech;
     return html`<${U.Modal} title=${t('set.title')} id="set-title" wide=${true} onClose=${a.closeModal}>
@@ -336,6 +365,7 @@
         </div>
         <${U.Seg} name="s-font" stack=${true} legend=${t('set.font')} value=${s.font} options=${[{ value: 'atkinson', label: t('set.fontAtkinson') }, { value: 'lexend', label: t('set.fontLexend') }, { value: 'opendyslexic', label: t('set.fontDyslexic') }, { value: 'system', label: t('set.fontSystem') }]} onChange=${function (v) { up({ font: v }); }} />
         ${sp.supported ? html`<div><${U.Switch} id="s-voice" label=${t('set.voice')} help=${t('comfort.voiceDesc')} checked=${!!s.autoRead} onChange=${function (v) { up({ autoRead: v }); }} />
+          <div style="margin-top:.7rem"><${VoicePicker} /></div>
           <div style="margin-top:.7rem"><${U.Seg} name="s-rate" legend=${t('set.rate')} value=${s.rate} options=${[{ value: 0.8, label: t('set.rateSlow') }, { value: 0.95, label: t('set.rateNormal') }]} onChange=${function (v) { up({ rate: v }); }} /></div></div>` : html`<p class="callout">${t('set.noVoice')}</p>`}
         <${U.Seg} name="s-pace" legend=${t('set.pace')} value=${s.pace} options=${[{ value: 'step', label: t('set.paceStep') }, { value: 'slow', label: t('set.paceSlow') }, { value: 'normal', label: t('set.paceNormal') }, { value: 'fast', label: t('set.paceFast') }]} onChange=${function (v) { up({ pace: v }); }} />
         <${U.Seg} name="s-real" legend=${t('set.realLife')} value=${s.realLife} options=${[{ value: 'first', label: t('set.realFirst') }, { value: 'always', label: t('set.realAlways') }, { value: 'off', label: t('set.realOff') }]} onChange=${function (v) { up({ realLife: v }); }} />
@@ -354,7 +384,6 @@
       case 'settings': return html`<${SettingsModal} />`;
       case 'defense': return html`<${G.DefenseModal} />`;
       case 'outcome': return html`<${G.OutcomeModal} />`;
-      case 'tradeOffer': return html`<${G.TradeOfferModal} />`;
       case 'inspect': return html`<${G.InspectModal} />`;
       case 'howto': return html`<${G.HowToModal} />`;
       case 'endConfirm': return html`<${G.ConfirmModal} title=${t('game.endConfirm')} yes=${t('game.endYes')} no=${t('game.endNo')} onYes=${a.endGameNow} />`;
@@ -367,19 +396,18 @@
     var st = useState(0), force = st[1];
     useEffect(function () { A().subscribe(function () { force(function (n) { return n + 1; }); }); }, []);
     var a = A(), s = a.state, inGame = s.route === 'game' || s.route === 'over';
-    var blocked = !!s.modal || !!s.ui.handoff;
+    var blocked = !!s.modal;
     var bubbles = root.document.getElementById('bubbles');
-    if (bubbles) bubbles.hidden = inGame || s.plain || !s.entered;
+    if (bubbles) bubbles.hidden = s.plain || !s.entered || (inGame && (s.route === 'over' || a.tableView() !== '3d'));
     return html`<${U.Fragment}>
       <a class="skip" href="#main-ui">${t('app.skip')}</a>
       <div id="main-ui" inert=${blocked ? true : undefined}>
         ${!s.entered ? html`<${Enter} />` : null}
         ${s.entered && s.plain && !inGame ? html`<${Plain} />` : null}
-        ${s.entered && !s.plain && !inGame ? html`<div class="chrome"><${Menu} /><${TopRight} /><${Hint} />${!s.section ? html`<button type="button" class="btn btn--gold btn--lg fab-play" onClick=${function () { a.openSection('play'); }}><${U.Icon} name="play" />${t('club.nav.play')}</button>` : null}</div><${Panel} />` : null}
+        ${s.entered && !s.plain && !inGame ? html`<div class=${'chrome' + (s.section ? ' chrome--panel' : '')}><${Menu} /><${TopRight} /><${Hint} />${!s.section ? html`<button type="button" class="btn btn--gold btn--lg fab-play" onClick=${function () { a.openSection('play'); }}><${U.Icon} name="play" />${t('club.nav.play')}</button>` : null}</div><${Panel} />` : null}
         ${inGame ? html`<${SB.gameUi.GameRoot} />` : null}
       </div>
       <${ModalHost} />
-      <${SB.gameUi.Handoff} />
       ${s.toast ? html`<div class="toast" role="status">${s.toast}</div>` : null}
     <//>`;
   }

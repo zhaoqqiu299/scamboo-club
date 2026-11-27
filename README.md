@@ -43,7 +43,8 @@ Then open http://localhost:8000.
 
 1. Create a GitHub repository and upload everything in this folder (`index.html` must stay at the top level; the GitHub
    website uploads at most 100 files at a time, so upload the top level first, then each folder).
-2. On vercel.com: Add New → Project → choose the repository → Deploy. No build settings are needed.
+2. On vercel.com: Add New → Project → choose the repository → Deploy. No build settings are needed: `vercel.json`
+   copies the site into `public/`, which Vercel serves.
 3. `robots.txt` and `vercel.json` ask AI crawlers to stay out and add “noai” headers. For more protection, make the
    repository private and turn on Vercel → Firewall → AI Bots → Deny.
 

@@ -214,7 +214,10 @@ const signTex = canvasTex(2048, 640, function (g, w, h) {
 }, { text: true });
 
 let tickerX = 0;
-const tvTex = canvasTex(640, 460, drawTV);
+const tvTex = canvasTex(1024, 736, function (g, w, h) {
+  if (SB.tvPlayer && SB.tvPlayer.active && SB.explainer) { SB.explainer.draw(g, w, h); return; }
+  g.save(); g.scale(w / 640, h / 460); drawTV(g, 640, 460); g.restore();
+});
 tickers.push({ tex: tvTex, every: 70 });
 function drawTV(g, w, h) {
   const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0c1a3a'); gr.addColorStop(1, '#06122a');
@@ -267,40 +270,6 @@ const shieldTex = canvasTex(256, 256, function (g, w, h) {
   g.lineWidth = 14; g.beginPath(); g.moveTo(-34, 2); g.lineTo(-6, 30); g.lineTo(40, -24); g.stroke();
 });
 
-let boardTex = null;
-function makeBoard(imgs) {
-  boardTex = canvasTex(2048, 1280, function (g, w, h) {
-    g.fillStyle = '#9a6a3c'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 26000; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(60,30,10,.25)' : 'rgba(255,220,170,.18)'; g.fillRect(Math.random() * w, Math.random() * h, 2.5, 2.5); }
-    g.fillStyle = '#fff5d6'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.save(); g.translate(w / 2, 92); g.rotate(-0.015); g.fillStyle = '#f7f0dc'; roundRect(g, -620, -58, 1240, 116, 10); g.fill();
-    g.fillStyle = '#b3261e'; fitText(g, lang() === 'zh' ? '谁会被什么骗？' : 'WHO FALLS FOR WHAT?', 1180, 86, '{s}px ' + DISPLAY);
-    g.fillText(lang() === 'zh' ? '谁会被什么骗？' : 'WHO FALLS FOR WHAT?', 0, 4); g.restore();
-    const ids = ['lonely-lizard', 'generous-giraffe', 'brainless-buffalo', 'curious-capybara', 'obnoxious-owl', 'slow-snail', 'paranoid-pigeon', 'snoopy-shark', 'reckless-rhino', 'friendly-frog'];
-    const pts = [];
-    ids.forEach(function (id, i) {
-      const col = i % 5, row = Math.floor(i / 5);
-      const x = 190 + col * 400 + (row ? 40 : 0), y = 330 + row * 470;
-      const rot = ((i * 37) % 9 - 4) * 0.012;
-      g.save(); g.translate(x, y); g.rotate(rot);
-      g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 18; g.shadowOffsetY = 8;
-      g.fillStyle = '#fbf7ee'; g.fillRect(-140, -150, 280, 330); g.shadowColor = 'transparent';
-      const im = imgs[id]; if (im) g.drawImage(im, -120, -130, 240, 240);
-      g.fillStyle = '#2a1a0a'; fitText(g, L(D.victim[id].name), 250, 40, '{s}px ' + DISPLAY); g.fillText(L(D.victim[id].name), 0, 148);
-      g.restore();
-      pts.push([x, y - 150]);
-    });
-    // red string between the photos (the classic evidence-board look)
-    g.strokeStyle = '#d4142a'; g.lineWidth = 5; g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 4;
-    [[0, 1], [1, 6], [2, 3], [3, 8], [4, 9], [5, 6], [7, 8], [0, 5], [2, 7], [4, 3]].forEach(function (p) {
-      g.beginPath(); g.moveTo(pts[p[0]][0], pts[p[0]][1]); g.quadraticCurveTo((pts[p[0]][0] + pts[p[1]][0]) / 2, (pts[p[0]][1] + pts[p[1]][1]) / 2 + 60, pts[p[1]][0], pts[p[1]][1]); g.stroke();
-    });
-    g.shadowColor = 'transparent';
-    pts.forEach(function (p) { g.fillStyle = '#e0101c'; g.beginPath(); g.arc(p[0], p[1], 16, 0, Math.PI * 2); g.fill(); g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.arc(p[0] - 5, p[1] - 5, 5, 0, Math.PI * 2); g.fill(); });
-  }, { text: true });
-  return boardTex;
-}
-
 /* ------------------------------------------------------------------ */
 /* the room                                                            */
 /* ------------------------------------------------------------------ */
@@ -340,20 +309,8 @@ const signFace = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.125), new THREE.M
 signFace.position.z = 0.04; sign.add(signFace);
 at(sign, 0.25, 2.3, -ROOM + 0.05); scene.add(hot(sign, 'about', 'club.obj.about'));
 
-/* vault → defenses */
-const vault = new THREE.Group();
-const steel = mat(0x7d8696, { metalness: 0.85, roughness: 0.38, envMapIntensity: 0.45 });
-const door = cyl(0.95, 0.95, 0.18, steel, 64); door.rotation.x = Math.PI / 2; vault.add(door);
-const ring = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.08, 16, 64), mat(0x4a505c, { metalness: 0.9, roughness: 0.35 })); ring.position.z = 0.02; vault.add(ring);
-const seam = new THREE.Mesh(new THREE.TorusGeometry(0.96, 0.012, 8, 64), glowMat('#34e7ff', 1.5)); seam.position.z = 0.1; vault.add(seam);
-for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; const b = cyl(0.045, 0.045, 0.06, steel, 16); b.rotation.x = Math.PI / 2; b.position.set(Math.cos(a) * 0.8, Math.sin(a) * 0.8, 0.1); vault.add(b); }
-const wheel = new THREE.Group();
-wheel.add(new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.035, 12, 40), mat(0xc9a227, { metalness: 0.9, roughness: 0.25 })));
-for (let i = 0; i < 3; i++) { const s = box(0.64, 0.04, 0.04, mat(0xc9a227, { metalness: 0.9, roughness: 0.25 })); s.rotation.z = i * Math.PI / 3; wheel.add(s); }
-wheel.position.set(0, -0.25, 0.16); vault.add(wheel);
-const shield = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42), new THREE.MeshBasicMaterial({ map: shieldTex, transparent: true, toneMapped: false, color: new THREE.Color(1.15, 1.15, 1.15) }));
-shield.position.set(0, 0.38, 0.11); vault.add(shield);
-at(vault, 3.35, 1.3, -ROOM + 0.12); scene.add(hot(vault, 'defenses', 'club.obj.defenses'));
+/* the defense shield → defenses (built in showcase.js once the helpers exist) */
+const shieldSpot = new THREE.Group(); at(shieldSpot, 3.2, 1.55, -ROOM + 0.12); scene.add(hot(shieldSpot, 'defenses', 'club.obj.defenses'));
 
 /* TV on a credenza → why */
 const tv = new THREE.Group();
@@ -371,8 +328,7 @@ at(tv, -3.15, 0, -ROOM + 0.38); scene.add(hot(tv, 'why', 'club.obj.why'));
 /* evidence board → victims */
 const board = new THREE.Group();
 board.add(at(box(0.06, 1.55, 2.5, mat(0x3a2414, { roughness: 0.6 })), 0, 0, 0));
-const boardFace = new THREE.Mesh(new THREE.PlaneGeometry(2.36, 1.42), mat(0xffffff, { roughness: 0.95 }));
-boardFace.rotation.y = Math.PI / 2; boardFace.position.x = 0.04; board.add(boardFace);
+const boardFaceSpot = new THREE.Group(); boardFaceSpot.rotation.y = Math.PI / 2; boardFaceSpot.position.x = 0.04; board.add(boardFaceSpot);
 at(board, -ROOM + 0.06, 1.75, -2.3); scene.add(hot(board, 'victims', 'club.obj.victims'));
 
 /* bookshelf with the rulebook → rules */
@@ -400,6 +356,7 @@ at(shelf, -ROOM + 0.24, 0, 1.9); scene.add(hot(shelf, 'rules', 'club.obj.rules')
 
 /* glass case with the 10 chips → tricks */
 const vitrine = new THREE.Group();
+const vitrineFocus = new THREE.Object3D(); vitrineFocus.position.set(0, 1.16, 0.42); vitrine.add(vitrineFocus);
 vitrine.add(at(box(1.35, 0.92, 0.8, mat(0x1a0d26, { roughness: 0.4 }), 0.03), 0, 0.46, 0));
 vitrine.add(at(new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.025, 0.81), glowMat('#34e7ff', 1.3)), 0, 0.93, 0));
 const caseLight = new THREE.PointLight(0xbff6ff, 1.2, 1.6, 2); caseLight.position.set(0, 1.5, 0.25); vitrine.add(caseLight);
@@ -414,12 +371,14 @@ function chipMesh(tid, r) {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, r * 0.22, 40), [side, face, face]);
   m.castShadow = true; return m;
 }
+const caseChips = [];
 D.TACTICS.forEach(function (tac, i) {
   const c = chipMesh(tac.id, 0.1);
   const col = i % 5, row = Math.floor(i / 5);
-  c.rotation.x = Math.PI / 2; c.rotation.z = 0;
-  c.position.set(-0.48 + col * 0.24, 1.38 - row * 0.26, row ? 0.08 : -0.08);
-  c.rotation.y = 0; vitrine.add(c);
+  c.rotation.x = Math.PI / 2;
+  const holder = new THREE.Group(); holder.add(c);      // front of the chip faces +z
+  holder.position.set(-0.48 + col * 0.24, 1.38 - row * 0.26, row ? 0.08 : -0.08);
+  vitrine.add(holder); caseChips.push([tac.id, holder]);
 });
 const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.16), new THREE.MeshBasicMaterial({ map: plateTex, transparent: true, toneMapped: false, color: new THREE.Color(1.15, 1.15, 1.15) }));
 plate.position.set(0, 0.74, 0.405); vitrine.add(plate);
@@ -497,6 +456,18 @@ const gameBoard = SB.club3d.makeBoard(THREE, {
   DISPLAY: DISPLAY, BODY: BODY, chipTex: chipTex, relabel: function () { textTextures.forEach(redraw); }
 });
 table.add(gameBoard.group);
+
+/* things you can take down and look at closely (showcase.js) */
+const showcase = SB.club3d.makeShowcase(THREE, {
+  L: L, tt: tt, lang: lang, asset: asset, loadImg: loadImg, canvasTex: canvasTex, roundRect: roundRect, fitText: fitText, drawLogo: drawLogo,
+  DISPLAY: DISPLAY, BODY: BODY, glowMat: glowMat, camera: camera, scene: scene, relabel: function () { textTextures.forEach(redraw); },
+  onDim: function (k) { if (mode === 'room') bloom.strength = 0.55 - 0.4 * k; }
+});
+boardFaceSpot.add(showcase.makeBoard());
+shieldSpot.add(showcase.makeShield());
+caseChips.forEach(function (c) { showcase.register('trick', c[0], c[1], 0.2, 0.2); });
+showcase.addBook('rules', rulebook, new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI / 2, 0)), 0.68);
+showcase.addBook('notes', nb, new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)), 0.72);
 
 /* Print & Play stand by the left wall → print */
 const printStand = new THREE.Group();
@@ -597,6 +568,71 @@ function view(px, py, pz, vx, vz, d, h, shift) {
   else tgt.y -= d * 0.18;
   return { pos: pos, tgt: tgt };
 }
+/* in-world sections: no side panel, the camera frames the object itself */
+const inworld = { kind: null };
+const INWORLD = ['victims', 'defenses', 'tricks', 'why', 'rules', 'notes'];
+function fitObjView(obj, w, h, fillW, fillH, shiftX, shiftY, back) {
+  obj.updateWorldMatrix(true, false);
+  const c = new THREE.Vector3().setFromMatrixPosition(obj.matrixWorld);
+  const n = new THREE.Vector3(0, 0, 1).transformDirection(obj.matrixWorld);
+  const tn = Math.tan(THREE.MathUtils.degToRad(40) / 2), asp = innerWidth / innerHeight;
+  const d = Math.max((h / 2) / (tn * fillH), (w / 2) / (tn * asp * fillW)) + (back || 0);
+  const pos = c.clone().addScaledVector(n, d), tgt = c.clone();
+  const right = new THREE.Vector3().crossVectors(n.clone().negate(), new THREE.Vector3(0, 1, 0)).normalize();
+  const px = (2 * d * tn * asp) / innerWidth;
+  pos.addScaledVector(right, -(shiftX || 0) * px); tgt.addScaledVector(right, -(shiftX || 0) * px);
+  pos.y += (shiftY || 0) * px; tgt.y += (shiftY || 0) * px;
+  return { pos: pos, tgt: tgt };
+}
+/* keep the regulars out of the camera's line of sight while you look at something */
+function inSight(x, z) {
+  const sl = inworld.sight; if (!sl) return false;
+  const rx = x - sl.cx, rz = z - sl.cz, along = rx * sl.dx + rz * sl.dz, side = Math.abs(rx * sl.dz - rz * sl.dx);
+  return along > -0.4 && along < sl.len + 0.5 && side < 0.95;
+}
+function clearSightline(v) {
+  const dx = v.tgt.x - v.pos.x, dz = v.tgt.z - v.pos.z, len = Math.hypot(dx, dz) || 1;
+  inworld.sight = { cx: v.pos.x, cz: v.pos.z, dx: dx / len, dz: dz / len, len: len };
+  npcs.forEach(function (o) {
+    if (o.seatKey || !inSight(o.grp.position.x, o.grp.position.z)) return;
+    let far = null, best = -1;
+    WAYPOINTS.forEach(function (w, i) { if (inSight(w[0], w[1])) return; const d = Math.hypot(w[0] - v.pos.x, w[1] - v.pos.z); if (d > best && clearOfTable([o.grp.position.x, o.grp.position.z], w)) { best = d; far = i; } });
+    if (far != null) { o.wp = far; o.path = [WAYPOINTS[far].slice()]; o.speed = Math.max(o.speed, 1.5); o.idleUntil = performance.now() + 6000; }
+  });
+}
+function menuShift() { return innerWidth >= 1100 && innerHeight >= 680 ? 115 : 0; }
+function inworldView(kind) {
+  const narrow = innerWidth < 700;
+  switch (kind) {
+    case 'victims': return fitObjView(boardFaceSpot, 2.36, 1.42, narrow ? 0.96 : 0.8, 0.66, menuShift(), -20);
+    case 'defenses': return fitObjView(shieldSpot, 2.1, 2.45, narrow ? 0.94 : 0.7, 0.74, menuShift(), -18);
+    case 'tricks': return fitObjView(vitrineFocus, 1.3, 0.62, narrow ? 0.96 : 0.66, 0.5, menuShift(), -10);
+    case 'why': return fitObjView(screen, 0.78, 0.56, narrow ? 0.96 : 0.6, narrow ? 0.34 : 0.52, menuShift(), narrow ? -150 : -95);
+    default: return null;
+  }
+}
+const roomV = new THREE.Vector3();
+function placeRoomHtml() {
+  const els = document.querySelectorAll('[data-room-anchor]');
+  for (let i = 0; i < els.length; i++) {
+    const el = els[i], key = el.getAttribute('data-room-anchor');
+    const r = key === 'tv' ? rectOfMesh(screen, 0.78, 0.56) : showcase.rectOf(key);
+    if (!r || (showcase.current() === key)) { el.style.display = 'none'; continue; }
+    el.style.display = '';
+    if (el.getAttribute('data-place') === 'below') { const w = Math.min(innerWidth - 16, Math.max(r.w, Math.min(600, innerWidth - 24))); el.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.x + r.w / 2 - w / 2)) + 'px'; el.style.top = (r.y + r.h + 10) + 'px'; el.style.width = w + 'px'; }
+    else { el.style.left = (r.x - 3) + 'px'; el.style.top = (r.y - 3) + 'px'; el.style.width = (r.w + 6) + 'px'; el.style.height = (r.h + 6) + 'px'; }
+  }
+}
+function rectOfMesh(o, w, h) {
+  o.updateWorldMatrix(true, false);
+  let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+  [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].forEach(function (c) {
+    roomV.set(c[0], c[1], 0).applyMatrix4(o.matrixWorld).project(camera);
+    const x = (roomV.x + 1) / 2 * innerWidth, y = (1 - roomV.y) / 2 * innerHeight;
+    minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+  });
+  return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+}
 function sectionView(id) {
   switch (id) {
     case 'about': return view(0.25, 2.0, -ROOM, 0.12, 1, 6.2, 0.2, 0.22);
@@ -670,7 +706,7 @@ canvas.addEventListener('pointerup', function (e) {
   if (o && SB.club.onPick) SB.club.onPick(o.userData.section, o.userData.npc || null);
 });
 canvas.addEventListener('wheel', function (e) {
-  if (mode !== 'room' || tween) return;
+  if (mode !== 'room' || tween || inworld.kind) return;
   e.preventDefault();
   const k = e.ctrlKey ? e.deltaY * 0.01 : e.deltaY * 0.0018;
   const dir = camera.position.clone().sub(controls.target);
@@ -771,7 +807,7 @@ function step(now) {
     const k = Math.min(1, (now - tween.start) / tween.dur), e = ease(k);
     camera.position.lerpVectors(tween.p0, tween.p1, e);
     controls.target.lerpVectors(tween.t0, tween.t1, e);
-    if (k >= 1) { const d = tween.done; tween = null; if (mode === 'room') controls.enabled = true; if (d) d(); }
+    if (k >= 1) { const d = tween.done; tween = null; if (mode === 'room' && !inworld.kind) controls.enabled = true; if (d) d(); }
   }
   if (!tween && controls.enabled) controls.update(); else camera.lookAt(controls.target);
 
@@ -792,6 +828,7 @@ function step(now) {
       if ((mode === 'room' || mode === 'seated') && now > n.idleUntil && n !== focusNpc) {
         const opts = WAYPOINTS.map(function (w, i) { return i; }).filter(function (i) {
           if (mode === 'seated' && WAYPOINTS[i][1] > 2.5 && Math.abs(WAYPOINTS[i][0]) < 2.6) return false;
+          if (inworld.sight && inSight(WAYPOINTS[i][0], WAYPOINTS[i][1])) return false;
           return i !== n.wp && clearOfTable([p.x, p.z], WAYPOINTS[i]) && !npcs.some(function (o) { return o !== n && o.wp === i; });
         });
         if (opts.length) { n.wp = opts[Math.floor(Math.random() * opts.length)]; n.path = [WAYPOINTS[n.wp].slice()]; }
@@ -824,7 +861,10 @@ function step(now) {
   if (ringing && !rm) { const w = Math.sin(now / 38) * (Math.sin(now / 600) > 0 ? 1 : 0); tel.rotation.z = w * 0.06; handset.position.y = 0.16 + Math.max(0, w) * 0.02; }
   else { tel.rotation.z = 0; handset.position.y = 0.16; }
   // tv ticker
-  tvAcc += dt * 1000; if (tvAcc > 70) { tvAcc = 0; tickerX += rm ? 0 : 6; redraw(tvTex); }
+  const tvOn = SB.tvPlayer && SB.tvPlayer.active;
+  tvAcc += dt * 1000; if (tvAcc > (tvOn ? 33 : 70)) { tvAcc = 0; if (!tvOn) tickerX += rm ? 0 : 6; redraw(tvTex); }
+  showcase.update(now);
+  if (inworld.kind && mode === 'room') placeRoomHtml();
   // dust drift
   if (!rm) { const a = dust.geometry.attributes.position; for (let i = 0; i < dustN; i++) { let y = a.getY(i) + dt * 0.05; if (y > 3) y = 0.9; a.setY(i, y); } a.needsUpdate = true; }
 
@@ -837,6 +877,7 @@ addEventListener('resize', function () {
   renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
   bloom.setSize(innerWidth, innerHeight); outline.setSize(innerWidth, innerHeight);
   if (mode === 'seated' && !tween) { const v = fitSeatView(); camera.position.copy(v.pos); seatedControls(v); }
+  if (mode === 'room' && inworld.kind && !tween) { const v = inworldView(inworld.kind); if (v) { camera.position.copy(v.pos); controls.target.copy(v.tgt); } }
 });
 
 /* ------------------------------------------------------------------ */
@@ -871,12 +912,36 @@ SB.club = {
       return;
     }
     focusNpc = null;
+    if (INWORLD.indexOf(id) >= 0) { SB.club.inworld.enter(id); return; }
+    if (inworld.kind) SB.club.inworld.leave();
     const v = sectionView(id); if (v) tweenCam(v, 1500);
   },
   home: function () {
     paused = false;
     if (focusNpc) { focusNpc.idleUntil = performance.now() + 1500; focusNpc = null; }
+    if (inworld.kind) SB.club.inworld.leave();
     tweenCam(HOME, 1300);
+  },
+  /* in-world sections: look closely at things in the room instead of a side panel */
+  inworld: {
+    kinds: ['victims', 'defenses', 'tricks', 'why', 'rules', 'notes'],
+    enter: function (kind) {
+      paused = false; outline.selectedObjects = []; label.hidden = true;
+      if (inworld.kind && inworld.kind !== kind) SB.club.inworld.leave(true);
+      inworld.kind = kind;
+      const v = inworldView(kind); if (v) { clearSightline(v); tweenCam(v, 1400); }
+      if (kind === 'why' && SB.tvPlayer) SB.tvPlayer.start();
+    },
+    leave: function (quiet) {
+      if (inworld.kind === 'why' && SB.tvPlayer) { SB.tvPlayer.stop(); redraw(tvTex); }
+      showcase.putAway(); inworld.kind = null; inworld.sight = null; outline.selectedObjects = [];
+    },
+    refit: function () { const v = inworld.kind && inworldView(inworld.kind); if (v) tweenCam(v, 500); },
+    pick: function (key, rectFn, opts) { outline.selectedObjects = []; showcase.pick(key, rectFn, opts); },
+    drop: function (done) { showcase.drop(done); },
+    openBook: function (kind, rectFn, onOpen) { showcase.openBook(kind, rectFn, onOpen); },
+    closeBook: function (kind, done) { showcase.closeBook(kind, done); },
+    hover: function (key) { const it = key && showcase.items[key]; outline.selectedObjects = it && !showcase.busy() ? [it.obj] : []; }
   },
   /* sit down at the table: game.players[0] is you, the others are regulars (p.npc) */
   sit: function (game, done) {
@@ -938,13 +1003,6 @@ SB.club = {
 gameBoard.idle();
 if (SB.app && SB.app.subscribe) SB.app.subscribe(function (s) { if (s.game && (mode === 'seated' || mode === 'seating') && s.route === 'game') { gameBoard.sync(s.game, s.ui); lastSync = s.game; } });
 
-/* build the evidence board once the victim photos have loaded, then start */
-Promise.all(['lonely-lizard', 'generous-giraffe', 'brainless-buffalo', 'curious-capybara', 'obnoxious-owl', 'slow-snail', 'paranoid-pigeon', 'snoopy-shark', 'reckless-rhino', 'friendly-frog']
-  .map(function (id) { return loadImg(asset('victims/' + id + '.webp')).then(function (im) { return [id, im]; }); }))
-  .then(function (list) {
-    const imgs = {}; list.forEach(function (x) { imgs[x[0]] = x[1]; });
-    boardFace.material.map = makeBoard(imgs); boardFace.material.needsUpdate = true;
-  });
 if (document.fonts && document.fonts.load) {
   Promise.all([document.fonts.load('64px "Lilita One"'), document.fonts.load('bold 30px "Atkinson Hyperlegible Next"')]).then(function () { SB.club.relabel(); redraw(signTex); redraw(tvTex); });
 }

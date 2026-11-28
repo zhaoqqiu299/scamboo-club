@@ -7,6 +7,30 @@
   var D = root.SB.i18n.dict;
 
   Object.assign(D.en, {
+    // looking closely at things in the room
+    'iw.hint.victims': 'Tap a photo to take it off the board.', 'iw.hint.defenses': 'Tap a card to take it off the shield.', 'iw.hint.tricks': 'Tap a chip to take it out of the case.',
+    'iw.trick': 'Scam tactic', 'iw.prev': 'Previous', 'iw.next': 'Next', 'iw.count': '{n} of {total}', 'iw.putBack': 'Put it back',
+    'iw.rules.lead': 'Everything you need to play, in six steps. The full rules follow.', 'iw.bookNav': 'Book pages',
+    'iw.prevPage': 'Previous page', 'iw.nextPage': 'Next page', 'iw.pages': 'Pages {a}–{b} of {total}', 'iw.page': 'Page {n} of {total}', 'iw.closeBook': 'Close the book',
+    'club.obj.defenses': 'Shield · Real-life defenses', 'club.defenses.eyebrow': 'The shield',
+
+    // the TV explainer: Why it matters
+    'tv.special': 'SCAM NEWS · SPECIAL REPORT', 'tv.t1': 'WHY IT MATTERS', 'tv.t1b': 'A card game about scams? Here is why.',
+    'tv.s1': 'Scam News, special report. Why does a card game about scams matter?',
+    'tv.t2': 'lost by Americans aged 60+ in 2025', 'tv.src2': 'Source: FBI Internet Crime Report',
+    'tv.s2': 'In 2025, Americans aged sixty and over reported seven point seven billion dollars in scam losses to the FBI.',
+    'tv.t3a': '$3B+ reported to the FTC', 'tv.t3b': 'Most fraud is never reported',
+    'tv.s3': 'And that is only what gets reported. Most fraud is never reported at all, often out of shame.',
+    'tv.t4': 'The same 10 tricks', 'tv.t4b': 'fear · love · greed · kindness · trust',
+    'tv.s4': 'Scammers do not rely on luck. They use the same small set of tricks, pushing on fear, love, greed, kindness and trust.',
+    'tv.t5': 'Practice builds resistance', 'tv.t5b': 'Researchers call it psychological inoculation',
+    'tv.s5': 'Warnings help, but people resist manipulation best after they have practiced spotting it. Like a vaccine, a small, playful dose builds resistance.',
+    'tv.t6': 'Think like a scammer. Learn to defend.', 'tv.t6b': 'Play in the club · Print & Play at home',
+    'tv.s6': 'That is Scamboo. Think like a scammer, and learn to defend. Play here in the club, or print the game and play it at home.',
+    'tv.title': 'Why it matters', 'tv.play': 'Play', 'tv.pause': 'Pause', 'tv.restart': 'Start again', 'tv.prev': 'Previous scene', 'tv.next': 'Next scene',
+    'tv.cc': 'Captions', 'tv.transcript': 'Transcript', 'tv.scene': 'Scene {n} of {total}', 'tv.close': 'Back to the room',
+    'tv.source': 'Sources: FBI Internet Crime Complaint Center, 2025 Internet Crime Report · FTC, Protecting Older Consumers 2025–2026 · Roozenbeek & van der Linden (2019).',
+
     // the regulars think out loud
     'th.collect': '{victim} falls for {needs}.', 'th.still': 'After this I still need {missing}.', 'th.next': 'Then {victim} is mine next turn.',
     'th.collectAny': 'Nobody is close yet. I’ll stock up on {list}.', 'th.attempt': '{victim} is ready to fall for it. Here goes…',
@@ -20,7 +44,7 @@
     'fl.confidence-man.1': 'Trust me, I have a plan.', 'fl.confidence-man.2': 'Patience pays.',
     'fl.sagi-sushi.1': 'Shh… let me think.', 'fl.sagi-sushi.2': 'Quietly now.',
     'set.talk': 'Regulars speak out loud', 'set.talkHelp': 'The regulars and the scam caller say their lines in their own voices.',
-    'club.call.voice': 'Caller’s voice', 'club.call.replay': 'Hear this line again',
+    'club.call.voice': 'Caller’s voice', 'club.call.another': 'Take the next call', 'club.call.lead': 'Somebody is calling the club. Every regular has a scam of their own. Listen, and watch which tricks light up.', 'club.call.replay': 'Hear this line again',
 
     // seat panel (solo: you and the regulars)
     'club.play.lead': 'Pick who sits with you. They play as themselves. You get a secret Scammer Card and a Defense Card.',
@@ -73,6 +97,28 @@
   });
 
   Object.assign(D.zh, {
+    'iw.hint.victims': '点一张照片，把它从板上取下来看看。', 'iw.hint.defenses': '点一张卡，把它从盾牌上取下来看看。', 'iw.hint.tricks': '点一枚筹码，把它从柜子里拿出来看看。',
+    'iw.trick': '骗术', 'iw.prev': '上一个', 'iw.next': '下一个', 'iw.count': '第 {n} 个，共 {total} 个', 'iw.putBack': '放回去',
+    'iw.rules.lead': '六步就能学会，后面附有完整规则。', 'iw.bookNav': '翻页',
+    'iw.prevPage': '上一页', 'iw.nextPage': '下一页', 'iw.pages': '第 {a}–{b} 页，共 {total} 页', 'iw.page': '第 {n} 页，共 {total} 页', 'iw.closeBook': '合上书',
+    'club.obj.defenses': '盾牌 · 现实中的防骗方法', 'club.defenses.eyebrow': '盾牌',
+
+    'tv.special': '诈骗新闻 · 特别报道', 'tv.t1': '为什么这很重要', 'tv.t1b': '一款讲诈骗的卡牌游戏？原因在这里。',
+    'tv.s1': '诈骗新闻特别报道。一款讲诈骗的卡牌游戏，为什么重要？',
+    'tv.t2': '2025年美国60岁以上人群的诈骗损失', 'tv.src2': '来源：FBI 互联网犯罪报告',
+    'tv.s2': '2025年，美国60岁及以上的人向FBI报告的诈骗损失高达77亿美元。',
+    'tv.t3a': '向FTC报告的超过30亿美元', 'tv.t3b': '大多数诈骗从未被报告',
+    'tv.s3': '而这还只是被报告的部分。大多数诈骗从来没有被报告，很多人是因为觉得丢脸。',
+    'tv.t4': '同样的10种骗术', 'tv.t4b': '恐惧 · 爱 · 贪念 · 善良 · 信任',
+    'tv.s4': '骗子靠的不是运气，而是同一小套骗术，专门利用恐惧、爱、贪念、善良和信任。',
+    'tv.t5': '练习能增强抵抗力', 'tv.t5b': '研究者称之为“心理免疫”',
+    'tv.s5': '警示有帮助，但人们只有练习过识别操控，才最能抵抗它。就像疫苗一样，小剂量、好玩的接触能带来抵抗力。',
+    'tv.t6': '像骗子一样思考，学会保护自己。', 'tv.t6b': '在俱乐部里玩 · 打印回家玩',
+    'tv.s6': '这就是 Scamboo。像骗子一样思考，学会保护自己。在俱乐部里玩，或者把游戏打印出来回家玩。',
+    'tv.title': '为什么这很重要', 'tv.play': '播放', 'tv.pause': '暂停', 'tv.restart': '重新播放', 'tv.prev': '上一段', 'tv.next': '下一段',
+    'tv.cc': '字幕', 'tv.transcript': '文字稿', 'tv.scene': '第 {n} 段，共 {total} 段', 'tv.close': '回到房间',
+    'tv.source': '来源：FBI 互联网犯罪投诉中心《2025年互联网犯罪报告》· 美国联邦贸易委员会《保护老年消费者 2025–2026》· Roozenbeek & van der Linden (2019)。',
+
     'th.collect': '{victim}会被{needs}骗到。', 'th.still': '拿完还差{missing}。', 'th.next': '下一轮{victim}就是我的了。',
     'th.collectAny': '还没有快到手的。我先囤点{list}。', 'th.attempt': '{victim}快上钩了。开始！',
     'th.pass': '没什么能用的了，我这轮跳过。', 'th.return': '筹码太多了，我放回{list}。',
@@ -85,7 +131,7 @@
     'fl.confidence-man.1': '相信我，我有计划。', 'fl.confidence-man.2': '耐心才有回报。',
     'fl.sagi-sushi.1': '嘘……让我想想。', 'fl.sagi-sushi.2': '悄悄地来。',
     'set.talk': '常客们大声说话', 'set.talkHelp': '常客和诈骗来电会用各自的声音说出台词。',
-    'club.call.voice': '来电者的声音', 'club.call.replay': '再听一遍这句',
+    'club.call.voice': '来电者的声音', 'club.call.another': '接下一个电话', 'club.call.lead': '有人打电话到俱乐部。每位常客都有自己的骗局。听一听，看看哪些骗术会亮起来。', 'club.call.replay': '再听一遍这句',
 
     'club.play.lead': '选几位常客和你同桌。他们扮演自己。你会拿到一张秘密骗子牌和一张防御牌。',
     'club.play.who': '和你一起玩的人（1到4位）', 'club.play.more': '更多选项', 'club.play.min': '请至少邀请一位常客。',

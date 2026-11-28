@@ -26,15 +26,15 @@ at home. English and 简体中文.
 | Object in the room | Section |
 |---|---|
 | Neon sign | About the game |
-| Glass case of chips | The 10 tricks |
-| Evidence board | The victims |
-| Vault | The defenses |
+| Glass case of chips | The 10 tricks (take a chip out to look closer) |
+| Evidence board | The victims (18 polaroids: take one off the board) |
+| Shield on the back wall | The defenses (take a card off the shield) |
 | The six standees | The regulars |
-| Scam News TV | Why it matters |
-| Red rotary phone | Answer a scam call |
-| Rulebook on the shelf | How to play |
+| Scam News TV | Why it matters (a short narrated report with captions) |
+| Red rotary phone | Answer a scam call (a different regular calls each time) |
+| Rulebook on the shelf | How to play (the book flies out and opens) |
 | Print & Play stand (by the left wall) | Download the print-at-home kit |
-| Notebook on the desk | Designer’s notes |
+| Notebook on the desk | Designer’s notes (opens as a book) |
 | Game table | Take a seat, then play on the table |
 
 ## Run it
@@ -64,6 +64,10 @@ css/club.css            design tokens, club overlays, game table
 js/club/scene.js        the 3D club (ES module): room, camera, seating, frame loop
 js/club/characters.js   the six regulars as 3D characters (built from primitives)
 js/club/board3d.js      the game on the table: mats, cards, chips and their moves
+js/club/showcase.js     the evidence board, the defense shield, flying books, and taking things off the wall
+js/club/inworld.js      close-up cards, book pages and the TV player (HTML over the 3D room)
+js/club/explainer.js    the "Why it matters" report on the TV
+js/club/thoughts.js     what the regulars think out loud before they act
 js/club/ui.js           enter screen, menu, section panels, settings, simple version
 js/club/content.js      what the regulars say, the scam call script
 js/game/table.js        the HUD over the 3D table, the list view, and the dialogs

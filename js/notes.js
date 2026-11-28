@@ -71,9 +71,10 @@
       { id: 'club', h: 'The club: a space to explore before you play', blocks: [
         'Most people will not read a rulebook about scams, but they will poke around an interesting room. The club works as a digital marketing experience for the game: it creates curiosity first, then turns that curiosity into play.',
         { list: [
-          'One object, one idea. Each glowing object holds one part of the game: the neon sign (what it is), the glass case (the 10 tricks), the evidence board (the victims), the vault (the defenses), the TV (why it matters), the rulebook and the designer’s notebook.',
+          'One object, one idea. Each glowing object holds one part of the game: the neon sign (what it is), the glass case (the 10 tricks), the evidence board (the victims), the shield (the defenses), the TV (why it matters), the rulebook and the designer’s notebook.',
+          'Look closer, not away. Nothing opens in a side panel: photos come off the evidence board, Defense Cards come off the shield and chips come out of the glass case, each enlarged next to its card; the rulebook and the notebook fly out and open in front of you with large type; “Why it matters” plays as a short news report on the TV, with narration, captions and a transcript.',
           'Social presence. Six scammer characters wander the club and talk in their own voice (“This is serious. You need to cooperate immediately.”). Visitors meet the personas before they meet them at the table, and choose who to invite.',
-          'Learning by doing, even before the game. The ringing phone plays a short scam call: the caller speaks every line out loud, each trick lights up as it is used, and the visitor chooses how to respond.',
+          'Learning by doing, even before the game. The ringing phone plays a short scam call from a different regular each time (a fake officer, a prize, a flash sale, a grandchild in trouble, tech support, a romance): the caller speaks every line out loud, each trick lights up as it is used, and the visitor chooses how to respond.',
           'Thinking out loud. Before a regular acts, they pause and say their reasoning (“Lonely Lizard falls for Flattery. After this I still need one more.”), then what they do, then their pitch, each in their own voice. This makes the scammer’s plan visible, the way an expert models a strategy in a cognitive apprenticeship (Collins et al., 1989).',
           'Choice and autonomy. Visitors explore in any order and decide when to sit down, which supports intrinsic motivation (Ryan & Deci, 2000).',
           'A plain path for everyone. Every object is also in the menu, the menu works without 3D, and a simple version opens automatically when a device cannot show 3D.',
@@ -171,9 +172,10 @@
       { id: 'club', h: '俱乐部：开玩之前先探索', blocks: [
         '大多数人不会去读一本讲诈骗的规则书，但会好奇地在一个有趣的房间里东看西看。俱乐部是这款游戏的数字营销体验：先激发好奇心，再把好奇心变成游戏。',
         { list: [
-          '一件物品，一个理念。每件发光的物品承载游戏的一部分：霓虹招牌（这是什么）、玻璃柜（10种骗术）、线索板（受害者）、保险柜（防骗方法）、电视（为什么重要）、规则书和设计笔记。',
+          '一件物品，一个理念。每件发光的物品承载游戏的一部分：霓虹招牌（这是什么）、玻璃柜（10种骗术）、线索板（受害者）、盾牌（防骗方法）、电视（为什么重要）、规则书和设计笔记。',
+          '凑近看，而不是移开视线。不再从侧边弹出面板：照片从线索板上取下来，防御牌从盾牌上取下来，筹码从玻璃柜里拿出来，都会放大并配上介绍；规则书和笔记本会飞出来在你面前翻开，字体很大；“为什么这很重要”在电视上播放成一段简短的新闻报道，有配音、字幕和文字稿。',
           '社交临场感。六位骗子角色在俱乐部里走动，用自己的口吻说话（“事态严重，请立即配合。”）。访客先在房间里认识这些人设，再在牌桌上与他们交手，并自己决定邀请谁。',
-          '开玩之前就动手学。响铃的电话会播放一段简短的诈骗来电：来电者会把每一句话都说出来，每用到一种骗术就亮起来，访客自己选择如何应对。',
+          '开玩之前就动手学。响铃的电话每次都由不同的常客打来（假警官、中奖、限时特卖、孙子出事、电脑技术支持、网恋），来电者会把每一句话都说出来，每用到一种骗术就亮起来，访客自己选择如何应对。',
           '把想法说出来。常客行动之前会停一下，说出自己的思路（“寂寞蜥蜴会被花言巧语骗到。拿完还差一枚。”），再说要做什么，最后念出骗局台词，每个人都有自己的声音。这让骗子的计划看得见，就像认知学徒制中专家示范策略一样（Collins et al., 1989）。',
           '选择与自主。访客可以按任意顺序探索，自己决定何时坐下，这有助于激发内在动机（Ryan & Deci, 2000）。',
           '人人都有简单通道。每件物品也都在菜单里，菜单不依赖3D；设备无法显示3D时会自动打开简易版。',

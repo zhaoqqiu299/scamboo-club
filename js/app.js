@@ -23,7 +23,8 @@
     route: 'club', section: null, settings: S.settings.load(),
     invited: ['officer-whang', 'perfect-lover-alex', 'scamboo'],
     table: { skill: 'easy', target: 6 },
-    game: null, ui: freshUi(), log: [], modal: null, toast: null, callStep: 0, callChoice: null, callDeclined: false
+    game: null, ui: freshUi(), log: [], modal: null, toast: null, callStep: 0, callChoice: null, callDeclined: false,
+    callIdx: Math.floor(Math.random() * 6)
   };
   var listeners = [], timer = null, toastTimer = null, bannerTimer = null, logId = 0, thinkToken = 0;
 
@@ -91,6 +92,7 @@
   function ringSoon(ms) {
     setTimeout(function () {
       if (!state.entered || state.route !== 'club' || (state.section && state.section.id === 'call')) return;
+      state.callIdx++;   // a different regular rings each time
       if (SB.club && SB.club.ring) SB.club.ring(true);
       if (SB.sound) SB.sound.ring(true);
       setTimeout(function () { if (SB.club && SB.club.ring) SB.club.ring(false); if (SB.sound) SB.sound.ring(false); ringSoon(26000); }, 5200);
@@ -442,6 +444,7 @@
   SB.app = {
     get state() { return state; }, settings: settings, updateSettings: updateSettings, subscribe: subscribe, set: set, emit: emit,
     SECTIONS: SECTIONS, NPC_COLORS: NPC_COLORS, YOU: YOU, enter: enter, enterPlain: enterPlain, clubReady: clubReady, clubFailed: clubFailed,
+    nextCall: function () { S.speech.stop(); state.callIdx++; state.callStep = 0; state.callChoice = null; state.callDeclined = false; emit(); },
     openSection: openSection, closeSection: closeSection, toggleInvite: toggleInvite, sitDown: sitDown, startPlay: startPlay, leaveTable: leaveTable, playAgain: playAgain,
     tableView: tableView, setTableView: setTableView, kitUrl: kitUrl, voicesOn: voicesOn,
     name: name, say: say, soloHuman: soloHuman, humans: humans, isSoloYou: isSoloYou, npcOf: npcOf, colorOf: colorOf,

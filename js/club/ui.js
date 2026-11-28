@@ -86,8 +86,8 @@
       <div class="reg-list">${D.SCAMMERS.map(function (s) {
         var inv = a.state.invited.indexOf(s.id) >= 0;
         return html`<button type="button" class="reg" style=${'--c:' + a.NPC_COLORS[s.id]} onClick=${function () { a.openSection('npc', s.id); }}>
-          <img src=${sc(s.id)} alt="" width="262" height="262" /><span class="reg__name">${L(s.name)}</span><span class="muted" style="font-size:var(--t-sm)">${L(s.style)}</span>
-          ${inv ? html`<span class="tag tag--gold">${t('club.npc.invited')}</span>` : null}</button>`;
+          <img src=${sc(s.id)} alt="" width="262" height="262" /><span class="reg__txt"><span class="reg__name">${L(s.name)}</span><span class="reg__style">${L(s.style)}</span></span>
+          ${inv ? html`<span class="tag tag--gold"><${U.Icon} name="check" cls="inline-ico" /><span class="vh"> ${t('club.npc.invited')}</span></span>` : null}</button>`;
       })}</div>
     <//>`;
   }
@@ -121,20 +121,21 @@
     <//>`;
   }
   function Call() {
-    var a = A(), s = a.state, call = C.CALL;
+    var a = A(), s = a.state, call = C.CALLS[s.callIdx % C.CALLS.length], who = call.who;
     var lang = SB.i18n.lang();
     var sp = SB.services.speech, talk = a.voicesOn();
-    function sayLine(ln) { if (ln) sp.speakAs('officer-whang', L(ln.text)); }
+    function sayLine(ln) { if (ln) sp.speakAs(who, L(ln.text)); }
     // every new line of the call is spoken by the caller as it appears
     function next() { var n = s.callStep + 1; a.set({ callStep: n }); if (a.voicesOn()) sayLine(call.lines[n - 1]); if (SB.sound) SB.sound.sfx('tick'); }
     function toggleVoice() { var on = !a.voicesOn(); a.updateSettings({ talk: on }); if (on) sayLine(call.lines[s.callStep - 1]); else sp.stop(); }
     function choose(i, c) { a.set({ callChoice: i }); SB.sound && SB.sound.sfx(c.good ? 'block' : 'scam'); if (a.voicesOn()) sp.speak(L(c.reply)); }
     if (s.callDeclined) return html`<${U.Fragment}><p class="callout callout--good">${t('club.call.declined')}</p>
-      <button type="button" class="btn" onClick=${function () { a.set({ callDeclined: false, callStep: 0 }); }}>${t('club.call.again')}</button><//>`;
+      <div class="row"><button type="button" class="btn" onClick=${function () { a.set({ callDeclined: false, callStep: 0 }); }}>${t('club.call.again')}</button>
+        <button type="button" class="btn btn--cyan" onClick=${a.nextCall}><${U.Icon} name="call" />${t('club.call.another')}</button></div><//>`;
     if (!s.callStep) return html`<${U.Fragment}>
       <p class="lead">${t('club.call.lead')}</p>
       <div class="call__screen" style="align-items:center;text-align:center">
-        <img src=${sc('officer-whang')} alt="" width="262" height="262" class="call__ring" style="width:6rem;height:6rem;border-radius:50%;border:4px solid #3d8bff" />
+        <img src=${sc(who)} alt="" width="262" height="262" class="call__ring" style=${'width:6rem;height:6rem;border-radius:50%;border:4px solid ' + a.NPC_COLORS[who]} />
         <strong>${L(call.caller)}</strong>
         <div class="row" style="justify-content:center">
           <button type="button" class="btn btn--cyan btn--lg" onClick=${next}><${U.Icon} name="call" />${t('club.call.answer')}</button>
@@ -147,7 +148,7 @@
     var used = {}; shown.forEach(function (ln) { ln.tactics.forEach(function (k) { used[k] = true; }); });
     return html`<${U.Fragment}>
       <div class="call__screen">
-        <div class="call__who"><img src=${sc('officer-whang')} alt="" width="262" height="262" /><strong>${L(call.caller)}</strong>
+        <div class="call__who"><img src=${sc(who)} alt="" width="262" height="262" style=${'border-color:' + a.NPC_COLORS[who]} /><strong>${L(call.caller)}</strong>
           <button type="button" class="icon-btn call__voice" aria-pressed=${talk ? 'true' : 'false'} aria-label=${t('club.call.voice')} title=${t('club.call.voice')} onClick=${toggleVoice}><${U.Icon} name=${talk ? 'speaker' : 'mute'} /></button></div>
         <div class="stack-sm" aria-live="polite">${shown.map(function (ln) {
           return html`<div class="call__line"><div class="call__say"><p>${L(ln.text)}</p>
@@ -161,7 +162,8 @@
         ${s.callChoice == null ? call.choices.map(function (c, i) { return html`<button type="button" class="opt" onClick=${function () { choose(i, c); }}>${L(c.label)}</button>`; })
           : html`<p class=${'callout ' + (call.choices[s.callChoice].good ? 'callout--good' : 'callout--bad')} role="status">${L(call.choices[s.callChoice].reply)}</p>
                  <p class="muted">${L(call.defense)}</p>
-                 <div class="row"><button type="button" class="btn" onClick=${function () { sp.stop(); a.set({ callStep: 0, callChoice: null }); }}>${t('club.call.again')}</button></div>`}
+                 <div class="row"><button type="button" class="btn" onClick=${function () { sp.stop(); a.set({ callStep: 0, callChoice: null }); }}>${t('club.call.again')}</button>
+                   <button type="button" class="btn btn--cyan" onClick=${a.nextCall}><${U.Icon} name="call" />${t('club.call.another')}</button></div>`}
       </div>` : null}
       <p class="muted" style="font-size:var(--t-sm)">${t('club.call.tricks')}:</p><${U.ChipList} ids=${D.TACTIC_IDS.filter(function (k) { return used[k]; })} size="sm" />
     <//>`;
@@ -405,6 +407,7 @@
     var st = useState(0), force = st[1];
     useEffect(function () { A().subscribe(function () { force(function (n) { return n + 1; }); }); }, []);
     var a = A(), s = a.state, inGame = s.route === 'game' || s.route === 'over';
+    var inWorld = !!(s.section && SB.inworld && SB.inworld.kinds.indexOf(s.section.id) >= 0 && SB.club && SB.club.inworld && !s.clubFailed);
     var blocked = !!s.modal;
     var bubbles = root.document.getElementById('bubbles');
     if (bubbles) bubbles.hidden = s.plain || !s.entered || (inGame && (s.route === 'over' || a.tableView() !== '3d'));
@@ -413,7 +416,7 @@
       <div id="main-ui" inert=${blocked ? true : undefined}>
         ${!s.entered ? html`<${Enter} />` : null}
         ${s.entered && s.plain && !inGame ? html`<${Plain} />` : null}
-        ${s.entered && !s.plain && !inGame ? html`<div class=${'chrome' + (s.section ? ' chrome--panel' : '')}><${Menu} /><${TopRight} /><${Hint} />${!s.section ? html`<button type="button" class="btn btn--gold btn--lg fab-play" onClick=${function () { a.openSection('play'); }}><${U.Icon} name="play" />${t('club.nav.play')}</button>` : null}</div><${Panel} />` : null}
+        ${s.entered && !s.plain && !inGame ? html`<div class=${'chrome' + (s.section && !inWorld ? ' chrome--panel' : '')}><${Menu} /><${TopRight} /><${Hint} />${!s.section ? html`<button type="button" class="btn btn--gold btn--lg fab-play" onClick=${function () { a.openSection('play'); }}><${U.Icon} name="play" />${t('club.nav.play')}</button>` : null}</div>${inWorld ? html`<${SB.inworld.InWorld} />` : html`<${Panel} />`}` : null}
         ${inGame ? html`<${SB.gameUi.GameRoot} />` : null}
       </div>
       <${ModalHost} />

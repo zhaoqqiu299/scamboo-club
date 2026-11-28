@@ -670,3 +670,7 @@ details.more > summary { cursor: pointer; font-weight: 700; min-height: 2rem; di
 .tv-transcript ol { display: flex; flex-direction: column; gap: .4rem; }
 .tv-transcript__go { text-align: left; background: none; border: 0; padding: .3rem .2rem; cursor: pointer; color: var(--ink); border-radius: 8px; }
 .tv-transcript li.is-now .tv-transcript__go { color: var(--gold); font-weight: 700; }
+/* the onboarding video guide */
+.guide-video { width: min(100%, calc((100vh - 23rem) * 16 / 9)); width: min(100%, calc((100dvh - 23rem) * 16 / 9)); min-width: min(100%, 18rem); margin-inline: auto;
+  aspect-ratio: 16 / 9; border-radius: var(--r); background: #000; border: 2px solid var(--line-2); display: block; }
+.watch__len { font-family: var(--font-body); font-weight: 400; opacity: .85; font-size: .85em; }

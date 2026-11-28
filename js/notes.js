@@ -18,6 +18,7 @@
     'Fiorella, L., & Mayer, R. E. (2016). Eight ways to promote generative learning. Educational Psychology Review, 28(4), 717–741.',
     'Hake, R. R. (1998). Interactive-engagement versus traditional methods: A six-thousand-student survey of mechanics test data for introductory physics courses. American Journal of Physics, 66(1), 64–74.',
     'Kolb, D. A. (1984). Experiential learning: Experience as the source of learning and development. Prentice Hall.',
+    'Mayer, R. E. (2009). Multimedia learning (2nd ed.). Cambridge University Press.',
     'McGuire, W. J. (1964). Inducing resistance to persuasion: Some contemporary approaches. Advances in Experimental Social Psychology, 1, 191–229.',
     'Rello, L., & Baeza-Yates, R. (2013). Good fonts for dyslexia. Proceedings of the 15th International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS ’13).',
     'Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science, 17(3), 249–255.',
@@ -78,6 +79,7 @@
           'Thinking out loud. Before a regular acts, they pause and say their reasoning (“Lonely Lizard falls for Flattery. After this I still need one more.”), then what they do, then their pitch, each in their own voice. This makes the scammer’s plan visible, the way an expert models a strategy in a cognitive apprenticeship (Collins et al., 1989).',
           'Choice and autonomy. Visitors explore in any order and decide when to sit down, which supports intrinsic motivation (Ryan & Deci, 2000).',
           'A plain path for everyone. Every object is also in the menu, the menu works without 3D, and a simple version opens automatically when a device cannot show 3D.',
+          'A video guide before you start. A short guide (under two minutes, English and Chinese) walks through the club in 11 numbered steps, recorded from the real site, with a spotlight on what to press and large captions. Numbered steps and highlights follow the segmenting and signaling principles of multimedia learning (Mayer, 2009). The device can read each caption aloud, and the video waits for the voice to finish, so people who cannot see the captions still get every step; a text transcript sits under the video.',
           'Play where you sit. There is no separate game screen: you sit down and the game is dealt onto the club’s table, using the Center Mat and Player Mat from the print edition redrawn in the club’s style. Chips fly to whoever takes them and victim cards slide to whoever scams them, so the rules are seen, not only read.',
           'From screen to kitchen table. The Print & Play stand, a button that is always on screen and the end of every game all lead to the free print-at-home kit, because the goal is for families to play the real board game together.'
         ] }
@@ -179,6 +181,7 @@
           '把想法说出来。常客行动之前会停一下，说出自己的思路（“寂寞蜥蜴会被花言巧语骗到。拿完还差一枚。”），再说要做什么，最后念出骗局台词，每个人都有自己的声音。这让骗子的计划看得见，就像认知学徒制中专家示范策略一样（Collins et al., 1989）。',
           '选择与自主。访客可以按任意顺序探索，自己决定何时坐下，这有助于激发内在动机（Ryan & Deci, 2000）。',
           '人人都有简单通道。每件物品也都在菜单里，菜单不依赖3D；设备无法显示3D时会自动打开简易版。',
+          '开始前先看一段视频指南。一段不到两分钟的指南（中英文各一版）用真实网站录制，分 11 个编号步骤带你走一遍俱乐部，用聚光灯标出要点的地方，并配有大字幕。编号步骤和高亮提示遵循多媒体学习的“分段”和“标记”原则（Mayer, 2009）。设备可以朗读每条字幕，视频会等朗读说完再继续，看不清字幕的人也能听到每一步；视频下方附有文字稿。',
           '坐下就开玩。没有单独的游戏界面：一坐下，牌就发在俱乐部的牌桌上，用的是打印版里的中央桌垫和玩家垫，并按俱乐部的风格重新绘制。筹码会飞到拿走它的人面前，受害者卡会滑到骗到他的人那里，规则看得见，而不只是读出来。',
           '从屏幕回到餐桌。打印版展台、一直在屏幕上的按钮和每局结束时的提示，都会引向免费的打印版，因为最终目的是让一家人一起玩真正的桌游。'
         ] }

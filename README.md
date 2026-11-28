@@ -14,6 +14,10 @@ at home. English and 简体中文.
   redrawn in the club's style on the oval table; chips fly to whoever takes them and victim cards slide to whoever
   scams them. You play against the regulars (18 victims, 10 tricks, 10 defenses, 10-chip limit; first to 6 or 10).
   Three short steps before the first turn, a hint for the next move, and real buttons over every chip and card.
+- **Video guide:** an onboarding video (under two minutes, English and Chinese, captions in the picture, transcript in
+  the dialog) on the welcome screen, in the seat panel and in the simple version (`assets/video/`). A hidden
+  descriptions track lets the device read each caption aloud, and the video waits for the voice when it needs longer.
+  `tools/video/` records it again from the real site.
 - **Print & Play:** a stand in the room, a button that is always on screen and the end of every game lead to the
   free print-at-home kit (`assets/print/scamboo-print-at-home.pdf`).
 - **Access:** a menu reaches everything without the 3D room, a simple version opens automatically when a device

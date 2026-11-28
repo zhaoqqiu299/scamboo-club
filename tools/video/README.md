@@ -1,0 +1,19 @@
+# Onboarding video
+
+The video guide in `assets/video/` is recorded from the real site, so it can be made again after the site changes.
+
+1. Serve the site: `npm start` (port 8766).
+2. Take the screenshots (1920×1080, one set per language) with Playwright:
+   `LANG2=en node tools/video/capture.js` and `LANG2=zh node tools/video/capture.js` (writes `shots/<lang>/`).
+3. Convert the site's fonts for Pillow, once: for each of `lilita-one-latin-400-normal`,
+   `atkinson-hyperlegible-next-latin-400-normal` and `atkinson-hyperlegible-next-latin-700-normal`, run
+   `fonttools ttLib.woff2 decompress assets/fonts/<name>.woff2 -o tools/video/fonts/<name>.ttf`.
+   Chinese uses WenQuanYi Zen Hei (`fonts-wqy-zenhei`).
+4. Render (Pillow, NumPy, ffmpeg): `python3 tools/video/render.py en` and `... zh`. Each makes a 1080p MP4 with
+   captions in the picture, generated music, a poster and `.srt`/`.vtt` captions in `out/<lang>/`.
+5. Make the web copies:
+   `ffmpeg -i out/en/scamboo-onboarding-en.mp4 -vf scale=1280:720:flags=lanczos -c:v libx264 -preset slow -crf 23 -c:a aac -b:a 96k -movflags +faststart assets/video/scamboo-onboarding-en.mp4`,
+   then copy the `.vtt` and a 1280×720 poster next to it.
+
+The `.vtt` file is the video's descriptions track: the site reads each caption aloud and holds the picture until
+the voice is done. Keep the caption text in `render.py` and the transcript in `js/i18n-v3.js` (`vid.*`) in step.

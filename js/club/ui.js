@@ -208,6 +208,7 @@
         })}</div></fieldset>
       <button type="button" class="btn btn--gold btn--lg btn--block" disabled=${!inv.length} onClick=${a.sitDown}><${U.Icon} name="play" />${t('club.play.sit')}</button>
       <p class="muted" style="font-size:var(--t-sm);text-align:center">${t('club.play.count', { n: inv.length })} · ${t('g3.goal', { n: tb.target })}</p>
+      <div style="text-align:center"><${WatchGuide} /></div>
       <details class="more">
         <summary>${t('club.play.more')}</summary>
         <div class="stack" style="margin-top:.8rem">
@@ -321,6 +322,7 @@
           <button type="button" class="btn btn--gold btn--lg" data-autofocus onClick=${function () { a.enter(true); }}><${U.Icon} name="speaker" />${t('club.enter.go')}</button>
           <button type="button" class="btn btn--lg" onClick=${function () { a.enter(false); }}>${t('club.enter.quiet')}</button>
         </div>
+        <${WatchGuide} cls="btn--cyan" />
         <button type="button" class="btn btn--ghost" onClick=${a.enterPlain}>${t('club.enter.plain')}</button>
         <a class="enter__kit" href=${a.kitUrl()} download="Scamboo-Print-and-Play.pdf"><${U.Icon} name="download" />${t('club.print.cta')} ${t('club.print.download')}</a>
         <div class="seg-pill" role="group" aria-label=${t('lang.switch')}>
@@ -335,7 +337,7 @@
     var a = A(), sec = a.state.section || { id: 'about' };
     if (!a.state.section) a.state.section = sec;
     return html`<div class="plain"><div class="plain__inner">
-      <div class="stack-sm"><p class="eyebrow">${t('club.enter.kicker')}</p><h1 style="font-size:var(--t-2xl)">${t('club.plain.title')}</h1><p class="lead">${t('club.plain.lead')}</p></div>
+      <div class="stack-sm"><p class="eyebrow">${t('club.enter.kicker')}</p><h1 style="font-size:var(--t-2xl)">${t('club.plain.title')}</h1><p class="lead">${t('club.plain.lead')}</p><div><${WatchGuide} cls="btn--cyan" /></div></div>
       <nav class="plain__nav" aria-label=${t('club.menu')}>
         ${NAV.concat([['play', 'play']]).map(function (n) { return html`<button type="button" class=${'pill' + (n[0] === 'play' ? ' pill--play' : '')} aria-current=${sec.id === n[0] ? 'true' : null} onClick=${function () { a.openSection(n[0]); }}><${U.Icon} name=${n[1]} />${t('club.nav.' + n[0])}</button>`; })}
       </nav>
@@ -388,11 +390,77 @@
     <//>`;
   }
 
+  /* the onboarding video guide. The captions are part of the picture; a hidden
+     descriptions track holds the same text, so the device can read each step aloud,
+     and the video waits for the voice when it needs longer (extended description). */
+  var vidNarr = { on: false };
+  function VideoModal() {
+    var a = A(), sp = SB.services.speech, lang = SB.i18n.lang() === 'zh' ? 'zh' : 'en';
+    var base = 'assets/video/scamboo-onboarding-' + lang;
+    var st = useState(function () { return sp.supported && a.settings().talk !== false; }), narr = st[0], setNarr = st[1];
+    vidNarr.on = narr;
+    var ctl = useState({})[0];
+    useEffect(function () {
+      if (SB.sound) SB.sound.duck(true); sp.stop();
+      var v = document.getElementById('guide-video'), tr = v && v.textTracks && v.textTracks[0];
+      if (!v || !tr) return function () { sp.stop(); };
+      tr.mode = 'hidden';
+      var held = false, last = null, talking = false, guard = 0, seq = 0;   // seq: only the latest line's end counts
+      function resume() { clearTimeout(guard); if (held) { held = false; v.play().catch(function () {}); } }
+      function now() {   // the caption at the playhead (activeCues can lag behind a seek)
+        var cs = tr.cues, tm = v.currentTime; if (!cs) return null;
+        for (var i = 0; i < cs.length; i++) if (cs[i].startTime <= tm && tm < cs[i].endTime) return cs[i];
+        return null;
+      }
+      function cue() {
+        if (v.seeking) return;
+        var c = now();
+        // the line is still being read when its caption ends (or the next one begins):
+        // hold the picture, but only while the voice is really speaking, and never for long
+        if (c !== last && talking && sp.speaking && vidNarr.on && !v.paused) { held = true; v.pause(); clearTimeout(guard); guard = setTimeout(resume, 9000); return; }
+        if (!c || c === last || !vidNarr.on || v.paused) return;
+        last = c; talking = true; var my = ++seq;
+        sp.speak(c.text, { onDone: function () { if (my !== seq) return; talking = false; resume(); } });
+      }
+      function quiet() { seq++; talking = false; sp.stop(); }
+      function onPause() { if (held) return; last = null; quiet(); }
+      function onPlay() { clearTimeout(guard); held = false; cue(); }
+      function onSeek() { clearTimeout(guard); held = false; last = null; quiet(); }
+      function onSeeked() { cue(); }   // a seek inside one caption fires no cue change: read it again
+      // cue changes drive the voice; time updates catch any change the browser folds away
+      ctl.toggle = function (on) { v.volume = on ? 0.45 : 1; if (on) { last = null; cue(); } else { quiet(); resume(); } };
+      v.volume = vidNarr.on ? 0.45 : 1;
+      tr.addEventListener('cuechange', cue); v.addEventListener('timeupdate', cue); v.addEventListener('pause', onPause); v.addEventListener('play', onPlay); v.addEventListener('seeking', onSeek); v.addEventListener('seeked', onSeeked);
+      return function () {
+        clearTimeout(guard); tr.removeEventListener('cuechange', cue); v.removeEventListener('timeupdate', cue); v.removeEventListener('pause', onPause); v.removeEventListener('play', onPlay); v.removeEventListener('seeking', onSeek); v.removeEventListener('seeked', onSeeked);
+        sp.stop(); if (SB.sound && A().state.route !== 'game') SB.sound.duck(false);
+      };
+    }, []);
+    function toggle() { var on = !narr; vidNarr.on = on; setNarr(on); if (ctl.toggle) ctl.toggle(on); }
+    var steps = []; for (var i = 1; i <= 11; i++) steps.push(i);
+    return html`<${U.Modal} title=${t('vid.title')} kicker=${t('vid.kicker')} kickerIcon="play" id="vid-title" wide=${true} onClose=${a.closeModal}>
+      <video id="guide-video" class="guide-video" controls autoplay playsinline preload="metadata" poster=${base + '-poster.jpg'} aria-describedby="vid-note" data-autofocus>
+        <source src=${base + '.mp4'} type="video/mp4" />
+        <track kind="descriptions" src=${base + '.vtt'} srclang=${lang} label=${t('vid.narrate')} /></video>
+      <div class="row" style="align-items:center">
+        ${sp.supported ? html`<button type="button" class=${'btn' + (narr ? ' btn--cyan' : '')} aria-pressed=${narr ? 'true' : 'false'} onClick=${toggle}><${U.Icon} name=${narr ? 'speaker' : 'mute'} />${t('vid.narrate')}</button>` : null}
+        <p class="muted" id="vid-note" style="font-size:var(--t-sm);flex:1 1 16rem;margin:0">${t(sp.supported ? 'vid.note' : 'vid.noteQuiet')}</p>
+      </div>
+      <details class="more"><summary>${t('vid.transcript')}</summary>
+        <ol class="stack-sm" style="margin-top:.6rem">${steps.map(function (n) { return html`<li><strong>${t('vid.s' + n + 't')}.</strong> ${t('vid.s' + n + 'b')}</li>`; })}</ol></details>
+      <div class="row"><button type="button" class="btn btn--gold" onClick=${a.closeModal}><${U.Icon} name="check" />${t('vid.close')}</button></div>
+    <//>`;
+  }
+  function WatchGuide(props) {
+    return html`<button type="button" class=${'btn ' + (props.cls || 'btn--ghost')} onClick=${function () { A().set({ modal: { type: 'video' } }); }}>
+      <${U.Icon} name="play" />${t('vid.watch')}<span class="watch__len">· ${t('vid.len')}</span></button>`;
+  }
   function ModalHost() {
     var a = A(), m = a.state.modal, G = SB.gameUi;
     if (!m) return null;
     switch (m.type) {
       case 'settings': return html`<${SettingsModal} />`;
+      case 'video': return html`<${VideoModal} />`;
       case 'defense': return html`<${G.DefenseModal} />`;
       case 'outcome': return html`<${G.OutcomeModal} />`;
       case 'inspect': return html`<${G.InspectModal} />`;

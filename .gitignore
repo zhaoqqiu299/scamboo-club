@@ -3,3 +3,6 @@ node_modules/
 .DS_Store
 *.log
 public/
+tools/video/shots/
+tools/video/out/
+tools/video/fonts/

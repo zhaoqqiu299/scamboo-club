@@ -100,9 +100,10 @@ npm run build:artifact
 Vercel needs no settings: `vercel.json` copies the site into `public/` and serves it.
 
 The tests check every rule, simulate 300 complete bot games, and check that each regular keeps their own Scammer Card.
-During development the HTML interface was audited with axe-core (WCAG 2.2 AA) on 15 screens (enter, room, sections,
-settings, intro, the 3D table while picking chips, the list view, dialogs, game over) in 4 setups (desktop; phone in
-Chinese at 200% with high contrast; tablet at 150%; 1280 × 720 at 200%): no violations.
+During development the HTML interface was audited with axe-core (WCAG 2.2 AA) on every screen (welcome, video guide,
+room, all eleven sections, a victim close-up, a regular, settings, the intro, the 3D table, the defense dialog, game
+over and the simple version) in 3 setups (desktop; phone in Chinese at 200% with high contrast; tablet at 150%), and a
+whole game was played to the end on the 3D table: no violations, no script errors.
 
 ## Credits
 

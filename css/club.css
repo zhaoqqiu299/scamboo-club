@@ -551,7 +551,7 @@ button.tok:hover:not([disabled]) { border-color: var(--line-2); transform: trans
 .kit-grid__dl { display: inline-flex; align-items: center; gap: .3rem; min-height: 2.75rem; color: var(--gold); font-weight: 700; font-size: var(--t-sm); }
 .kit-grid__dl svg { width: 1.05rem; height: 1.05rem; flex: none; }
 .print-cta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; padding: 1rem; border-radius: var(--r-lg); background: rgba(255,207,58,.07); border: 2px solid rgba(255,207,58,.55); }
-.print-cta__img { width: 8.5rem; }
+.print-cta__img { width: 8.5rem; height: auto; align-self: center; }
 @media (max-width: 560px) { .print-cta { grid-template-columns: minmax(0, 1fr); } .print-cta__img { width: 6rem; } }
 .enter__kit { display: inline-flex; align-items: center; gap: .4rem; color: var(--gold); font-weight: 700; text-align: center; }
 .enter__kit svg { width: 1.2rem; height: 1.2rem; flex: none; }

@@ -221,7 +221,7 @@
     <//>`;
   }
   // the kit, sheet by sheet: [thumbnail, label, file, pages, size]
-  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 2, '0.6 MB'], ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
+  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 4, '0.9 MB'], ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
                    ['victims', 'club.print.i.victims', 'victim-cards', 6, '4.6 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 4, '3.1 MB'],
                    ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.4 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '1.0 MB']];
   function Print() {
@@ -412,7 +412,8 @@
   function VideoModal() {
     var a = A(), sp = SB.services.speech, lang = SB.i18n.lang() === 'zh' ? 'zh' : 'en';
     var base = 'assets/video/scamboo-onboarding-' + lang;
-    var st = useState(function () { return sp.supported && a.settings().talk !== false; }), narr = st[0], setNarr = st[1];
+    // music only by default; the reading voice is one press away, and already on for people who chose read-aloud in Settings
+    var st = useState(function () { return sp.supported && !!a.settings().autoRead; }), narr = st[0], setNarr = st[1];
     vidNarr.on = narr;
     var ctl = useState({})[0];
     useEffect(function () {

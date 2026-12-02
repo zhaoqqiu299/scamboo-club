@@ -42,10 +42,10 @@ T = {
  'how': tr('HOW TO PLAY THE BOARD GAME', '桌游玩法'),
  'meta': [tr('2–5 players', '2–5 人'), tr('Ages 13+', '13 岁以上'), tr('First to 10 points wins', '先到 10 分获胜')],
  'end1': tr('Your turn!', '轮到你了！'), 'end2': 'scamboo.rachelzhao.com', 'end3': tr('Free Print & Play kit · Rules in English and Chinese', '免费打印版 · 中英文规则'),
- 'pass': tr('Pass', '放过'), 'defend': tr('I defend!', '我来防！'), 'fails': tr('Defense fails', '防御失败'),
+ 'pass': tr('Pass', '放过'), 'defend': tr('“I am going to Verify Identity to protect against False Identity.”', '“我要核实身份，来防住冒充身份。”'), 'fails': tr('Defense fails', '防御失败'),
  'pts': tr('+2 POINTS', '+2 分'), 'you': tr('YOU', '你'), 'p': tr('PLAYER', '玩家'),
  'first': tr('GOES FIRST', '先开始'), 'visible': tr('Chips: everyone can see them', '筹码：大家都看得见'), 'hidden': tr('Cards: keep them hidden', '卡牌：不给别人看'),
- 'keep': tr('Keep', '留下'), 'discard': tr('Discard', '弃掉'), 'max10': tr('No more than 10 chips', '最多 10 枚筹码'),
+ 'keep': tr('Keep', '留下'), 'backdeck': tr('Back in the deck', '洗回牌堆'), 'max10': tr('No more than 10 chips', '最多 10 枚筹码'), 'reserved': tr('Reserved', '已预约'),
  'turns2': tr('2 turns', '2 回合'), 'turns1': tr('1 turn', '1 回合'), 'expired': tr('Expired', '已过期'),
  'perm': tr('Permanent tactic', '永久骗术'), 'chip': tr('Collected chip', '收集的筹码'), 'extra': tr('Extra matching chip', '额外的同种筹码'),
  'win': tr('10 POINTS!', '10 分！'),
@@ -263,7 +263,7 @@ def nxt(*a, **kw):   # a scene that starts where the last one ended
     return scene(*a, **kw)
 
 # cameras (centre x, centre y, width) in world pixels
-CAM_ALL = (1880, 1500, 5050); CAM_WIDE = (2680, 1430, 5360); CAM_DEF = (1750, 1300, 4300); CAM_BOARD = (1880, 1500, 2700); CAM_PLAY = (1880, 2120, 2750)
+CAM_ALL = (1880, 1500, 5050); CAM_DEFS = (2400, 1450, 5300); CAM_WIDE = (2680, 1430, 5360); CAM_DEF = (1750, 1300, 4300); CAM_BOARD = (1880, 1500, 2700); CAM_PLAY = (1880, 2120, 2750)
 CAM_VICT = (1880, 1180, 2100); CAM_CHIPS = (1650, 1700, 1700); CAM_MAT = (1700, 2420, 2000)
 def cam_on(x, y, w): return (x, y, w)
 
@@ -275,34 +275,35 @@ scene('idea', tr('You’re a scammer. You know the tricks that make people trust
 scene('idea', tr('Collect scam tactics, target the victims most likely to fall for them, and pitch your scams out loud. Block your rivals before they cash in.',
                  '收集骗术，找最容易上当的受害者，大声说出你的骗局；同时在对手得手之前挡住他们。'), 7.2, kind='cards', cards=['lonely-lizard', 'chip:flattery', 'chip:falseIdentity', 'verify-identity'])
 # what's in the box
-scene('box', tr('Victim Cards: each victim has a weak spot, the tactics they fall for (×2 means two of that tactic) and a point value.',
-                '受害者卡：每位受害者都有弱点、会被哪些骗术骗到（×2 表示要两枚），以及分值。'), 7.0, kind='card', card='lonely-lizard',
+scene('box', tr('Victim Cards: each victim has a trait, the tactics they are vulnerable to (×2 or ×3 means you need that many) and a point value.',
+                '受害者卡：每位受害者都有一个特点、容易被哪些骗术骗到（×2 或 ×3 表示需要那么多枚），以及分值。'), 7.0, kind='card', card='lonely-lizard',
       marks=[('rect', (0.035, 0.57, 0.95, 0.83), 1.2), ('circle', (0.92, 0.1, 0.08), 3.2)])
-scene('box', tr('Scam Tactic Chips: ten kinds. You collect them and spend them on scams and defenses.', '骗术筹码：一共十种。收集它们，用来行骗，也用来防御。'), 6.0, kind='render', render='chips', kb=((0.5, 0.5, 1.0), (0.5, 0.52, 1.1)))
+scene('box', tr('Scam Tactic Chips: ten kinds to collect and spend on scams, defenses and counter-defenses.', '骗术筹码：一共十种，收集起来，用来行骗、防御和反制。'), 6.0, kind='render', render='chips', kb=((0.5, 0.5, 1.0), (0.5, 0.52, 1.1)))
 scene('box', tr('Every chip has its name in raised letters and braille, and its own notches around the edge, so you can tell them apart by touch.',
                 '每枚筹码上都有凸起的文字和盲文，边缘还有各自的刻口，用手一摸就能分辨。'), 6.6, kind='render', render='braille', kb=((0.42, 0.5, 1.0), (0.4, 0.52, 1.18)))
-scene('box', tr('Your Scammer Card gives you two permanent tactics. They are abilities, not chips: you never spend them.',
+scene('box', tr('Your Scammer Card gives you two permanent tactics. They are abilities, not chips: they are never spent.',
                 '骗子牌给你两种永久骗术。它们是能力，不是筹码，永远不会用掉。'), 6.6, kind='card', card='sagi-sushi', marks=[('rect', (0.03, 0.62, 0.97, 0.97), 1.4)])
-scene('box', tr('Your Defense Card is a real-life habit that counters one tactic. Keep it hidden until you use it.',
-                '防御牌是一个现实中的好习惯，能对付一种骗术。用之前不要给别人看。'), 6.6, kind='card', card='verify-identity', marks=[('rect', (0.06, 0.66, 0.94, 0.9), 1.4)])
-scene('box', tr('The main board holds the victims, the decks and the chip supply. Each player also gets a Player Mat.',
-                '主游戏板上放受害者、牌堆和筹码；每位玩家还有一张玩家垫。'), 6.6, kind='table', cam=[(0, CAM_BOARD), (6.6, (1880, 1440, 2500))])
+scene('box', tr('Your Defense Card counters one tactic, the one shown on the card. Keep it hidden.',
+                '防御牌能对付一种骗术，就是牌上写的那一种。不要给别人看。'), 6.6, kind='card', card='verify-identity', marks=[('rect', (0.06, 0.66, 0.94, 0.9), 1.4)])
+scene('box', tr('The main board holds the Victim Cards, the decks and the chip supply. Each player gets a Player Mat, and pins mark reserved victims.',
+                '主游戏板上放受害者卡、牌堆和筹码；每位玩家有一张玩家垫，图钉用来标记预约的受害者。'), 6.8, kind='table', cam=[(0, CAM_BOARD), (6.8, (1880, 1440, 2500))])
 
 # set up
-s = nxt('setup', tr('Set up 1 · Place five Victim Cards face up, and the rest face down in the Victim Pile.', '准备 1 · 翻开五张受害者卡，其余的背面朝上放进受害者牌堆。'), 7.6, cam=[(0, CAM_BOARD)])
+s = nxt('setup', tr('Set up 1 · Set up targets: place five Victim Cards face up, and the rest face down in the Victim Pile.', '准备 1 · 摆好目标：翻开五张受害者卡，其余的背面朝上放进受害者牌堆。'), 7.6, cam=[(0, CAM_BOARD)])
 s.add('pile', Item('back-victim', PILE[0], PILE[1], z=1, stack=4), 0.3)
 for i, v in enumerate(V5):
     s.add('v%d' % i, Item('back-victim', PILE[0], PILE[1], z=2 + i), 1.0 + i * 0.75)
     x, y = victim_slot(i); s.move('v%d' % i, 1.1 + i * 0.75, 1.75 + i * 0.75, arc=0.25, x=x, y=y)
     s.move('v%d' % i, 2.0 + i * 0.75, 2.45 + i * 0.75, flipto=v)
 s.mark('rect', (bxy(140, 290), bxy(2210, 640)), 1.0, 7.6)
-s = nxt('setup', tr('Set up 2 · Put the ten Scam Tactic Chips in their labeled wells, and the Defense deck face down.', '准备 2 · 把十种骗术筹码放进标好名字的凹槽，防御牌堆背面朝上放好。'), 7.4,
+s = nxt('setup', tr('Set up 2 · Set up supplies: the ten chip types in their labeled wells. Shuffle the Defense Cards and place them face down, with space for a discard pile.',
+                    '准备 2 · 摆好供应：十种筹码放进标好名字的凹槽。洗混防御牌，背面朝上放好，旁边留出弃牌的位置。'), 8.4,
         cam=[(0, CAM_BOARD), (1.0, (1880, 1650, 2300))])
 for i, t in enumerate(CHIP_ORDER):
     x, y = chip_well(t); s.add('s:' + t, Item('chip:' + t, x, y - 160, z=3, stack=5), 0.6 + i * 0.22); s.move('s:' + t, 0.6 + i * 0.22, 1.05 + i * 0.22, y=y)
 s.add('deck', Item('back-defense', DECK[0], DECK[1] - 160, z=2, stack=4), 3.2); s.move('deck', 3.2, 3.7, y=DECK[1])
-s.mark('rect', (bxy(440, 920), bxy(1530, 1420)), 0.6, 3.0); s.mark('rect', (bxy(1990, 958), bxy(2295, 1360)), 3.4, 7.4)
-s = nxt('setup', tr('Set up 3 · Give each player one Scammer Card, one hidden Defense Card and one Player Mat.', '准备 3 · 每位玩家拿一张骗子牌、一张秘密防御牌和一张玩家垫。'), 8.4,
+s.mark('rect', (bxy(440, 920), bxy(1530, 1420)), 0.6, 3.0); s.mark('rect', (bxy(1990, 958), bxy(2295, 1360)), 3.4, 8.4); s.mark('rect', (bxy(105, 958), bxy(410, 1360)), 5.0, 8.4)
+s = nxt('setup', tr('Set up 3 · Deal each player one Scammer Card, one Defense Card and one Player Mat. These cards stay hidden.', '准备 3 · 每位玩家拿一张骗子牌、一张防御牌和一张玩家垫。这些牌不给别人看。'), 8.4,
         cam=[(0, (1880, 1650, 2300)), (1.0, CAM_WIDE)], side=True)
 for j, seat in enumerate(['you', 'left', 'top', 'right']):
     x, y = MAT_C[seat]; ox = {'you': (0, 500), 'left': (-500, 0), 'top': (0, -500), 'right': (500, 0)}[seat]
@@ -311,22 +312,22 @@ for j, seat in enumerate(['you', 'left', 'top', 'right']):
     s.add('sc:' + seat, Item('back-scammer', 1880, 1434, rot=MAT_ROT[seat], z=4, scale=MS), 3.0 + j * 0.45); s.move('sc:' + seat, 3.0 + j * 0.45, 3.7 + j * 0.45, arc=0.3, x=sx, y=sy)
     s.add('df:' + seat, Item('back-defense', DECK[0], DECK[1], rot=MAT_ROT[seat], z=4, scale=MS), 3.2 + j * 0.45); s.move('df:' + seat, 3.2 + j * 0.45, 3.9 + j * 0.45, arc=0.3, x=dx, y=dy)
 s.move('sc:you', 5.4, 5.9, flipto='sagi-sushi'); s.move('df:you', 5.6, 6.1, flipto='fraud-alert')
-s = nxt('setup', tr('Set up 4 · Keep your collected chips on your mat where everyone can see them. Keep your cards hidden unless you need to show one.',
-                    '准备 4 · 收集到的筹码放在自己的玩家垫上，大家都看得见；卡牌不给别人看，除非需要出示。'), 7.6, cam=[(0, CAM_WIDE), (1.0, CAM_MAT)])
+s = nxt('setup', tr('Visible chips, hidden cards: your collected chips stay on your mat where everyone can see them. Scammer and Defense Cards stay hidden unless you reveal one to verify an action.',
+                    '筹码公开，卡牌保密：收集的筹码放在玩家垫上，大家都看得见；骗子牌和防御牌不给别人看，除非需要出示来核实。'), 8.0, cam=[(0, CAM_WIDE), (1.0, CAM_MAT)])
 for i, t in enumerate(['urgency', 'flattery']):
     x, y = mat_chip('you', t); s.add('ghost' + str(i), Item('chip:' + t, x, y, z=5, scale=MS, alpha=0.55), 1.4 + i * 0.3)
-    s.move('ghost' + str(i), 6.4, 7.0, alpha=0.0)
-s.mark('rect', (mat_point('you', 380, 30), mat_point('you', 1440, 560)), 1.4, 7.6, label=T['visible'])
-s.mark('rect', (mat_point('you', 20, 40), mat_point('you', 390, 470)), 3.2, 7.6, label=T['hidden'])
-s.mark('rect', (mat_point('you', 1470, 30), mat_point('you', 1790, 520)), 3.2, 7.6)
-s = nxt('setup', tr('Set up 5 · The player who most recently received a scam message goes first. Turns move clockwise.', '准备 5 · 最近一次收到诈骗信息的玩家先开始，按顺时针轮流。'), 7.0,
+    s.move('ghost' + str(i), 6.8, 7.4, alpha=0.0)
+s.mark('rect', (mat_point('you', 380, 30), mat_point('you', 1440, 560)), 1.4, 8.0, label=T['visible'])
+s.mark('rect', (mat_point('you', 20, 40), mat_point('you', 390, 470)), 3.2, 8.0, label=T['hidden'])
+s.mark('rect', (mat_point('you', 1470, 30), mat_point('you', 1790, 520)), 3.2, 8.0)
+s = nxt('setup', tr('Set up 4 · Start playing! The player who most recently received a scam message goes first. Turns move clockwise.', '准备 4 · 开始！最近一次收到诈骗信息的玩家先开始，按顺时针轮流。'), 7.0,
         cam=[(0, CAM_MAT), (1.0, CAM_WIDE)], side=True)
 s.extra.append(('clockwise', 1.4)); s.extra.append(('first', 'you', 1.2))
 
 # your turn
 s = nxt('turn', tr('On your turn, choose ONE action.', '轮到你时，四个动作选一个。'), 5.6, cam=[(0, CAM_WIDE), (1.2, CAM_PLAY)])
 s.extra.append(('options', 0.6))
-for seat, chips in [('left', ['fear', 'reciprocity', 'urgency']), ('top', ['reciprocity', 'moneyReward', 'socialProof']), ('right', ['authority', 'secrecy'])]:
+for seat, chips in [('left', ['fear', 'reciprocity', 'urgency']), ('top', ['falseIdentity', 'moneyReward', 'socialProof']), ('right', ['authority', 'secrecy'])]:
     for k, t in enumerate(chips):
         x, y = mat_chip(seat, t); s.add('o:%s:%s' % (seat, t), Item('chip:' + t, x, y, rot=MAT_ROT[seat], z=5, scale=MS), 0.2 + k * 0.1)
 def take(s, t, t0, name, src=None):
@@ -336,88 +337,122 @@ s = nxt('turn', tr('A · Collect 3 different Scam Tactic Chips.', 'A · 拿 3 �
 for i, t in enumerate(['urgency', 'authority', 'scarcity']):
     s.mark('circle', (chip_well(t), 104), 0.6 + i * 0.5, 4.2); take(s, t, 1.6 + i * 0.5, 'm:' + t)
 s.extra.append(('optpill', 'A', 0.2))
-s = nxt('turn', tr('B · Collect 2 chips of the same tactic.', 'B · 拿 2 枚同一种骗术的筹码。'), 5.6, cam=[(0, CAM_PLAY)])
+s = nxt('turn', tr('B · Collect 2 chips of the same tactic, if at least two are left.', 'B · 拿 2 枚同一种骗术的筹码（这种至少还剩两枚时）。'), 5.8, cam=[(0, CAM_PLAY)])
 s.mark('circle', (chip_well('flattery'), 104), 0.5, 3.6); take(s, 'flattery', 1.4, 'm:flattery'); take(s, 'flattery', 1.9, 'm:flattery2')
 s.extra.append(('optpill', 'B', 0.2))
-s = nxt('turn', tr('C · Collect + Reserve: pin one face-up victim for your next two turns, and take 2 different chips or 1 chip of any type.',
-                   'C · 收集 + 预约：用图钉预约一位翻开的受害者，保留到你的下两个回合；再拿 2 枚不同的筹码，或任意 1 枚。'), 9.0, cam=[(0, CAM_PLAY), (0.6, (1600, 1820, 2900))])
 lx, ly = victim_slot(0)
-s.add('pin', Item('pin', lx + 40, ly - 260, z=20), 1.0); s.move('pin', 1.0, 1.6, y=ly - 70)
-s.extra.append(('counter', (lx + 210, ly - 150), T['turns2'], 1.8, 9.0))
-s.mark('rect', ((lx - VW / 2 - 14, ly - VH / 2 - 14), (lx + VW / 2 + 14, ly + VH / 2 + 14)), 0.6, 9.0)
-take(s, 'falseIdentity', 3.6, 'm:falseIdentity'); take(s, 'secrecy', 4.2, 'm:secrecy')
+RES = mat_point('you', -300, 300)                     # a reserved victim lies beside your mat
+RS = 0.8
+def res_rect(pad=14): return ((RES[0] - VW * RS / 2 - pad, RES[1] - VH * RS / 2 - pad), (RES[0] + VW * RS / 2 + pad, RES[1] + VH * RS / 2 + pad))
+RES_TAG = (RES[0], RES[1] - VH * RS / 2 - 70)
+CAM_RESV = (2100, 1750, 3800)                      # the board row and the reserved victim beside your mat (caption on the side)
+s = nxt('turn', tr('C · Collect + Reserve: take 2 different chips instead of 3, then reserve a face-up victim. Place it beside your mat with a pin, and draw a new victim so five stay face up.',
+                   'C · 收集 + 预约：只拿 2 枚不同的筹码（不是 3 枚），再预约一位翻开的受害者：把它放到玩家垫旁边，插上图钉，并补一张新受害者，让五位一直翻开。'), 11.0,
+        cam=[(0, CAM_PLAY), (0.6, CAM_RESV)], side=True)
+s.mark('rect', ((lx - VW / 2 - 14, ly - VH / 2 - 14), (lx + VW / 2 + 14, ly + VH / 2 + 14)), 0.6, 3.0)
+take(s, 'falseIdentity', 1.2, 'm:falseIdentity'); take(s, 'secrecy', 1.8, 'm:secrecy')
+s.move('v0', 3.2, 4.2, arc=0.3, x=RES[0], y=RES[1], scale=RS)
+s.add('pin', Item('pin', RES[0] + 60, RES[1] - 300, z=20), 4.3); s.move('pin', 4.3, 4.9, y=RES[1] - 90)
+s.extra.append(('counter', RES_TAG, T['turns2'], 5.0, 11.0))
+s.add('v5', Item('back-victim', PILE[0], PILE[1], z=6), 6.0); s.move('v5', 6.1, 6.9, arc=0.22, x=lx, y=ly); s.move('v5', 7.1, 7.6, flipto='reckless-rhino')
+s.mark('rect', res_rect(), 5.0, 11.0)
 s.extra.append(('optpill', 'C', 0.2))
-s = nxt('turn', tr('D · Attempt a scam on a public victim or on your reserved victim.', 'D · 对一位翻开的受害者，或你预约的受害者行骗。'), 5.0, cam=[(0, (1600, 1820, 2900)), (1.0, CAM_VICT)])
-s.mark('rect', (bxy(140, 290), bxy(2210, 640)), 0.6, 5.0); s.extra.append(('optpill', 'D', 0.2)); s.extra.append(('counter', (lx + 210, ly - 150), T['turns2'], 0, 5.0))
+s = nxt('turn', tr('Collecting and reserving count as ONE action, so you can’t attempt a scam on the turn you reserve. On later turns you collect as usual.',
+                   '收集和预约算作一个动作，所以预约的那个回合不能行骗。之后的回合照常收集。'), 6.4, cam=[(0, CAM_RESV)], side=True)
+s.extra.append(('counter', RES_TAG, T['turns2'], 0, 6.4)); s.mark('rect', res_rect(), 0, 6.4); s.extra.append(('optpill', 'C', 0))
+s = nxt('turn', tr('D · Attempt a scam on one of the five face-up victims, or on your reserved victim.', 'D · 对五位翻开的受害者之一，或你预约的受害者行骗。'), 5.4, cam=[(0, CAM_RESV)], side=True)
+s.mark('rect', (bxy(140, 290), bxy(2210, 640)), 0.6, 5.4); s.mark('rect', res_rect(), 1.4, 5.4)
+s.extra.append(('optpill', 'D', 0.2)); s.extra.append(('counter', RES_TAG, T['turns2'], 0, 5.4))
 
-# attempt a scam
+# attempt a scam (five steps)
 LIZ_NEEDS = (0.03, 0.56, 0.97, 0.84)
-def tick_flat(): return (0.42, tr('Flattery · a collected chip', '甜言蜜语 · 收集的筹码'))
-s = nxt('scam', tr('Scam 1 · Choose a victim: one of the five public victims, or your reserved one.', '行骗 1 · 选一位受害者：五位翻开的受害者之一，或你预约的那位。'), 5.6,
-        cam=[(0, CAM_VICT), (1.2, (lx + 520, ly + 120, 1600))])
-s.mark('rect', ((lx - VW / 2 - 14, ly - VH / 2 - 14), (lx + VW / 2 + 14, ly + VH / 2 + 14)), 0.4, 5.6)
-s.extra.append(('counter', (lx + 210, ly - 150), T['turns2'], 0, 5.6)); s.extra.append(('inset', 'lonely-lizard', 1.6, 5.6))
-s = nxt('scam', tr('Scam 2 · Match every tactic the victim needs, using collected chips and the permanent tactics on your Scammer Card.',
-                   '行骗 2 · 凑齐受害者需要的每一种骗术：可以用收集的筹码，也可以用骗子牌上的永久骗术。'), 9.4, cam=[(0, (lx + 520, ly + 120, 1600)), (1.0, CAM_MAT)])
+CAM_RES = (RES[0] + 650, RES[1] - 180, 1700)
+s = nxt('scam', tr('Scam 1 · Choose a victim: one of the five face-up victims, or your reserved one.', '行骗 1 · 选一位受害者：五位翻开的受害者之一，或你预约的那位。'), 5.6,
+        cam=[(0, CAM_RESV), (1.2, CAM_RES)])
+s.mark('rect', res_rect(), 0.4, 5.6)
+s.extra.append(('counter', RES_TAG, T['turns2'], 0, 5.6)); s.extra.append(('inset', 'lonely-lizard', 1.6, 5.6))
+s = nxt('scam', tr('Scam 2 · Match the tactics: you need every tactic the victim is vulnerable to. Combine your collected chips and your Scammer Card’s permanent tactics.',
+                   '行骗 2 · 凑齐骗术：受害者容易被骗的每一种骗术都要有。可以把收集的筹码和骗子牌上的永久骗术合在一起用。'), 9.6, cam=[(0, CAM_RES), (1.0, CAM_MAT)])
 sx, sy = mat_scammer('you'); fx, fy = mat_chip('you', 'flattery')
-s.mark('rect', ((sx - SW * MS / 2 - 12, sy + 0.08 * SW * MS), (sx + SW * MS / 2 + 12, sy + SW * MS / 2 + 12)), 2.4, 9.4, label=T['perm'])
-s.mark('circle', ((fx, fy), 92), 4.6, 9.4, label=T['chip'])
-s.move('m:flattery2', 6.6, 7.6, arc=0.3, x=lx, y=ly - 40, scale=0.8)
-s.extra.append(('inset', 'lonely-lizard', 0, 9.4, [('rect', LIZ_NEEDS, 0.8, GOLD)],
+s.mark('rect', ((sx - SW * MS / 2 - 12, sy + 0.08 * SW * MS), (sx + SW * MS / 2 + 12, sy + SW * MS / 2 + 12)), 2.4, 9.6, label=T['perm'])
+s.mark('circle', ((fx, fy), 92), 4.6, 9.6, label=T['chip'])
+s.move('m:flattery2', 6.6, 7.6, arc=0.3, x=RES[0] + 40, y=RES[1] + 20, scale=0.8)
+s.extra.append(('counter', RES_TAG, T['turns2'], 0, 9.6))
+s.extra.append(('inset', 'lonely-lizard', 0, 9.6, [('rect', LIZ_NEEDS, 0.8, GOLD)],
                 [(3.0, tr('False Identity · Scammer Card', '冒充身份 · 骗子牌')), (5.2, tr('Flattery · collected chip', '甜言蜜语 · 收集的筹码'))]))
-s = nxt('scam', tr('Scam 3 · Pitch it out loud: explain your scam and why the victim might fall for it.', '行骗 3 · 大声说出来：讲清楚你的骗局，以及这位受害者为什么会上当。'), 8.0, cam=[(0, CAM_MAT)])
+s = nxt('scam', tr('Scam 3 · Pitch it out loud with the Say line on the card. Just naming the tactics isn’t enough. Sell it!',
+                   '行骗 3 · 用卡上的“说”那句话，大声说出你的骗局。光念出骗术名字可不够，要把它卖出去！'), 8.0, cam=[(0, CAM_MAT)])
 s.bubble(T['pitch'], mat_point('you', 300, 20), 0.6, 8.0, w=900)
+s.extra.append(('counter', RES_TAG, T['turns2'], 0, 8.0))
 s.extra.append(('inset', 'lonely-lizard', 0, 8.0, [('rect', LIZ_NEEDS, 0, (0, 158, 115))]))
-s = nxt('scam', tr('Scam 4 · Other players, in clockwise order, may defend or pass. The first to defend plays a matching Defense Card and spends 1 chip of any type.',
-                   '行骗 4 · 其他玩家按顺时针决定防御或放过。第一个防御的人打出对应的防御牌，再花 1 枚任意筹码。'), 10.4, cam=[(0, CAM_MAT), (1.0, CAM_DEF)])
+DEFC = (RES[0] - 380, RES[1] - 20)                   # where the defender's card lands, by the reserved victim
+DEFCHIP = (DEFC[0] - 230, DEFC[1] + 40)
+s = nxt('scam', tr('Scam 4 · Face the defense: starting on your left and going clockwise, each rival defends or passes. To defend, play a Defense Card and pay 1 collected chip of the tactic it protects against.',
+                   '行骗 4 · 面对防御：从你左边的玩家开始按顺时针，每位对手选择防御或放过。防御时打出防御牌，并付 1 枚它所防住的那种骗术的收集筹码。'), 11.0, cam=[(0, CAM_MAT), (1.0, CAM_DEFS)], side=True)
 s.bubble(T['pass'], mat_point('left', 904, -30), 1.6, 4.0, w=300)
-s.move('df:top', 4.0, 4.5, flipto='verify-identity'); s.move('df:top', 4.6, 5.4, arc=0.3, x=lx + 360, y=ly + 40, rot=0, scale=0.9)
-s.bubble(T['defend'], mat_point('top', 904, -30), 3.6, 7.4, w=360)
-s.move('o:top:reciprocity', 6.0, 6.7, arc=0.25, x=lx + 380, y=ly + 290, scale=0.8)
-s.mark('rect', ((lx - VW / 2 - 20, ly - VH / 2 - 20), (lx + VW / 2 + 520, ly + VH / 2 + 300)), 5.6, 10.4)
-s.extra.append(('inset', 'verify-identity', 5.0, 10.4, [('rect', (0.05, 0.66, 0.95, 0.9), 0.6, GOLD)],
-                [(1.2, tr('Protects against False Identity', '防住冒充身份')), (2.0, tr('+ 1 chip of any type', '+ 任意 1 枚筹码'))]))
-s = nxt('scam', tr('Scam 5 · You may spend 1 extra matching chip to overcome the defense. If you pay, the defense fails and the scam succeeds.',
-                   '行骗 5 · 你可以再花 1 枚同种筹码来压过防御。付了，防御就失败，骗局成功。'), 9.0, cam=[(0, CAM_DEF), (1.0, (2020, 1720, 3700))], side=True)
+s.move('df:top', 4.0, 4.5, flipto='verify-identity'); s.move('df:top', 4.6, 5.6, arc=0.3, x=DEFC[0], y=DEFC[1], rot=0, scale=0.9)
+s.bubble(T['defend'], mat_point('top', 904, -30), 3.6, 8.2, w=880)
+s.move('o:top:falseIdentity', 6.2, 7.0, arc=0.25, x=DEFCHIP[0], y=DEFCHIP[1], rot=0, scale=0.8)
+s.mark('rect', ((DEFCHIP[0] - 110, DEFC[1] - 200), (RES[0] + VW * RS / 2 + 20, RES[1] + VH * RS / 2 + 30)), 6.0, 11.0)
+s.extra.append(('counter', RES_TAG, T['turns2'], 0, 11.0))
+s.extra.append(('inset', 'verify-identity', 5.0, 11.0, [('rect', (0.05, 0.66, 0.95, 0.9), 0.6, GOLD)],
+                [(1.2, tr('Protects against False Identity', '防住冒充身份')), (2.0, tr('Pays 1 False Identity chip', '付 1 枚冒充身份筹码'))]))
+s = nxt('scam', tr('Only ONE player may defend each scam. If every rival passes, the scam succeeds. No chip that matches your Defense Card? Then you can’t play it.',
+                   '每次行骗只能有一位玩家防御。所有对手都放过，骗局就成功。手里没有和防御牌对应的筹码？那就不能打出这张牌。'), 7.4, cam=[(0, CAM_DEFS)], side=True)
+s.extra.append(('counter', RES_TAG, T['turns2'], 0, 7.4)); s.extra.append(('inset', 'verify-identity', 0, 7.4, [('rect', (0.05, 0.66, 0.95, 0.9), 0, GOLD)]))
+CAM_CTR = (1300, 2330, 2500)
+s = nxt('scam', tr('Counter-defense: you may push through by paying 1 extra collected chip of the tactic on the Defense Card. Pay it: the scam succeeds. Can’t or won’t pay: it’s blocked.',
+                   '反制：你可以再付 1 枚防御牌上那种骗术的收集筹码来压过防御。付了，骗局成功；付不起或不想付，骗局被挡住。'), 9.4, cam=[(0, CAM_DEFS), (1.0, CAM_CTR)])
 fx, fy = mat_chip('you', 'falseIdentity')
 s.mark('circle', ((fx, fy), 92), 1.2, 3.6, label=T['extra'])
-s.move('m:falseIdentity', 2.6, 3.6, arc=0.3, x=lx + 60, y=ly + 70, scale=0.8)
-s.extra.append(('cross', (lx + 360, ly + 40), 4.2, 9.0)); s.extra.append(('stamp', (lx + 360, ly - 230), T['fails'], 4.4, 9.0))
-s = nxt('scam', tr('Scam 6 · Success: claim the victim and its points. If blocked, the victim goes to the bottom of the pile. Return spent chips to the supply and refill the row.',
-                   '行骗 6 · 成功：拿走受害者和分数。被挡住：受害者放到牌堆底部。用掉的筹码放回供应区，再补满五位受害者。'), 10.4,
-        cam=[(0, (2020, 1720, 3700)), (1.0, CAM_PLAY)])
+s.move('m:falseIdentity', 2.6, 3.6, arc=0.3, x=RES[0] - 60, y=RES[1] + 60, scale=0.8)
+s.extra.append(('cross', DEFC, 4.2, 9.4)); s.extra.append(('stamp', (DEFC[0], DEFC[1] - 230), T['fails'], 4.4, 9.4))
+s.extra.append(('counter', RES_TAG, T['turns2'], 0, 9.4))
+s = nxt('scam', tr('Scam 5 · Resolve. Success: take the Victim Card and score its points. Blocked: the victim goes to the bottom of the pile. Either way, every chip used, including the counter-defense chip, goes back to the supply.',
+                   '行骗 5 · 结算。成功：拿走受害者卡，得到分数。被挡住：受害者放到牌堆底部。无论哪种，用掉的所有筹码（包括反制的那枚）都放回供应区。'), 11.0,
+        cam=[(0, CAM_CTR), (1.0, CAM_PLAY)])
 wx, wy = won_spot('you')
 s.move('pin', 0.4, 0.9, alpha=0.0)
 s.move('v0', 1.0, 2.0, arc=0.3, x=wx, y=wy, scale=0.8)
 s.extra.append(('burst', (wx, wy - 230), T['pts'], 1.9, 4.8))
-for nm, t in [('m:flattery2', 'flattery'), ('m:falseIdentity', 'falseIdentity'), ('o:top:reciprocity', 'reciprocity')]:
+for nm, t in [('m:flattery2', 'flattery'), ('m:falseIdentity', 'falseIdentity'), ('o:top:falseIdentity', 'falseIdentity')]:
     x, y = chip_well(t); s.move(nm, 3.8, 4.6, arc=0.22, x=x, y=y, scale=1.0, alpha=0.0)
-s.move('df:top', 4.8, 5.6, arc=0.25, x=DISCARD[0], y=DISCARD[1], scale=1.0)
-s.add('v5', Item('back-victim', PILE[0], PILE[1], z=6), 6.4); s.move('v5', 6.5, 7.3, arc=0.22, x=lx, y=ly); s.move('v5', 7.5, 8.0, flipto='reckless-rhino')
+s.move('df:top', 5.0, 5.8, arc=0.25, x=DISCARD[0], y=DISCARD[1], scale=1.0)
+s.mark('rect', (bxy(105, 958), bxy(410, 1360)), 5.4, 11.0)
 
 # key rules
 gx, gy = victim_slot(2)
-s = nxt('rules', tr('Reserve: a pin lasts your next two turns. Only you can attempt that victim, one reservation at a time. It ends when your attempt succeeds or is blocked.',
-                    '预约：图钉保留到你的下两个回合；只有你能对这位受害者行骗，一次只能预约一位。你的行骗成功或被挡住时，预约就结束。'), 10.0,
-        cam=[(0, CAM_PLAY), (1.0, (gx, gy + 60, 1500))])
-s.add('pin2', Item('pin', gx + 40, gy - 260, z=20), 0.9); s.move('pin2', 0.9, 1.5, y=gy - 70)
-s.extra.append(('counter', (gx + 210, gy - 150), T['turns2'], 1.6, 4.4)); s.extra.append(('counter', (gx + 210, gy - 150), T['turns1'], 4.4, 7.0))
-s.extra.append(('counter', (gx + 210, gy - 150), T['expired'], 7.0, 10.0)); s.move('pin2', 7.4, 8.2, alpha=0.0)
-s = nxt('rules', tr('After you play a Defense Card, draw two, keep one and discard the other. You only ever hold one Defense Card.',
-                    '打出防御牌之后，抽两张，留一张，弃一张。手里永远只有一张防御牌。'), 9.0, cam=[(0, (gx, gy + 60, 1500)), (1.0, (2000, 1250, 3300))])
+s = nxt('rules', tr('Reservations: only you may scam your reserved victim, you can have only one at a time, and rivals can still defend against it. It lasts your next 2 turns.',
+                    '预约：只有你能对你预约的受害者行骗，一次只能预约一位，对手照样可以防御。预约保留到你的下两个回合。'), 10.0,
+        cam=[(0, CAM_PLAY), (1.0, CAM_RESV)], side=True)
+s.mark('rect', ((gx - VW / 2 - 14, gy - VH / 2 - 14), (gx + VW / 2 + 14, gy + VH / 2 + 14)), 0.8, 2.6)
+s.move('v2', 2.4, 3.4, arc=0.3, x=RES[0], y=RES[1], scale=RS)
+s.add('pin2', Item('pin', RES[0] + 60, RES[1] - 300, z=20), 3.5); s.move('pin2', 3.5, 4.1, y=RES[1] - 90)
+s.add('v6', Item('back-victim', PILE[0], PILE[1], z=6), 4.8); s.move('v6', 4.9, 5.7, arc=0.22, x=gx, y=gy); s.move('v6', 5.9, 6.4, flipto='nerdy-narwhal')
+s.extra.append(('counter', RES_TAG, T['turns2'], 4.2, 10.0))
+s = nxt('rules', tr('The countdown moves at the end of each of your turns, even if you do something else. Not scammed by the end of your 2nd turn? The victim goes to the bottom of the Victim pile.',
+                    '每个回合结束时，倒计时都会往前走，即使你做了别的事。到你的第 2 个回合结束还没骗到？这位受害者就放回受害者牌堆底部。'), 10.0,
+        cam=[(0, CAM_RESV)], side=True)
+s.extra.append(('counter', RES_TAG, T['turns2'], 0, 2.6)); s.extra.append(('counter', RES_TAG, T['turns1'], 2.6, 5.2)); s.extra.append(('counter', RES_TAG, T['expired'], 5.2, 7.0))
+s.move('pin2', 6.6, 7.2, alpha=0.0); s.move('v2', 7.0, 8.2, arc=0.3, x=PILE[0], y=PILE[1], scale=1.0); s.move('v2', 7.2, 7.8, flipto='back-victim')
+s.mark('rect', (bxy(1549, 1013), bxy(1945, 1310)), 7.6, 10.0)
+s = nxt('rules', tr('After you play a Defense Card, discard it, draw two new ones, keep one hidden and shuffle the other back into the Defense deck. You hold only one Defense Card at a time.',
+                    '打出防御牌之后，把它弃掉，再抽两张新牌，留一张（不给别人看），另一张洗回防御牌堆。手里一次只有一张防御牌。'), 9.6, cam=[(0, CAM_RESV), (1.0, (2000, 1250, 3300))])
 tdx, tdy = mat_defense('top')
-for k, (nm, card, keep) in enumerate([('dr1', 'block-card', True), ('dr2', 'ask-a-friend', False)]):
+for k, (nm, card) in enumerate([('dr1', 'block-card'), ('dr2', 'ask-a-friend')]):
     s.add(nm, Item('back-defense', DECK[0], DECK[1], z=9), 1.0 + k * 0.4); s.move(nm, 1.1 + k * 0.4, 1.9 + k * 0.4, arc=0.25, x=2330 + k * 380, y=1300, scale=1.3, lift=0.35)
     s.move(nm, 2.4 + k * 0.3, 2.9 + k * 0.3, flipto=card)
-s.extra.append(('tag', (2330, 1020), T['keep'], 4.0, 6.0, (0, 158, 115))); s.extra.append(('tag', (2710, 1020), T['discard'], 4.0, 6.0, (214, 69, 52)))
+s.extra.append(('tag', (2330, 1020), T['keep'], 4.0, 6.0, (0, 158, 115))); s.extra.append(('tag', (2710, 1020), T['backdeck'], 4.0, 6.0, NAVY))
 s.move('dr1', 5.6, 6.6, arc=0.3, x=tdx, y=tdy, scale=MS, rot=180, lift=0.0); s.move('dr1', 5.6, 6.0, flipto='back-defense')
-s.move('dr2', 5.9, 6.9, arc=0.3, x=DISCARD[0], y=DISCARD[1], scale=1.0, lift=0.0)
-s = nxt('rules', tr('Chip limit: end your turn with no more than 10 collected chips on your mat.', '筹码上限：回合结束时，玩家垫上最多只能有 10 枚收集的筹码。'), 6.4,
+s.move('dr2', 5.9, 6.9, arc=0.3, x=DECK[0], y=DECK[1], scale=1.0, lift=0.0); s.move('dr2', 5.9, 6.3, flipto='back-defense')
+s = nxt('rules', tr('Chip limit: hold no more than 10 collected chips at the end of your turn, and return any extra chips of your choice. Scammer Card tactics don’t count and are never spent.',
+                    '筹码上限：回合结束时最多持有 10 枚收集的筹码，多出来的自选退回供应区。骗子牌上的骗术不算在内，也永远不会用掉。'), 8.0,
         cam=[(0, (2000, 1250, 3300)), (1.0, CAM_MAT)])
-s.mark('rect', (mat_point('you', 380, 30), mat_point('you', 1440, 560)), 1.2, 6.4, label=T['max10'])
+s.mark('rect', (mat_point('you', 380, 30), mat_point('you', 1440, 560)), 1.2, 8.0, label=T['max10'])
+s.mark('rect', ((sx - SW * MS / 2 - 12, sy - SW * MS / 2 - 12), (sx + SW * MS / 2 + 12, sy + SW * MS / 2 + 12)), 3.6, 8.0)
 
 # win
-s = nxt('win', tr('The first player to reach 10 or more points wins immediately!', '最先达到 10 分（或更多）的玩家立刻获胜！'), 7.0, cam=[(0, CAM_MAT), (1.0, (wx - 200, wy - 120, 1700))])
+s = nxt('win', tr('The first player to reach 10 points wins immediately. Reservations don’t postpone victory.', '最先达到 10 分的玩家立刻获胜。预约不会推迟胜利。'), 7.0, cam=[(0, CAM_MAT), (1.0, (wx - 200, wy - 120, 1700))])
 for k, card in enumerate(['brainless-buffalo', 'builder-beaver']):
     s.add('w%d' % k, Item(card, wx + 60 + k * 60, wy - 400, z=7 + k, scale=0.8), 0.8 + k * 0.6); s.move('w%d' % k, 0.8 + k * 0.6, 1.5 + k * 0.6, arc=0.2, y=wy + 30 + k * 30, x=wx + 30 + k * 30, rot=-4 + k * 5)
 s.extra.append(('burst', (wx, wy - 240), T['win'], 2.6, 7.0))
@@ -451,6 +486,7 @@ def wrap(d, text, f, maxw):
 
 def rounded_box(img, box, r, fill, outline=None, width=0, shadow=True):
     x0, y0, x1, y1 = [int(v) for v in box]
+    if x1 - x0 < 4 or y1 - y0 < 4: return   # nothing to draw yet (an effect on its first frame)
     if shadow:
         m = Image.new('L', (x1 - x0 + 80, y1 - y0 + 80), 0); ImageDraw.Draw(m).rounded_rectangle((40, 48, x1 - x0 + 40, y1 - y0 + 48), r, fill=120)
         img.paste((0, 0, 0), (x0 - 40, y0 - 40), m.filter(ImageFilter.GaussianBlur(14)))
@@ -461,6 +497,7 @@ def caption(img, text, top=False, side=False):
     d = ImageDraw.Draw(img)
     if side:   # a panel on the right, for the wide shots of the whole table
         lines = wrap(d, text, F_SIDE, 450); lh = 56; bh = lh * len(lines) + 56; y0 = H / 2 - bh / 2 + 40
+        if INSET['on']: y0 = max(y0, min(H - 30 - bh, 440))   # below the card shown in the corner
         rounded_box(img, (W - 540, y0, W - 30, y0 + bh), 26, NAVY + (240,))
         for i, ln in enumerate(lines): d.text((W - 285, y0 + 28 + lh * i + lh / 2), ln, font=F_SIDE, fill=CREAM, anchor='mm')
         return
@@ -568,7 +605,7 @@ def world_frame(sc_, t):
         elif kind == 'tag' and e[3] <= t <= e[4]:
             p = sp(*e[1]); tag(over, p[0], p[1], e[2], e[5])
         elif kind == 'inset' and e[2] <= t <= e[3]:
-            inset(over, e[1], t - e[2], e[3] - t, e[4] if len(e) > 4 else [], e[5] if len(e) > 5 else [])
+            inset(over, e[1], t - e[2], e[3] - t, e[4] if len(e) > 4 else [], e[5] if len(e) > 5 else [], compact=sc_.kw.get('side', False))
     for b in sc_.bubbles:
         if not (b['t0'] <= t <= b['t1']): continue
         k = ease(min((t - b['t0']) / 0.35, (b['t1'] - t) / 0.3)); p = sp(*b['at'])
@@ -583,12 +620,15 @@ def world_frame(sc_, t):
         for i, ln in enumerate(lines): dd.text((bx0 + bw / 2, by0 + 23 + 56 * i + 28), ln, font=F_BUB, fill=NAVY, anchor='mm')
     return over.convert('RGB')
 
-def inset(over, card, t, left, marks, ticks):
-    """The card in question, large, in the top right corner (a picture in picture)."""
+INSET = {'on': False}
+def inset(over, card, t, left, marks, ticks, compact=False):
+    """The card in question, large, in the top right corner (a picture in picture). With a side caption it is
+    smaller and sits above the caption, and its notes are left to the caption."""
     k = ease(min(t / 0.45, left / 0.35)); src = CARD[card]
-    wpx = 640 if src.width > src.height else 340
+    wpx = (420 if src.width > src.height else 230) if compact else (640 if src.width > src.height else 340)
+    if compact: ticks = []; INSET['on'] = True
     c = src.resize((wpx, int(src.height * wpx / src.width)), Image.LANCZOS)
-    x0, y0 = int(W - 60 - wpx + (1 - k) * 80), 130
+    x0, y0 = int(W - 60 - wpx + (1 - k) * 80), (40 if compact else 130)
     m = c.split()[3].point(lambda v: int(v * 0.45 * k)).filter(ImageFilter.GaussianBlur(16)); over.paste((20, 20, 26), (x0 + 10, y0 + 22), m)
     rounded_box(over, (x0 - 12, y0 - 12, x0 + wpx + 12, y0 + c.height + 12), 26, CREAM + (int(255 * k),), shadow=False)
     over.alpha_composite(c if k >= 1 else Image.blend(Image.new('RGBA', c.size, (0, 0, 0, 0)), c, k), (x0, y0))
@@ -684,6 +724,7 @@ def render_scene(i, t):
     img = img.convert('RGBA')
     badge(img, sc_.chapter)
     if sc_.cap: caption(img, sc_.cap, top=sc_.kw.get('top', False), side=sc_.kw.get('side', False))
+    INSET['on'] = False
     return img.convert('RGB')
 
 # ------------------------------------------------------------------ sound

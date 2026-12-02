@@ -152,58 +152,8 @@
     return true;
   }
 
-  /** Should this bot accept a trade offered to it? */
-  function evaluateTrade(state, botId, offer) {
-    var bot = state.players[botId];
-    var after = E.clone(bot.chips);
-    Object.keys(offer.give).forEach(function (t) { after[t] += offer.give[t]; });   // bot receives
-    Object.keys(offer.get).forEach(function (t) { after[t] -= offer.get[t]; });     // bot gives
-    var before = utility(state, botId, bot.chips);
-    var now = utility(state, botId, after);
-    // Never hand a rival the win.
-    var rival = state.players[offer.from];
-    var rivalChips = E.clone(rival.chips);
-    Object.keys(offer.give).forEach(function (t) { rivalChips[t] -= offer.give[t]; });
-    Object.keys(offer.get).forEach(function (t) { rivalChips[t] += offer.get[t]; });
-    var gives = false;
-    state.active.forEach(function (vid) {
-      if (!vid) return;
-      if (missingWith(state, rival.id, rivalChips, vid).total === 0 &&
-          missingWith(state, rival.id, rival.chips, vid).total > 0 &&
-          rival.score + D.victim[vid].score >= state.targetScore) gives = true;
-    });
-    if (gives) return { accept: false, reason: 'winning' };
-    var receivesTotal = E.chipTotal(offer.give), givesTotal = E.chipTotal(offer.get);
-    if (now > before + 1e-9) return { accept: true };
-    if (now >= before - 1e-9 && receivesTotal > givesTotal) return { accept: true };
-    return { accept: false, reason: now < before ? 'needs' : 'nogain' };
-  }
-
-  /** A bot may offer the human a simple 1-for-1 swap during the trade phase. */
-  function proposeTrade(state, botId, toId) {
-    var bot = state.players[botId], other = state.players[toId];
-    var tg = targets(state, botId, bot.chips, bot.level)[0];
-    if (!tg || !tg.missTotal) return null;
-    var needs = Object.keys(tg.miss).filter(function (t) { return other.chips[t] > 0; });
-    if (!needs.length) return null;
-    var base = utility(state, botId, bot.chips);
-    var best = null, bestGain = 0;
-    needs.forEach(function (want) {
-      D.TACTIC_IDS.forEach(function (give) {
-        if (give === want || !bot.chips[give]) return;
-        var c = E.clone(bot.chips); c[give] -= 1; c[want] += 1;
-        var gain = utility(state, botId, c) - base;
-        if (gain > bestGain + 1e-9) { bestGain = gain; best = { give: give, want: want }; }
-      });
-    });
-    if (!best) return null;
-    var g = {}, w = {}; g[best.give] = 1; w[best.want] = 1;
-    if (E.validateTrade(state, botId, toId, g, w)) return null;
-    return { type: 'proposeTrade', player: botId, to: toId, give: g, get: w };
-  }
-
   SB.bots = {
     chooseAction: chooseAction, chooseReturn: chooseReturn, decideBlock: decideBlock,
-    evaluateTrade: evaluateTrade, proposeTrade: proposeTrade, pSuccess: pSuccess, utility: utility
+    pSuccess: pSuccess, utility: utility
   };
 })(typeof window !== 'undefined' ? window : globalThis);

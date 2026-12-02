@@ -135,9 +135,9 @@
       <ul class="plan plan--grid">${D.TACTIC_IDS.filter(function (k) { return p.chips[k] > 0; }).map(function (k) {
         var r = ui.ret[k] || 0;
         return html`<li><${U.Chip} id=${k} count=${p.chips[k]} /><span class="stepper">
-          <button type="button" class="icon-btn" aria-label=${t('trade.less', { t: L(D.tactic[k].name) })} disabled=${r <= 0} onClick=${function () { a.toggleReturn(k, -1); }}><${U.Icon} name="minus" /></button>
+          <button type="button" class="icon-btn" aria-label=${t('ret.less', { t: L(D.tactic[k].name) })} disabled=${r <= 0} onClick=${function () { a.toggleReturn(k, -1); }}><${U.Icon} name="minus" /></button>
           <span class="tnum" style="min-width:1.4rem;text-align:center">${r}</span>
-          <button type="button" class="icon-btn" aria-label=${t('trade.more', { t: L(D.tactic[k].name) })} disabled=${r >= p.chips[k] || picked >= need} onClick=${function () { a.toggleReturn(k, 1); }}><${U.Icon} name="plus" /></button></span></li>`;
+          <button type="button" class="icon-btn" aria-label=${t('ret.more', { t: L(D.tactic[k].name) })} disabled=${r >= p.chips[k] || picked >= need} onClick=${function () { a.toggleReturn(k, 1); }}><${U.Icon} name="plus" /></button></span></li>`;
       })}</ul>
       <div class="row"><strong aria-live="polite">${t('game.returnSel', { n: picked, max: need })}</strong>
         <button type="button" class="btn btn--gold" disabled=${picked !== need} onClick=${a.confirmReturn}>${t('game.returnBtn')}</button></div>

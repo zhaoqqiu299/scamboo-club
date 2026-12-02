@@ -94,7 +94,6 @@
           ['Chip counts are not specified', '7 chips per tactic', 'Tested in 300+ simulated games: every game ends, and no piece is ever lost or duplicated'],
           ['2–5 people at a table', 'One visitor against 1–4 of the club’s regulars (Friendly, Normal, Clever), on the 3D table or in an accessible list view of the same table', 'Nothing to set up; groups are invited to the Print & Play edition instead'],
           ['Players read the rulebook first', 'Three short steps before the first turn, a reminder printed on your side of the table and a hint for the next move', 'Less to read up front; help arrives at the moment it is needed (Sweller, 1988)'],
-          ['End of each round: optional chip trading', 'Left out of the digital edition', 'Bargaining is the most social part of the game and works best face to face, in the printed version'],
           ['Scammer Cards are dealt at random', 'The club’s regulars play as themselves; the visitor’s own Scammer Card stays a random secret', 'Visitors meet a persona in the room and face the same persona at the table'],
           ['First to 10 points', 'Full game (10) or Short game (6), plus “End the game now”', 'Fits a class period or a senior-center session'],
           ['Who goes first: most recent scam message', 'The regulars answer it themselves', 'One less step before playing; the question stays in the printed rules as an icebreaker']
@@ -197,7 +196,6 @@
           ['规则没有写筹码数量', '每种骗术7个筹码', '经过300多局模拟测试：每局都能结束，没有任何配件丢失或重复'],
           ['2到5个人围坐一桌', '一位访客对战1到4位俱乐部常客（友好、普通、聪明三档），可以在3D牌桌上玩，也可以用同一张牌桌的无障碍列表视图', '不需要设置；多人一起玩时推荐打印版'],
           ['玩家先读规则书', '第一轮之前只有三步简短说明，你面前的桌面上印着提示，并随时给出下一步的建议', '一开始要读的更少，需要时才出现帮助（Sweller, 1988）'],
-          ['每轮结束时可以交换筹码', '电子版中省略', '讨价还价是最有社交性的环节，在打印版里面对面玩效果最好'],
           ['骗子卡随机发放', '俱乐部常客扮演自己；访客自己的骗子卡仍是随机的秘密', '访客在房间里认识的人设，就是牌桌上的对手'],
           ['先到10分获胜', '完整局（10分）或短局（6分），并可“现在结束游戏”', '适合一节课或一次老年中心活动的时长'],
           ['最近收到诈骗信息的人先开始', '常客们自己回答', '开玩前少一步；这个问题仍保留在打印版规则里，作为破冰话题']

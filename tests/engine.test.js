@@ -220,35 +220,13 @@ test('reaching the target score wins immediately', () => {
   assert.deepEqual(s.winners, [0]);
 });
 
-test('end-of-round trading: validation and limits', () => {
+test('there is no chip trading: a round ends straight into the next turn', () => {
   let s = newGame(2);
   s = step(s, { type: 'collectDifferent', player: 0, tactics: ['fear', 'urgency', 'secrecy'] });
   s = step(s, { type: 'collectDifferent', player: 1, tactics: ['flattery', 'authority', 'scarcity'] });
-  assert.equal(s.phase, 'trade');
-  assert.throws(() => E.apply(s, { type: 'proposeTrade', player: 0, to: 1, give: { flattery: 1 }, get: {} }), /not-owned/);
-  s = step(s, { type: 'proposeTrade', player: 0, to: 1, give: { fear: 1 }, get: { flattery: 1 } });
-  assert.throws(() => E.apply(s, { type: 'respondTrade', player: 0, accept: true }), /not-your-offer/);
-  s = step(s, { type: 'respondTrade', player: 1, accept: true });
-  assert.equal(s.players[0].chips.flattery, 1);
-  assert.equal(s.players[1].chips.fear, 1);
-  // over-limit trades are refused
-  s.players[0].chips = Object.assign(E.emptyChips(), { fear: 10 });
-  D.TACTIC_IDS.forEach((t) => (s.supply[t] = E.SUPPLY_PER_TACTIC - s.players[0].chips[t] - s.players[1].chips[t]));
-  s.supply.fear = 0; s.players[1].chips.fear = 0;
-  assert.equal(E.validateTrade(s, 1, 0, { authority: 1 }, {}), 'over-limit');
-  s = step(s, { type: 'endTrade', player: 0 });
   assert.equal(s.phase, 'action');
-});
-
-test('bots: evaluateTrade refuses to hand a rival the win', () => {
-  let s = newGame(2, { targetScore: 3 });
-  s = rig(s, 0, 'sagi-sushi', {}, 'lonely-lizard');
-  s.players[0].score = 2;
-  s.players[1].chips.flattery = 2; s.supply.flattery -= 2;
-  s.players[0].chips.fear = 1; s.supply.fear -= 1;
-  const verdict = B.evaluateTrade(s, 1, { from: 0, to: 1, give: { fear: 1 }, get: { flattery: 1 } });
-  assert.equal(verdict.accept, false);
-  assert.equal(verdict.reason, 'winning');
+  assert.equal(s.round, 2);
+  assert.throws(() => E.apply(s, { type: 'proposeTrade', player: 0, to: 1, give: { fear: 1 }, get: { flattery: 1 } }));
 });
 
 function playOut(seed, n, level, target) {
@@ -259,7 +237,6 @@ function playOut(seed, n, level, target) {
   while (s.phase !== 'over' && guard++ < 5000) {
     let a;
     if (s.phase === 'defense') { const d = E.currentDefender(s); a = { type: 'defend', player: d, block: B.decideBlock(s, d) }; }
-    else if (s.phase === 'trade') a = { type: 'endTrade', player: 0 };
     else a = B.chooseAction(s, s.current);
     s = E.apply(s, a).state;
     checkInvariants(s);

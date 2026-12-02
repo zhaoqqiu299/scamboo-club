@@ -8,7 +8,7 @@
  *
  * Phases: 'action' → ('discard') → next turn
  *         'action' → attempt → 'defense' → outcome → next turn / 'over'
- *         end of round → 'trade' (optional) → 'action'
+ * (There is no trading of chips between players.)
  */
 (function (root) {
   'use strict';
@@ -63,19 +63,18 @@
    * opts.players: [{ name, type:'human'|'bot', level:'easy'|'normal'|'clever', lastScam:0-4 }]
    *   lastScam: 0 today … 4 can't remember — rules: "the player who most recently
    *   received a scam message goes first".
-   * opts.targetScore (default 10), opts.trading (default true), opts.seed
+   * opts.targetScore (default 10), opts.seed
    */
   function createGame(opts) {
     var seed = (opts.seed != null ? opts.seed : Math.floor(Math.random() * 4294967295)) >>> 0;
     var state = {
       v: 1, seed: seed, rng: seed,
       targetScore: opts.targetScore || 10,
-      trading: opts.trading !== false,
       humansDefendFirst: opts.humansDefendFirst !== false,
       players: [], supply: {}, victimDeck: [], active: [],
       defenseDeck: [], defenseDiscard: [],
       phase: 'action', current: 0, startPlayer: 0, round: 1, turn: 1,
-      pending: null, trade: null, winners: [], endReason: null,
+      pending: null, winners: [], endReason: null,
       log: []
     };
     D.TACTIC_IDS.forEach(function (t) { state.supply[t] = SUPPLY_PER_TACTIC; });
@@ -191,10 +190,6 @@
   /* ---------------- internal transitions ---------------- */
   function err(msg) { var e = new Error(msg); e.rule = true; throw e; }
 
-  function anyHuman(state) {
-    return state.players.some(function (p) { return p.type === 'human'; });
-  }
-
   function endTurn(state, events) {
     if (state.phase === 'over') return;
     var n = state.players.length;
@@ -204,12 +199,6 @@
       state.round += 1;
       events.push({ type: 'roundEnd', round: state.round - 1 });
       if (state.round > MAX_ROUNDS) return finish(state, events, 'maxRounds');
-      if (state.trading && anyHuman(state)) {
-        state.phase = 'trade';
-        state.trade = { pending: null, history: [] };
-        events.push({ type: 'tradeStart', round: state.round - 1 });
-        return;
-      }
     }
     state.phase = 'action';
     events.push({ type: 'turnStart', player: state.current, turn: state.turn, round: state.round });
@@ -373,39 +362,6 @@
       }
       advanceDefense(state, events);
     },
-    proposeTrade: function (state, a, events) {
-      if (state.phase !== 'trade') err('not-trading');
-      if (state.trade.pending) err('trade-pending');
-      var check = validateTrade(state, a.player, a.to, a.give || {}, a.get || {});
-      if (check) err(check);
-      state.trade.pending = { from: a.player, to: a.to, give: clean(a.give), get: clean(a.get) };
-      events.push({ type: 'tradeOffer', from: a.player, to: a.to, give: clean(a.give), get: clean(a.get) });
-    },
-    respondTrade: function (state, a, events) {
-      if (state.phase !== 'trade' || !state.trade.pending) err('no-offer');
-      var o = state.trade.pending;
-      if (a.player !== o.to) err('not-your-offer');
-      state.trade.pending = null;
-      if (!a.accept) {
-        state.trade.history.push({ from: o.from, to: o.to, give: o.give, get: o.get, accepted: false });
-        events.push({ type: 'tradeDeclined', from: o.from, to: o.to, give: o.give, get: o.get, reason: a.reason || null });
-        return;
-      }
-      var check = validateTrade(state, o.from, o.to, o.give, o.get);
-      if (check) err(check);
-      var A = player(state, o.from), B = player(state, o.to);
-      Object.keys(o.give).forEach(function (t) { A.chips[t] -= o.give[t]; B.chips[t] += o.give[t]; });
-      Object.keys(o.get).forEach(function (t) { B.chips[t] -= o.get[t]; A.chips[t] += o.get[t]; });
-      state.trade.history.push({ from: o.from, to: o.to, give: o.give, get: o.get, accepted: true });
-      events.push({ type: 'traded', from: o.from, to: o.to, give: o.give, get: o.get });
-    },
-    endTrade: function (state, a, events) {
-      if (state.phase !== 'trade') err('not-trading');
-      state.trade = null;
-      state.phase = 'action';
-      events.push({ type: 'tradeEnd' });
-      events.push({ type: 'turnStart', player: state.current, turn: state.turn, round: state.round });
-    },
     pass: function (state, a, events) {
       if (!legal(state, a.player).pass) err('must-act');
       events.push({ type: 'passed', player: a.player });
@@ -417,26 +373,6 @@
       finish(state, events, 'ended');
     }
   };
-
-  function clean(m) {
-    var o = {};
-    Object.keys(m || {}).forEach(function (t) { if (m[t] > 0) o[t] = m[t]; });
-    return o;
-  }
-
-  function validateTrade(state, from, to, give, get) {
-    if (from === to) return 'same-player';
-    if (!state.players[to]) return 'no-player';
-    if (!chipTotal(clean(give)) && !chipTotal(clean(get))) return 'empty-trade';
-    var A = player(state, from), B = player(state, to);
-    var k;
-    for (k in give) if ((A.chips[k] || 0) < give[k]) return 'not-owned';
-    for (k in get) if ((B.chips[k] || 0) < get[k]) return 'they-lack';
-    var aAfter = chipTotal(A.chips) - chipTotal(give) + chipTotal(get);
-    var bAfter = chipTotal(B.chips) - chipTotal(get) + chipTotal(give);
-    if (aAfter > CHIP_LIMIT || bAfter > CHIP_LIMIT) return 'over-limit';
-    return null;
-  }
 
   function afterCollect(state, events) {
     var p = player(state, state.current);
@@ -474,7 +410,7 @@
     availableTactics: availableTactics, canCollectSame: canCollectSame,
     affordableSlots: affordableSlots, blockableTactic: blockableTactic,
     currentDefender: currentDefender, legal: legal, leader: leader,
-    validateTrade: validateTrade, chipTotal: chipTotal, chipList: chipList,
+    chipTotal: chipTotal, chipList: chipList,
     emptyChips: emptyChips, makeRng: makeRng, clone: clone
   };
 })(typeof window !== 'undefined' ? window : globalThis);

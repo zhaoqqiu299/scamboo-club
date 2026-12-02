@@ -6,7 +6,7 @@ Everything on screen is a real part of the game: the 3D-printed board (its top v
 (rendered top-down from chip3d.js), the printed cards (cropped from the print PDFs) and the renders of the
 printed set. The table is seen from above; the camera moves between the board, the players' mats and the
 cards while the rules sheet is acted out: set up, the four actions, the six steps of a scam, the key rules and
-how to win. Captions are part of the picture; a .vtt/.srt file with the same text is written too.
+how to win. (There is no chip trading in Scamboo!.) Captions are part of the picture; a .vtt/.srt file with the same text is written too.
 
 Inputs (see tools/video/README.md): ASSETS=<folder with cards/, chips/, board/board-top-view.png, renders/>,
 FONTS=<folder with the .ttf fonts>, SITE=<site folder> (for the regulars' portraits).
@@ -45,7 +45,7 @@ T = {
  'pass': tr('Pass', '放过'), 'defend': tr('I defend!', '我来防！'), 'fails': tr('Defense fails', '防御失败'),
  'pts': tr('+2 POINTS', '+2 分'), 'you': tr('YOU', '你'), 'p': tr('PLAYER', '玩家'),
  'first': tr('GOES FIRST', '先开始'), 'visible': tr('Chips: everyone can see them', '筹码：大家都看得见'), 'hidden': tr('Cards: keep them hidden', '卡牌：不给别人看'),
- 'keep': tr('Keep', '留下'), 'discard': tr('Discard', '弃掉'), 'agree': tr('Both agree', '双方同意'), 'max10': tr('No more than 10 chips', '最多 10 枚筹码'),
+ 'keep': tr('Keep', '留下'), 'discard': tr('Discard', '弃掉'), 'max10': tr('No more than 10 chips', '最多 10 枚筹码'),
  'turns2': tr('2 turns', '2 回合'), 'turns1': tr('1 turn', '1 回合'), 'expired': tr('Expired', '已过期'),
  'perm': tr('Permanent tactic', '永久骗术'), 'chip': tr('Collected chip', '收集的筹码'), 'extra': tr('Extra matching chip', '额外的同种筹码'),
  'win': tr('10 POINTS!', '10 分！'),
@@ -412,16 +412,12 @@ for k, (nm, card, keep) in enumerate([('dr1', 'block-card', True), ('dr2', 'ask-
 s.extra.append(('tag', (2330, 1020), T['keep'], 4.0, 6.0, (0, 158, 115))); s.extra.append(('tag', (2710, 1020), T['discard'], 4.0, 6.0, (214, 69, 52)))
 s.move('dr1', 5.6, 6.6, arc=0.3, x=tdx, y=tdy, scale=MS, rot=180, lift=0.0); s.move('dr1', 5.6, 6.0, flipto='back-defense')
 s.move('dr2', 5.9, 6.9, arc=0.3, x=DISCARD[0], y=DISCARD[1], scale=1.0, lift=0.0)
-s = nxt('rules', tr('Trade: after every player has taken one turn, you may trade collected chips if both players agree. Everyone ends with no more than 10 chips.',
-                    '交易：每位玩家都走完一回合后，只要双方同意，就可以交换收集的筹码。交易后每人最多 10 枚筹码。'), 9.4,
-        cam=[(0, (2000, 1250, 3300)), (1.0, (2650, 2150, 2700))], top=True)
-a1, a2 = mat_chip('you', 'urgency'), mat_chip('right', 'secrecy')
-s.move('m:urgency', 2.0, 3.0, arc=0.3, x=mat_chip('right', 'urgency')[0], y=mat_chip('right', 'urgency')[1], rot=90)
-s.move('o:right:secrecy', 2.0, 3.0, arc=0.3, x=mat_chip('you', 'secrecy')[0] + 0, y=mat_chip('you', 'secrecy')[1] + 26, rot=0)
-s.extra.append(('tag', (2850, 2000), T['agree'], 1.0, 9.4, NAVY)); s.extra.append(('tag', (2850, 2150), T['max10'], 4.4, 9.4, (120, 90, 20)))
+s = nxt('rules', tr('Chip limit: end your turn with no more than 10 collected chips on your mat.', '筹码上限：回合结束时，玩家垫上最多只能有 10 枚收集的筹码。'), 6.4,
+        cam=[(0, (2000, 1250, 3300)), (1.0, CAM_MAT)])
+s.mark('rect', (mat_point('you', 380, 30), mat_point('you', 1440, 560)), 1.2, 6.4, label=T['max10'])
 
 # win
-s = nxt('win', tr('The first player to reach 10 or more points wins immediately!', '最先达到 10 分（或更多）的玩家立刻获胜！'), 7.0, cam=[(0, (2650, 2150, 2700)), (1.0, (wx - 200, wy - 120, 1700))])
+s = nxt('win', tr('The first player to reach 10 or more points wins immediately!', '最先达到 10 分（或更多）的玩家立刻获胜！'), 7.0, cam=[(0, CAM_MAT), (1.0, (wx - 200, wy - 120, 1700))])
 for k, card in enumerate(['brainless-buffalo', 'builder-beaver']):
     s.add('w%d' % k, Item(card, wx + 60 + k * 60, wy - 400, z=7 + k, scale=0.8), 0.8 + k * 0.6); s.move('w%d' % k, 0.8 + k * 0.6, 1.5 + k * 0.6, arc=0.2, y=wy + 30 + k * 30, x=wx + 30 + k * 30, rot=-4 + k * 5)
 s.extra.append(('burst', (wx, wy - 240), T['win'], 2.6, 7.0))

@@ -153,7 +153,7 @@
     if (!state.invited.length) { toast(t('club.play.min')); return; }
     var players = [{ name: t('g3.you'), type: 'human', lastScam: 4 }];
     state.invited.forEach(function (id) { players.push({ name: L(D.scammer[id].name), type: 'bot', level: tb.skill, scammer: id, npc: id, lastScam: Math.floor(Math.random() * 5) }); });
-    state.game = E.createGame({ players: players, targetScore: tb.target, trading: false });
+    state.game = E.createGame({ players: players, targetScore: tb.target });
     state.game.players.forEach(function (p, i) { p.npc = players[i].npc || null; });
     state.ui = freshUi(); state.log = []; state.modal = null;
     addLog(null, 'info', say('log.start', state.game.current));
@@ -248,7 +248,7 @@
     emit(); schedule();
     return true;
   }
-  function ruleMessage(code) { var k = 'trade.err.' + code; return SB.i18n.dict.en[k] ? t(k) : code; }
+  function ruleMessage(code) { var k = 'err.' + code; return SB.i18n.dict.en[k] ? t(k) : code; }
   function addLog(pid, kind, text) {
     state.log.push({ id: ++logId, pid: pid, kind: kind, text: text });
     if (state.log.length > 90) state.log.shift();

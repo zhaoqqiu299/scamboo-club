@@ -172,8 +172,10 @@
     var steps = [1, 2, 3, 4, 5, 6];
     return html`<div class="stack">
       <ol class="steps3">${steps.map(function (n) { return html`<li><b>${t('tour.' + n + 't')}</b><br /><span style="font-size:var(--t-sm)">${t('tour.' + n + 'b')}</span></li>`; })}</ol>
-      <h3 style="font-family:var(--font-display);font-weight:400;font-size:var(--t-lg);color:var(--gold)">${t('rules.full')}</h3>
-      <ol class="stack-sm">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return html`<li>${t('rules.r' + n)}</li>`; })}</ol>
+      <h3 style="font-family:var(--font-display);font-weight:400;font-size:var(--t-lg);color:var(--gold)">${t('rules.bg')}</h3>
+      <p class="callout">${t('rules.bgNote')}</p>
+      <ol class="stack-sm">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return html`<li>${t('rules.b' + n)}</li>`; })}</ol>
+      <div class="row"><${WatchGuide} /><a class="btn btn--ghost" href=${A().kitUrl('rules')} download="Scamboo-rules.pdf"><${U.Icon} name="download" />${t('rules.pdf')}</a></div>
       <div><${U.ReadAloud} text=${steps.map(function (n) { return t('tour.' + n + 't') + '. ' + t('tour.' + n + 'b'); }).join(' ')} /></div>
     </div>`;
   }
@@ -450,7 +452,7 @@
       };
     }, []);
     function toggle() { var on = !narr; vidNarr.on = on; setNarr(on); if (ctl.toggle) ctl.toggle(on); }
-    var steps = []; for (var i = 1; i <= 11; i++) steps.push(i);
+    var steps = []; for (var i = 1; i <= 7; i++) steps.push(i);
     return html`<${U.Modal} title=${t('vid.title')} kicker=${t('vid.kicker')} kickerIcon="play" id="vid-title" wide=${true} onClose=${a.closeModal}>
       <video id="guide-video" class="guide-video" controls autoplay playsinline preload="metadata" poster=${base + '-poster.jpg'} aria-describedby="vid-note" data-autofocus>
         <source src=${base + '.mp4'} type="video/mp4" />

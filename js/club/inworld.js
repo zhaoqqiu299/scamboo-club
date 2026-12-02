@@ -170,8 +170,10 @@
       ${[1, 2, 3, 4, 5, 6].map(function (n, i) {
         return html`<section class="book__step"><img src=${pics[i]} alt="" width="160" height="160" /><div><h3><span class="book__n">${n}</span>${t('tour.' + n + 't')}</h3><p>${t('tour.' + n + 'b')}</p></div></section>`;
       })}
-      <h3 class="book__h2">${t('rules.full')}</h3>
-      <ol class="book__rules">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return html`<li>${t('rules.r' + n)}</li>`; })}</ol>
+      <h3 class="book__h2">${t('rules.bg')}</h3>
+      <p class="book__callout">${t('rules.bgNote')}</p>
+      <ol class="book__rules">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return html`<li>${t('rules.b' + n)}</li>`; })}</ol>
+      <p><a href=${A().kitUrl('rules')} download="Scamboo-rules.pdf">${t('rules.pdf')}</a></p>
     <//>`;
   }
   function NotesBook() {

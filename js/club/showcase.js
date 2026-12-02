@@ -283,7 +283,7 @@
     var jobs = [];
     D.VICTIMS.forEach(function (v) { jobs.push(['v:' + v.id, 'victims-hd/' + v.id + '.webp']); });
     D.DEFENSES.forEach(function (d) { jobs.push(['d:' + d.id, 'defense/' + d.img + '.webp']); });
-    D.TACTICS.forEach(function (t) { jobs.push(['chip:' + t.id, 'chips/' + t.chip + '.webp']); });
+    D.TACTICS.forEach(function (t) { jobs.push(['chip:' + t.id, 'chips/' + t.chip + '.svg']); });
     Promise.all(jobs.map(function (j) { return H.loadImg(H.asset(j[1])).then(function (im) { imgs[j[0]] = im; }); })).then(function () { H.relabel(); });
 
     /* where an item is on screen (for the HTML buttons over it) */

@@ -7,7 +7,7 @@
   var SB = root.SB, U = SB.ui, html = U.html, t = SB.i18n.t, L = SB.i18n.L, D = SB.data, C = SB.clubContent;
   var useState = U.useState, useEffect = U.useEffect;
   function A() { return SB.app; }
-  function chipSrc(id) { return U.asset('chips/' + D.tactic[id].chip + '.webp'); }
+  function chipSrc(id) { return U.asset('chips/' + D.tactic[id].chip + '.svg'); }
   function sc(id) { return U.asset('scammers/' + D.scammer[id].img + '.webp'); }
 
   SB.cards = SB.cards || {};
@@ -221,7 +221,7 @@
   // the kit, sheet by sheet: [thumbnail, label, file, pages, size]
   var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 2, '0.6 MB'], ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
                    ['victims', 'club.print.i.victims', 'victim-cards', 6, '4.6 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 4, '3.1 MB'],
-                   ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.4 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '1.3 MB']];
+                   ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.4 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '1.0 MB']];
   function Print() {
     var a = A();
     return html`<${U.Fragment}>
@@ -238,6 +238,14 @@
       <h3 class="h-gold">${t('club.print.how')}</h3>
       <ol class="stack-sm"><li>${t('club.print.h1')}</li><li>${t('club.print.h2')}</li><li>${t('club.print.h3')}</li><li>${t('club.print.h4')}</li><li>${t('club.print.h5')}</li></ol>
       <p class="callout">${t('club.print.share')}</p>
+      <h3 class="h-gold">${t('club.print.p3.title')}</h3>
+      <p>${t('club.print.p3.lead')}</p>
+      <figure class="p3d"><img src=${U.asset('print3d/board.webp')} alt=${t('club.print.p3.altBoard')} width="960" height="473" loading="lazy" /></figure>
+      <ul class="stack-sm"><li>${t('club.print.p3.b1')}</li><li>${t('club.print.p3.b2')}</li><li>${t('club.print.p3.b3')}</li><li>${t('club.print.p3.b4')}</li></ul>
+      <div class="p3d-pair">
+        <figure class="p3d"><img src=${U.asset('print3d/chips.webp')} alt=${t('club.print.p3.altChips')} width="960" height="440" loading="lazy" /></figure>
+        <figure class="p3d"><img src=${U.asset('print3d/braille.webp')} alt=${t('club.print.p3.altBraille')} width="960" height="593" loading="lazy" /></figure>
+      </div>
       <div class="row"><button type="button" class="btn" onClick=${function () { a.openSection('play'); }}><${U.Icon} name="play" />${t('club.print.tryFirst')}</button>
         <${U.ReadAloud} text=${t('club.print.title') + '. ' + t('club.print.lead') + ' ' + t('club.print.h1') + ' ' + t('club.print.h2') + ' ' + t('club.print.h3')} /></div>
     <//>`;

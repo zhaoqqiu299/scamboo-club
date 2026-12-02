@@ -1,6 +1,7 @@
 /*
  * Scamboo! Digital — game content (bilingual: English / Simplified Chinese)
- * Source: Scamboo! Rules of Play + the print edition's card sheets and board mat (colours follow the chips).
+ * Source: Scamboo! Rules of Play + the print edition's cards, and the 3D-printed board and chips (colours
+ * follow the printed chips: the Okabe–Ito palette, which stays distinct for colour-blind players).
  * Every field that players read is real text (never baked into images) so it can be
  * resized, read aloud, translated and reached by screen readers.
  */
@@ -13,7 +14,7 @@
   /* ------------------------------------------------------------------ */
   var TACTICS = [
     {
-      id: 'urgency', color: '#D9722E', ink: '#1D2230', chip: 'urgency',
+      id: 'urgency', color: '#E69F00', ink: '#1D2230', chip: 'urgency',
       name: { en: 'Urgency', zh: '制造紧迫' },
       short: { en: 'Rushes you so you have no time to think or check.', zh: '催你快点决定，让你来不及思考和核实。' },
       example: { en: '“FINAL NOTICE: Your account will be locked in 2 hours. Tap here now.”', zh: '“最后通知：您的账户将在2小时后被冻结，请立即点击处理。”' },
@@ -22,7 +23,7 @@
       defense: 'slow-down'
     },
     {
-      id: 'authority', color: '#3F6FB0', ink: '#FFFFFF', chip: 'authority',
+      id: 'authority', color: '#0072B2', ink: '#FFFFFF', chip: 'authority',
       name: { en: 'Authority', zh: '冒充权威' },
       short: { en: 'Pretends to be police, government, a bank or an expert so you obey.', zh: '假装是警察、政府、银行或专家，让你乖乖听话。' },
       example: { en: '“This is the Social Security Administration. Your number has been suspended.”', zh: '“这里是社保局，您的社保号码已被暂停使用。”' },
@@ -31,7 +32,7 @@
       defense: 'two-factor'
     },
     {
-      id: 'scarcity', color: '#8C5A3A', ink: '#FFFFFF', chip: 'scarcity',
+      id: 'scarcity', color: '#F2F2EE', ink: '#1D2230', chip: 'scarcity',
       name: { en: 'Scarcity', zh: '限量诱惑' },
       short: { en: 'Says something is rare or almost gone so you grab it fast.', zh: '说东西稀少、快没了，让你赶紧抢。' },
       example: { en: '“Only 3 spots left in this investment club. Doors close tonight!”', zh: '“投资俱乐部只剩3个名额，今晚截止！”' },
@@ -40,7 +41,7 @@
       defense: 'fraud-alert'
     },
     {
-      id: 'fear', color: '#C0392B', ink: '#FFFFFF', chip: 'fear',
+      id: 'fear', color: '#D55E00', ink: '#FFFFFF', chip: 'fear',
       name: { en: 'Fear', zh: '恐吓威胁' },
       short: { en: 'Scares you with threats or emergencies so you panic.', zh: '用威胁或“紧急情况”吓唬你，让你慌了神。' },
       example: { en: '“Your grandson is in jail. Send bail money now or he stays locked up.”', zh: '“你孙子被抓了，马上汇保释金，不然他就出不来了。”' },
@@ -49,7 +50,7 @@
       defense: 'refuse-otp'
     },
     {
-      id: 'falseIdentity', color: '#2E8B85', ink: '#FFFFFF', chip: 'false-identity',
+      id: 'falseIdentity', color: '#8E8E93', ink: '#1D2230', chip: 'false-identity',
       name: { en: 'False Identity', zh: '冒充身份' },
       short: { en: 'Pretends to be someone you know or trust.', zh: '假装成你认识或信任的人。' },
       example: { en: '“Hi Mom, it’s me. I dropped my phone. This is my new number. Can you help me pay a bill?”', zh: '“妈，是我。我手机摔坏了，这是我的新号码。能帮我付个账单吗？”' },
@@ -58,7 +59,7 @@
       defense: 'verify-identity'
     },
     {
-      id: 'flattery', color: '#D9779A', ink: '#1D2230', chip: 'flattery',
+      id: 'flattery', color: '#CC79A7', ink: '#1D2230', chip: 'flattery',
       name: { en: 'Flattery', zh: '甜言蜜语' },
       short: { en: 'Showers you with praise or love to lower your guard.', zh: '用夸奖或“爱意”让你放下戒心。' },
       example: { en: '“You have such a kind heart. I’ve never met anyone like you.”', zh: '“你心地真好，我从没遇到过像你这样的人。”' },
@@ -67,7 +68,7 @@
       defense: 'report-block'
     },
     {
-      id: 'socialProof', color: '#4E9A55', ink: '#1D2230', chip: 'social-proof',
+      id: 'socialProof', color: '#56B4E9', ink: '#1D2230', chip: 'social-proof',
       name: { en: 'Social Proof', zh: '从众心理' },
       short: { en: 'Claims “everyone is doing it” with fake reviews or fake crowds.', zh: '用假好评、假人气告诉你“大家都在做”。' },
       example: { en: '“Join 10,000 happy members already earning $500 a day! Read their reviews.”', zh: '“已有1万名会员每天赚500元！快看他们的好评。”' },
@@ -76,7 +77,7 @@
       defense: 'fact-check'
     },
     {
-      id: 'secrecy', color: '#6E4BA0', ink: '#FFFFFF', chip: 'secrecy',
+      id: 'secrecy', color: '#2E2E34', ink: '#FFFFFF', chip: 'secrecy',
       name: { en: 'Secrecy', zh: '要求保密' },
       short: { en: 'Tells you to keep it secret so nobody can warn you.', zh: '让你保密，这样就没人能提醒你。' },
       example: { en: '“Don’t tell your bank or family about this. They won’t understand.”', zh: '“这件事别告诉银行和家人，他们不会理解的。”' },
@@ -85,7 +86,7 @@
       defense: 'change-password'
     },
     {
-      id: 'reciprocity', color: '#8E2F45', ink: '#FFFFFF', chip: 'reciprocity',
+      id: 'reciprocity', color: '#009E73', ink: '#FFFFFF', chip: 'reciprocity',
       name: { en: 'Reciprocity', zh: '小恩小惠' },
       short: { en: 'Gives you a small gift or favor so you feel you owe them.', zh: '先给你一点小好处，让你觉得欠了人情。' },
       example: { en: '“I sent you a free gift. Could you do me a small favor and buy some gift cards?”', zh: '“我送了你一份礼物。能帮我个小忙，买几张购物卡吗？”' },
@@ -94,7 +95,7 @@
       defense: 'ask-a-friend'
     },
     {
-      id: 'moneyReward', color: '#E0B341', ink: '#1D2230', chip: 'money-reward',
+      id: 'moneyReward', color: '#F0E442', ink: '#1D2230', chip: 'money-reward',
       name: { en: 'Money Reward', zh: '金钱利诱' },
       short: { en: 'Promises prizes, refunds or big profits, then asks you to pay first.', zh: '承诺奖金、退款或高回报，然后让你先交钱。' },
       example: { en: '“Congratulations! You won $50,000. Just pay a $99 processing fee to claim it.”', zh: '“恭喜！您中了5万元大奖，只需支付99元手续费即可领取。”' },

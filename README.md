@@ -11,8 +11,12 @@ at home. English and 简体中文.
   Confidence Man (bear) and The Perfect Lover Alex (bunny), drawn from the print edition's Scammer Cards. Each is a 3D
   character modelled in code (lathed bodies, sculpted heads, eyes with lids that blink and squint, outfits and props)
   that walks, sits, talks and reacts. Invite one to four of them; they play as their own Scammer Card.
-- **The game, on the table:** no separate game screen. The print edition's Board Mat (cream board, navy title plate,
-  dashed card spaces and chip spots) and its cards are redrawn on the oval table; chips fly to whoever takes them and victim cards slide to whoever
+- **The game, on the table:** no separate game screen. The table holds the 3D-printed edition, modelled from its top
+  view and renders: a charcoal board in six tiles on a blue chamfered frame, recessed wells with finger notches, raised
+  outlines, labels and braille (Victim 1–5; Defense Discard, the ten chip wells A–Z, Victim Pile, Defense Deck), and the
+  3D-printed chips built from their own outlines (`js/club/chipdata.js`, made by `tools/chips.py`): notched edges and
+  raised ring, icon, braille and name. Cards are their printed sizes and layouts in both languages, and every player has
+  a tray in the same style. Chips fly to whoever takes them and victim cards slide to whoever
   scams them. You play against the regulars (18 victims, 10 tricks, 10 defenses, 10-chip limit; first to 6 or 10).
   Three short steps before the first turn, a hint for the next move, and real buttons over every chip and card.
 - **Video guide:** an onboarding video (under two minutes, English and Chinese, captions in the picture, transcript in
@@ -21,7 +25,8 @@ at home. English and 简体中文.
   `tools/video/` records it again from the real site.
 - **Print & Play:** a stand in the room, a button that is always on screen and the end of every game lead to the
   free kit (`assets/print/scamboo-print-and-play.pdf`, 20 pages): rules in English and Chinese, the Board Mat (one
-  large page or three tiles), Victim, Defense and Scammer Cards, and 70 tactic chips. Each part is also its own PDF.
+  large page or three tiles), Victim, Defense and Scammer Cards, and 70 paper chips with the 3D-printed chips' artwork.
+  Each part is also its own PDF. The section also shows the 3D-printed edition (tactile chips, braille, notched wells).
 - **Access:** a menu reaches everything without the 3D room, a simple version opens automatically when a device
   cannot show 3D, a list view of the game table (the default on phones), text up to 200%, high contrast, reading fonts
   (Atkinson Hyperlegible, Lexend, OpenDyslexic), “wait for me” pacing, reduced motion, and read-aloud that picks the

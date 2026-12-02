@@ -20,6 +20,7 @@
     'Kolb, D. A. (1984). Experiential learning: Experience as the source of learning and development. Prentice Hall.',
     'Mayer, R. E. (2009). Multimedia learning (2nd ed.). Cambridge University Press.',
     'McGuire, W. J. (1964). Inducing resistance to persuasion: Some contemporary approaches. Advances in Experimental Social Psychology, 1, 191–229.',
+    'Okabe, M., & Ito, K. (2008). Color Universal Design (CUD): How to make figures and presentations that are friendly to colorblind people. J*FLY.',
     'Rello, L., & Baeza-Yates, R. (2013). Good fonts for dyslexia. Proceedings of the 15th International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS ’13).',
     'Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science, 17(3), 249–255.',
     'Roozenbeek, J., & van der Linden, S. (2019). Fake news game confers psychological resistance against online misinformation. Palgrave Communications, 5, 65.',
@@ -81,7 +82,8 @@
           'A plain path for everyone. Every object is also in the menu, the menu works without 3D, and a simple version opens automatically when a device cannot show 3D.',
           'A video guide before you start. A short guide (under two minutes, English and Chinese) walks through the club in 11 numbered steps, recorded from the real site, with a spotlight on what to press and large captions. Numbered steps and highlights follow the segmenting and signaling principles of multimedia learning (Mayer, 2009). The device can read each caption aloud, and the video waits for the voice to finish, so people who cannot see the captions still get every step; a text transcript sits under the video.',
           'Play where you sit. There is no separate game screen: you sit down and the game is dealt onto the club’s table, laid out like the print edition’s Board Mat, with the printed cards and chips (the same art as the kit you can download). Chips fly to whoever takes them and victim cards slide to whoever scams them, so the rules are seen, not only read.',
-          'From screen to kitchen table. The Print & Play stand, a button that is always on screen and the end of every game all lead to the free print-at-home kit, because the goal is for families to play the real board game together.'
+          'From screen to kitchen table. The Print & Play stand, a button that is always on screen and the end of every game all lead to the free print-at-home kit, because the goal is for families to play the real board game together.',
+          'One board, on the screen and in the hand. The club’s table is the 3D-printed edition, modelled from its parts: the six-tile board with a well, finger notch, raised outline and braille label for every card and chip, and tactic chips that carry their name in raised letters and braille and a pattern of notches on the edge, so they can be told apart by touch. The chip colours follow the Okabe–Ito palette, which stays distinct for colour-blind players (Okabe & Ito, 2008), and every chip is also named, so colour is never the only cue.'
         ] }
       ] },
       { id: 'adaptation', h: 'From the board game to the digital edition', blocks: [
@@ -183,7 +185,8 @@
           '人人都有简单通道。每件物品也都在菜单里，菜单不依赖3D；设备无法显示3D时会自动打开简易版。',
           '开始前先看一段视频指南。一段不到两分钟的指南（中英文各一版）用真实网站录制，分 11 个编号步骤带你走一遍俱乐部，用聚光灯标出要点的地方，并配有大字幕。编号步骤和高亮提示遵循多媒体学习的“分段”和“标记”原则（Mayer, 2009）。设备可以朗读每条字幕，视频会等朗读说完再继续，看不清字幕的人也能听到每一步；视频下方附有文字稿。',
           '坐下就开玩。没有单独的游戏界面：一坐下，牌就发在俱乐部的牌桌上，布局和打印版的游戏桌垫一样，卡牌和筹码也是打印版的同一套美术（和可下载的打印包一致）。筹码会飞到拿走它的人面前，受害者卡会滑到骗到他的人那里，规则看得见，而不只是读出来。',
-          '从屏幕回到餐桌。打印版展台、一直在屏幕上的按钮和每局结束时的提示，都会引向免费的打印版，因为最终目的是让一家人一起玩真正的桌游。'
+          '从屏幕回到餐桌。打印版展台、一直在屏幕上的按钮和每局结束时的提示，都会引向免费的打印版，因为最终目的是让一家人一起玩真正的桌游。',
+          '屏幕上和手里是同一块板。俱乐部的牌桌就是 3D 打印版，按它的部件建模：由六块拼成的游戏板上，每张卡、每种筹码都有凹槽、指槽、凸起轮廓和盲文标签；骗术筹码上有凸起的文字和盲文名称，边缘还有不同的刻口，靠触摸就能分辨。筹码颜色采用 Okabe–Ito 配色，色盲人士也能分清（Okabe & Ito, 2008），而且每枚筹码都写着名字，颜色从来不是唯一的线索。'
         ] }
       ] },
       { id: 'adaptation', h: '从桌游到电子版', blocks: [

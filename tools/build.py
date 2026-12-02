@@ -10,7 +10,7 @@ import base64, json, os, re, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'artifact')
 CLASSIC = ['js/vendor/preact.umd.js', 'js/vendor/hooks.umd.js', 'js/vendor/htm.umd.js', None,
-           'js/core/data.js', 'js/core/engine.js', 'js/core/bots.js', 'js/i18n.js', 'js/i18n-club.js', 'js/i18n-v3.js', 'js/notes.js',
+           'js/core/data.js', 'js/club/chipdata.js', 'js/club/chip3d.js', 'js/core/engine.js', 'js/core/bots.js', 'js/i18n.js', 'js/i18n-club.js', 'js/i18n-v3.js', 'js/notes.js',
            'js/services.js', 'js/sound.js', 'js/club/content.js', 'js/club/characters.js', 'js/club/board3d.js', 'js/club/thoughts.js', 'js/club/showcase.js', 'js/club/explainer.js', 'js/ui/base.js', 'js/club/inworld.js', 'js/game/table.js', 'js/club/ui.js', 'js/app.js']
 THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.160.0/'
 

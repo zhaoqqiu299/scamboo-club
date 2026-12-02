@@ -163,7 +163,7 @@
     var asp = 1 / 0.66, w = r.w, h = w / asp; return { x: r.x, y: r.y + (r.h - h) / 2, w: w, h: h };
   }
   function RulesBook() {
-    var pics = [U.asset('scammers/scamboo.webp'), U.asset('victims/lonely-lizard.webp'), U.asset('chips/urgency.webp'), U.asset('scammers/officer-whang.webp'), U.asset('defense/verify-identity.webp'), U.asset('chips/money-reward.webp')];
+    var pics = [U.asset('scammers/scamboo.webp'), U.asset('victims/lonely-lizard.webp'), U.asset('chips/urgency.svg'), U.asset('scammers/officer-whang.webp'), U.asset('defense/verify-identity.webp'), U.asset('chips/money-reward.svg')];
     return html`<${U.Fragment}>
       <h2 id="book-title" class="book__h1">${t('club.rules.title')}</h2>
       <p class="book__lead">${t('iw.rules.lead')}</p>

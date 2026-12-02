@@ -14,7 +14,7 @@
   var useState = U.useState, useEffect = U.useEffect;
   function A() { return SB.app; }
   function plural(k, n) { return SB.i18n.plural(k, n); }
-  function chipSrc(id) { return U.asset('chips/' + D.tactic[id].chip + '.webp'); }
+  function chipSrc(id) { return U.asset('chips/' + D.tactic[id].chip + '.svg'); }
   function tier(score) { return score >= 4 ? 3 : score >= 2 ? 2 : 1; }
   function pts(n) { return n === 1 ? t('g3.pts1') : t('g3.pts', { n: n }); }
 

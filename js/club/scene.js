@@ -354,23 +354,21 @@ const vitrine = new THREE.Group();
 const vitrineFocus = new THREE.Object3D(); vitrineFocus.position.set(0, 1.16, 0.42); vitrine.add(vitrineFocus);
 vitrine.add(at(box(1.35, 0.92, 0.8, mat(0x1a0d26, { roughness: 0.4 }), 0.03), 0, 0.46, 0));
 vitrine.add(at(new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.025, 0.81), glowMat('#34e7ff', 1.3)), 0, 0.93, 0));
-const caseLight = new THREE.PointLight(0xbff6ff, 1.2, 1.6, 2); caseLight.position.set(0, 1.5, 0.25); vitrine.add(caseLight);
+const caseLight = new THREE.PointLight(0xbff6ff, 0.45, 1.6, 2); caseLight.position.set(0, 1.5, 0.25); vitrine.add(caseLight);
 const glass = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.62, 0.75), new THREE.MeshStandardMaterial({ color: 0xbfeaff, transparent: true, opacity: 0.07, roughness: 0.05, metalness: 0.1, envMapIntensity: 0.6, depthWrite: false }));
 glass.position.y = 1.25; vitrine.add(glass);
-const chipLoader = new THREE.TextureLoader();
-const chipTex = {};
-D.TACTICS.forEach(function (tac) { const tx = chipLoader.load(asset('chips/' + tac.chip + '.webp')); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = maxAniso; chipTex[tac.id] = tx; });
+// the ten 3D-printed chips (chip3d.js), standing on their edge in the case
 function chipMesh(tid, r) {
-  const side = mat(new THREE.Color(D.tactic[tid].color), { roughness: 0.35 });
-  const face = new THREE.MeshStandardMaterial({ map: chipTex[tid], roughness: 0.55, envMapIntensity: 0.35, transparent: true, color: 0xd8d0d8 });
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, r * 0.22, 40), [side, face, face]);
-  m.castShadow = true; return m;
+  // its own copy of the materials: lifting a chip out of the case must not light up the chips on the table
+  const c = SB.club3d.makeChip(THREE, tid, r);
+  c.userData.parts.forEach(function (m) { m.material = m.material.clone(); m.material.color.multiplyScalar(0.78); m.material.emissiveIntensity *= 0.6; });
+  return c;
 }
 const caseChips = [];
 D.TACTICS.forEach(function (tac, i) {
   const c = chipMesh(tac.id, 0.1);
   const col = i % 5, row = Math.floor(i / 5);
-  c.rotation.x = Math.PI / 2;
+  c.rotation.x = Math.PI / 2; c.position.z = -SB.club3d.CHIP_H(0.1) / 2;
   const holder = new THREE.Group(); holder.add(c);      // front of the chip faces +z
   holder.position.set(-0.48 + col * 0.24, 1.38 - row * 0.26, row ? 0.08 : -0.08);
   vitrine.add(holder); caseChips.push([tac.id, holder]);
@@ -448,7 +446,7 @@ scene.add(hot(table, 'play', 'club.obj.play'));
 // the board: center mat, decks, chips, and (once you sit down) a mat for every player
 const gameBoard = SB.club3d.makeBoard(THREE, {
   L: L, tt: tt, lang: lang, asset: asset, loadImg: loadImg, canvasTex: canvasTex, roundRect: roundRect, fitText: fitText, drawLogo: drawLogo,
-  DISPLAY: DISPLAY, BODY: BODY, chipTex: chipTex, relabel: function () { textTextures.forEach(redraw); }
+  DISPLAY: DISPLAY, BODY: BODY, relabel: function () { textTextures.forEach(redraw); }
 });
 table.add(gameBoard.group);
 
@@ -998,6 +996,7 @@ SB.club = {
   pause: function (b) { paused = !!b; },
   ring: function (b) { ringing = !!b; },
   relabel: function () { textTextures.forEach(redraw); },
+  board: gameBoard,
   sayAll: function (text) { npcs.forEach(function (n) { say(n, text, 3000); }); },
   regulars: function () { return npcs.map(function (n) { return n.id; }); }
 };

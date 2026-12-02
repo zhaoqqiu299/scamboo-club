@@ -681,3 +681,7 @@ details.more > summary { cursor: pointer; font-weight: 700; min-height: 2rem; di
 img[src*="img/victims"] { background: linear-gradient(#efd38f, #e4c172); }
 img[src*="img/defense/"] { background: linear-gradient(#a8c7b6, #8fb3a0); object-fit: contain; }
 img[src*="img/scammers/"] { background: linear-gradient(#3a4866, #263248); }
+/* v6: the 3D-printed edition in the Print & Play section */
+.p3d { margin: 0; border-radius: var(--r); overflow: hidden; border: 2px solid var(--line-2); background: #cfcdc9; }
+.p3d img { display: block; width: 100%; height: auto; }
+.p3d-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem; }

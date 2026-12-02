@@ -63,42 +63,22 @@
     </svg>`;
   }
 
-  /* Tactic icons, drawn to echo the original chip art */
-  var TACTIC_PATHS = {
-    urgency: [['M13.6 2 4.6 13.6h6.2L9.6 22l10-12.6h-6.2L13.6 2z']],
-    authority: [['M2.6 12.6c0-1 1.5-1.7 3.6-2.2l1.3-5.3c.3-1.2 1.4-1.7 2.5-1.3l2 .8 2-.8c1.1-.4 2.2.1 2.5 1.3l1.3 5.3c2.1.5 3.6 1.2 3.6 2.2 0 1.4-4.3 2.4-9.4 2.4S2.6 14 2.6 12.6z'],
-                ['M14.6 15.6l3.2-1.3 3.2 1.3v2.4c0 2-1.4 3.5-3.2 4.2-1.8-.7-3.2-2.2-3.2-4.2v-2.4z', 'stroke']],
-    scarcity: [['M6 2h12v2.4L13.3 12 18 19.6V22H6v-2.4L10.7 12 6 4.4V2z']],
-    fear: [['M10.2 2.5h3.6l-.7 12h-2.2l-.7-12z'], ['M12 16.6a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z']],
-    falseIdentity: [['M2 8.6c3.2-2 6.8-2 10 0 3.2-2 6.8-2 10 0 0 5.2-2.7 8.6-6 8.6-1.9 0-3.1-1.4-4-3-.9 1.6-2.1 3-4 3-3.3 0-6-3.4-6-8.6zM7 11c-1.3 0-2.2.6-2.7 1.4.8.8 1.7 1.3 2.8 1.3 1 0 1.9-.5 2.5-1.3C9 11.6 8.1 11 7 11zm10 0c-1.1 0-2 .6-2.6 1.4.6.8 1.5 1.3 2.5 1.3 1.1 0 2-.5 2.8-1.3-.5-.8-1.4-1.4-2.7-1.4z', 'evenodd']],
-    flattery: [['M12 21s-8.5-5.3-8.5-11.2C3.5 6.9 5.6 5 8 5c1.7 0 3.1.9 4 2.3C12.9 5.9 14.3 5 16 5c2.4 0 4.5 1.9 4.5 4.8C20.5 15.7 12 21 12 21z']],
-    socialProof: [['M12 4.6a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zM6.6 19.4c0-3.3 2.4-5.6 5.4-5.6s5.4 2.3 5.4 5.6v.9H6.6v-.9z'],
-                  ['M5.4 7.8a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM1.4 19.2c0-2.4 1.6-4.1 3.9-4.3-.8 1.2-1.2 2.7-1.2 4.4v1H1.4v-1.1zM18.6 7.8a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM22.6 19.2c0-2.4-1.6-4.1-3.9-4.3.8 1.2 1.2 2.7 1.2 4.4v1h2.7v-1.1z']],
-    secrecy: [['M7 10V7.5a5 5 0 0 1 10 0V10h.5A1.5 1.5 0 0 1 19 11.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20.5v-9A1.5 1.5 0 0 1 6.5 10H7zm2.5 0h5V7.5a2.5 2.5 0 0 0-5 0V10zM12 14a1.7 1.7 0 0 0-.9 3.1V19h1.8v-1.9A1.7 1.7 0 0 0 12 14z', 'evenodd']],
-    reciprocity: [['M3 8.6h8.1v4H3zM12.9 8.6H21v4h-8.1zM4.4 13.6h6.7V21H4.4zM12.9 13.6h6.7V21h-6.7z'],
-                  ['M12 8.2C10.8 5.4 8.4 3.9 7 4.9c-1.3.9-.4 3.3 5 3.3zm0 0c1.2-2.8 3.6-4.3 5-3.3 1.3.9.4 3.3-5 3.3z']],
-    moneyReward: [['M9 2.6h6l-1.6 2.8C17 6.8 20 10.4 20 14.6 20 18.9 16.4 21 12 21s-8-2.1-8-6.4c0-4.2 3-7.8 6.6-9.2L9 2.6z'],
-                  ['M12.7 9.3v.9c.9.1 1.7.5 2.2 1l-.9 1.2c-.5-.4-1.1-.7-1.8-.7-.6 0-.9.2-.9.6 0 .3.3.5 1.2.8 1.5.5 2.5 1.1 2.5 2.4 0 1.1-.8 1.9-2.3 2.1v.9h-1.4v-.9c-1-.1-1.9-.5-2.5-1.1l.9-1.2c.6.5 1.3.8 2 .8.7 0 1-.3 1-.7 0-.4-.4-.6-1.3-.9-1.4-.5-2.4-1-2.4-2.3 0-1 .7-1.8 2.1-2v-.9h1.6z', 'cut']]
-  };
+  // the icon printed on each 3D chip (icons/*.svg of the chip set), in the current text colour
   function TacticIcon(props) {
-    var tac = SB.data.tactic[props.id];
-    var parts = TACTIC_PATHS[props.id] || [];
-    return html`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      ${parts.map(function (p) {
-        if (p[1] === 'stroke') return html`<path d=${p[0]} fill=${tac.color} stroke="currentColor" stroke-width="1.6" />`;
-        if (p[1] === 'cut') return html`<path d=${p[0]} fill=${tac.color} />`;
-        return html`<path d=${p[0]} fill="currentColor" fill-rule=${p[1] === 'evenodd' ? 'evenodd' : null} />`;
-      })}
-    </svg>`;
+    var c = SB.club3d && SB.club3d.CHIPS && SB.club3d.CHIPS[props.id];
+    if (!c) return null;
+    var vb = c.icon.vb, pad = Math.max(vb[2], vb[3]) * 0.08, side = Math.max(vb[2], vb[3]) + pad * 2;
+    var box = [vb[0] + vb[2] / 2 - side / 2, vb[1] + vb[3] / 2 - side / 2, side, side].map(function (v) { return Math.round(v * 1000) / 1000; }).join(' ');
+    return html`<svg viewBox=${box} aria-hidden="true" focusable="false"><path d=${c.icon.d} fill="currentColor" fill-rule="evenodd" /></svg>`;
   }
 
-  /** A tactic token: the original chip art plus, always, its name (colour is never the only cue). */
+  /** A tactic token: the 3D-printed chip's art plus, always, its name (colour is never the only cue). */
   function Chip(props) {
     var tac = SB.data.tactic[props.id];
     if (!tac) return null;
     var name = L(tac.name);
     return html`<span class=${'chip' + (props.size ? ' chip--' + props.size : '')} title=${props.label === false ? name : null}>
-      <img class="chip__img" src=${asset('chips/' + tac.chip + '.webp')} alt="" width="200" height="200" />
+      <img class="chip__img" src=${asset('chips/' + tac.chip + '.svg')} alt="" width="200" height="200" />
       ${props.label === false ? html`<span class="vh">${name}</span>` : html`<span class="chip__label">${name}${props.count != null ? html` <span class="chip__count">×${props.count}</span>` : null}</span>`}
     </span>`;
   }

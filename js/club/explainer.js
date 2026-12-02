@@ -13,7 +13,7 @@
   var BODY = '"Atkinson Hyperlegible Next", "PingFang SC", "Microsoft YaHei", sans-serif';
   var imgs = {};
   function load(key, src) { var i = new Image(); i.onload = function () { imgs[key] = i; }; i.src = src; }
-  D.TACTICS.forEach(function (tac) { load('chip:' + tac.id, asset('chips/' + tac.chip + '.webp')); });
+  D.TACTICS.forEach(function (tac) { load('chip:' + tac.id, asset('chips/' + tac.chip + '.svg')); });
   D.SCAMMERS.forEach(function (s) { load('s:' + s.id, asset('scammers/' + s.img + '.webp')); });
 
   function clamp(x) { return Math.max(0, Math.min(1, x)); }

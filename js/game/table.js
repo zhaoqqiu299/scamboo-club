@@ -256,7 +256,7 @@
     return html`<aside class="talk3d talk3d--open" id="talk3d" aria-labelledby="talk3d-h">
       <div class="talk3d__head"><h2 id="talk3d-h">${t('g3.talk')}</h2>
         <button type="button" class="icon-btn" aria-label=${t('g3.hide')} onClick=${props.onClose}><${U.Icon} name="close" /></button></div>
-      <ul class="talk__list">${items.map(function (e) {
+      <ul class="talk__list" tabindex="0" aria-labelledby="talk3d-h">${items.map(function (e) {
         var p = e.pid != null ? g.players[e.pid] : null;
         return html`<li key=${e.id}>${p ? html`<${Avatar} player=${p} cls="av" />` : html`<span class="av"><${U.Icon} name="info" /></span>`}
           <span class=${'msg' + (e.kind !== 'info' ? ' msg--' + (e.kind === 'quote' ? 'hot' : e.kind) : '')}>${p && (e.kind === 'quote' || e.kind === 'think') ? html`<b>${a.name(p.id)}: </b>` : null}${e.kind === 'think' ? '“' + e.text + '”' : e.text}</span></li>`;
@@ -379,7 +379,7 @@
     var a = A(), log = a.state.log, g = a.state.game;
     return html`<section class="talk" aria-labelledby="talk-h">
       <h2 id="talk-h">${t('g.talk')}</h2>
-      <ul class="talk__list">${log.slice().reverse().slice(0, 40).map(function (e) {
+      <ul class="talk__list" tabindex="0" aria-labelledby="talk-h">${log.slice().reverse().slice(0, 40).map(function (e) {
         var p = e.pid != null ? g.players[e.pid] : null;
         return html`<li key=${e.id}>${p ? html`<${Avatar} player=${p} cls="av" />` : html`<span class="av"><${U.Icon} name="info" /></span>`}
           <span class=${'msg' + (e.kind !== 'info' ? ' msg--' + (e.kind === 'quote' ? 'hot' : e.kind) : '')}>${p && (e.kind === 'quote' || e.kind === 'think') ? html`<b>${a.name(p.id)}: </b>` : null}${e.kind === 'think' ? '“' + e.text + '”' : e.text}</span></li>`;
@@ -442,7 +442,7 @@
   function PrintCta(props) {
     var a = A();
     return html`<section class="print-cta" aria-labelledby=${props.id || 'pcta-h'}>
-      <img class="print-cta__img" src=${U.asset('print/box.webp')} alt="" width="420" height="594" />
+      <img class="print-cta__img" src=${U.asset('print/kit.webp')} alt="" width="420" height="500" />
       <div class="stack-sm">
         <p class="eyebrow">${t('club.print.eyebrow')}</p>
         <h2 id=${props.id || 'pcta-h'}>${t('club.print.cta')}</h2>
@@ -580,7 +580,7 @@
     }
     var d = D.defense[m.id];
     return html`<${U.Modal} title=${L(d.name)} kicker=${t('card.defense')} kickerIcon="shield" id="insp-title" onClose=${a.closeModal}>
-      <div class="detail"><img src=${U.asset('defense/' + d.img + '.webp')} alt="" width="250" height="220" style="border-color:#6fa8ff;background:#ddebff" />
+      <div class="detail"><img src=${U.asset('defense/' + d.img + '.webp')} alt="" width="250" height="220" style="border-color:#8fb3a0" />
         <div class="stack-sm"><p><strong>${L(d.tip)}</strong> ${L(d.desc)}</p><p>${t('def.protects')}:</p><${U.Chip} id=${d.counters} size="lg" /></div></div>
     <//>`;
   }

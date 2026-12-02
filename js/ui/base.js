@@ -210,17 +210,15 @@
     return html`<img class=${props.cls || 'dcard__art'} src=${asset('defense/' + d.img + '.webp')} alt="" width="250" height="220" loading="lazy" />`;
   }
 
-  /* Neon devil-cat logo, redrawn as SVG from the rules sheet */
+  /* The Scamboo! mark: the mask from the print edition's Scammer Card back, on a navy disc */
+  var LOGO_MASK = 'M20 50c13-9 67-9 80 0v8c0 18-12 30-26 30-8 0-10-8-14-8s-6 8-14 8c-14 0-26-12-26-30z', LOGO_EYES = 'M33 60c4-5 14-5 18 0-4 5-14 5-18 0zM69 60c4-5 14-5 18 0-4 5-14 5-18 0z';
   function Logo(props) {
     return html`<svg class=${props.cls || 'brand__logo'} viewBox="0 0 120 120" role=${props.title ? 'img' : null} aria-hidden=${props.title ? null : 'true'} focusable="false">
       ${props.title ? html`<title>${props.title}</title>` : null}
-      <circle cx="60" cy="64" r="50" fill="#17141C" />
-      <circle cx="60" cy="64" r="44" fill="none" stroke="#FF3EA5" stroke-width="7" />
-      <path d="M33 47 28 22l18 12c4-1.6 9-2.4 14-2.4s10 .8 14 2.4l18-12-5 25c4 5.4 6 11.4 6 17.6C93 82 78 93 60 93S27 82 27 64.6c0-6.2 2-12.2 6-17.6z" fill="#221D29" stroke="#FF3EA5" stroke-width="3.4" stroke-linejoin="round" />
-      <path d="M38 56l17 6-3 6c-6 .6-11-3-14-12zM82 56l-17 6 3 6c6 .6 11-3 14-12z" fill="#FFE135" />
-      <path d="M46 76c9 5 19 5 28 0" fill="none" stroke="#FF3EA5" stroke-width="3" stroke-linecap="round" />
-      <path d="M49 77.6l2.6 5.6 2.4-4.6M71 77.6l-2.6 5.6-2.4-4.6" fill="#FFFFFF" />
-      <path d="M44 17l7 8 9-12 9 12 7-8-2 14H46l-2-14z" fill="#FFE135" stroke="#17141C" stroke-width="1.5" stroke-linejoin="round" />
+      <circle cx="60" cy="60" r="54" fill="#263248" />
+      <circle cx="60" cy="60" r="48" fill="none" stroke="#F5EFE6" stroke-width="3" stroke-dasharray="7 6" />
+      <path d=${LOGO_MASK} fill="#F5EFE6" transform="translate(0 -6)" />
+      <path d=${LOGO_EYES} fill="#263248" transform="translate(0 -6)" />
     </svg>`;
   }
 
@@ -228,6 +226,6 @@
     html: html, h: h, render: P.render, Fragment: P.Fragment,
     useState: useState, useEffect: useEffect, useRef: useRef, useLayoutEffect: useLayoutEffect, useMemo: HK.useMemo, useCallback: HK.useCallback,
     Icon: Icon, TacticIcon: TacticIcon, Chip: Chip, ChipList: ChipList, ReadAloud: ReadAloud, Modal: Modal, Switch: Switch, Seg: Seg,
-    VictimImg: VictimImg, ScammerImg: ScammerImg, DefenseImg: DefenseImg, Logo: Logo, asset: asset
+    VictimImg: VictimImg, ScammerImg: ScammerImg, DefenseImg: DefenseImg, Logo: Logo, LOGO_MASK: LOGO_MASK, LOGO_EYES: LOGO_EYES, asset: asset
   };
 })(window);

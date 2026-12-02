@@ -8,9 +8,11 @@
  * so on). The HTML layer puts real buttons over the chips and cards
  * (data-anchor="…"), so the game works with a keyboard and a screen reader.
  *
- * Mats are drawn in the club's neon look, following the layout of the printed
- * Center Mat and Player Mat (decks, 5 active victims, chip supply; scammer
- * card, chips, defense card).
+ * The mats and cards are drawn in the print edition's flat style (cream board,
+ * navy title plate, dashed card spaces and chip spots; mustard Victim Cards,
+ * sage Defense Cards, navy Scammer Cards), following the printed Board Mat:
+ * decks, 5 face-up victims and the chip supply; each player keeps a Scammer
+ * Card, chips and a Defense Card in front of them.
  */
 (function (root) {
   'use strict';
@@ -38,211 +40,248 @@
     var D = SB.data, L = H.L, tt = H.tt;
     var group = new THREE.Group();
     var imgs = {};
-    var NPC_COLORS = { 'yahooze': '#ffb020', 'scamboo': '#ff7a1a', 'sagi-sushi': '#2be38b', 'officer-whang': '#3d8bff', 'confidence-man': '#a25bff', 'perfect-lover-alex': '#ff3b6b' };
+    var NPC_COLORS = { 'yahooze': '#f2c14e', 'scamboo': '#f0874f', 'sagi-sushi': '#4cc3b8', 'officer-whang': '#7aa7ec', 'confidence-man': '#e07a6a', 'perfect-lover-alex': '#ef8fb0' };
 
     function zh() { return H.lang() === 'zh'; }
     function T(en, zhs) { return zh() ? zhs : en; }
 
+    /* ---------------- the print edition's palette ---------------- */
+    var P = {
+      paper: '#f4eee2', paper2: '#ece3d1', line: '#c7b99c', navy: '#263248', navy2: '#33415c', ink: '#1d2230', red: '#b8432f', muted: '#6d6352',
+      cream: '#f5efe6', victim: '#f0d9a0', victimBox: '#e8c97e', victimInk: '#5a4416', defense: '#8fb3a0', defenseBox: '#a3c2b1', defenseInk: '#1f3a2e',
+      scammer: '#263248', scammerBox: '#33415c', gold: '#e0b341'
+    };
+    var goal = 10;   // the title plate shows the goal of the game being played
+
     /* ---------------- drawing helpers ---------------- */
-    function feltBg(g, w, h, c1, c2) {
-      var gr = g.createRadialGradient(w / 2, h * 0.45, 20, w / 2, h / 2, Math.max(w, h) * 0.7);
-      gr.addColorStop(0, c1); gr.addColorStop(1, c2);
-      g.fillStyle = gr; H.roundRect(g, 0, 0, w, h, Math.min(w, h) * 0.04); g.fill();
-      g.save(); H.roundRect(g, 0, 0, w, h, Math.min(w, h) * 0.04); g.clip();
-      g.strokeStyle = 'rgba(255,255,255,.035)'; g.lineWidth = 2;
-      for (var i = -h; i < w; i += 46) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + h, h); g.stroke(); }
-      for (var n = 0; n < (w * h) / 260; n++) { g.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.035) + ')'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+    function paperBg(g, w, h, col, r) {
+      g.fillStyle = col || P.paper; H.roundRect(g, 0, 0, w, h, r == null ? Math.min(w, h) * 0.035 : r); g.fill();
+      g.save(); H.roundRect(g, 0, 0, w, h, r == null ? Math.min(w, h) * 0.035 : r); g.clip();
+      for (var n = 0; n < (w * h) / 220; n++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(80,60,30,' + (Math.random() * 0.04) + ')' : 'rgba(255,255,255,' + (Math.random() * 0.08) + ')'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
       g.restore();
     }
-    function neonFrame(g, x, y, w, h, r, col, lw) {
-      g.save(); g.shadowColor = col; g.shadowBlur = lw * 3; g.strokeStyle = col; g.lineWidth = lw;
-      H.roundRect(g, x, y, w, h, r); g.stroke(); g.restore();
+    function caps(g, text, x, y, size, col, align, track) {
+      g.save(); g.fillStyle = col; g.textAlign = align || 'left'; g.textBaseline = 'middle'; g.font = 'bold ' + size + 'px ' + H.BODY;
+      if ('letterSpacing' in g) g.letterSpacing = (track || 0.14) * size + 'px';
+      g.fillText(text, x, y); g.restore();
     }
-    function slot(g, k, x, y, w, h, col, label, opts) {
-      // a dashed card slot with a coloured tab, like the printed mats, in neon
+    function pill(g, x, y, w, h, bg, fg, text, size) {
+      g.save(); g.fillStyle = bg; H.roundRect(g, x, y, w, h, h / 2); g.fill();
+      g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; H.fitText(g, text, w - h * 0.6, size, 'bold {s}px ' + H.BODY); g.fillText(text, x + w / 2, y + h / 2 + 1); g.restore();
+    }
+    // line icons like the printed board's (drawn, so they stay crisp at any size)
+    function icon(g, kind, cx, cy, s, col, lw) {
+      g.save(); g.translate(cx, cy); g.scale(s / 24, s / 24); g.translate(-12, -12);
+      g.strokeStyle = col; g.lineWidth = lw || 1.6; g.lineCap = 'round'; g.lineJoin = 'round';
+      var P2 = { person: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0', shield: 'M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z',
+        mask: 'M3 8c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0v2c0 4-2.5 7-5 7-1.6 0-2.6-1.4-4-1.4S9.6 17 8 17c-2.5 0-5-3-5-7z M7 11h3 M14 11h3', bang: 'M12 4v10 M12 19v.5',
+        check: 'M8 12l3 3 5-6' };
+      g.stroke(new Path2D(P2[kind])); g.restore();
+    }
+    function slot(g, k, x, y, w, h, label, opts) {
+      // a dashed card space, with its name and size printed faintly inside, as on the Board Mat
       var px = function (m) { return m * k; };
+      opts = opts || {};
       g.save();
-      g.fillStyle = 'rgba(8,4,18,.55)'; H.roundRect(g, px(x), px(y), px(w), px(h), px(0.018)); g.fill();
-      g.setLineDash([px(0.014), px(0.01)]); g.lineWidth = px(0.004); g.strokeStyle = col; g.shadowColor = col; g.shadowBlur = px(0.012);
-      H.roundRect(g, px(x), px(y), px(w), px(h), px(0.018)); g.stroke(); g.setLineDash([]);
+      g.fillStyle = opts.fill || P.paper2; H.roundRect(g, px(x), px(y), px(w), px(h), px(0.012)); g.fill();
+      g.setLineDash([px(0.008), px(0.006)]); g.lineWidth = px(0.0025); g.strokeStyle = opts.line || P.line;
+      H.roundRect(g, px(x), px(y), px(w), px(h), px(0.012)); g.stroke(); g.setLineDash([]);
+      if (opts.icon) icon(g, opts.icon, px(x + w / 2), px(y + h / 2 - (label ? 0.03 : 0)), px(opts.iconSize || 0.05), opts.iconCol || '#a3967c', 1.5);
       if (label) {
-        var tabH = px(0.04);
-        g.shadowBlur = 0; g.fillStyle = col; H.roundRect(g, px(x), px(y), px(w), tabH, px(0.016)); g.fill();
-        g.fillStyle = (opts && opts.ink) || '#140a1e'; g.textAlign = 'center'; g.textBaseline = 'middle';
-        H.fitText(g, label, px(w) - px(0.02), px(0.026), '{s}px ' + H.DISPLAY); g.fillText(label, px(x + w / 2), px(y) + tabH / 2 + px(0.002));
+        g.fillStyle = opts.ink || '#4a4234'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        H.fitText(g, label, px(w) - px(0.02), px(opts.size || 0.022), 'bold {s}px ' + H.BODY); g.fillText(label, px(x + w / 2), px(y + h / 2 + 0.025));
+        if (opts.sub) { g.fillStyle = '#9a8e76'; H.fitText(g, opts.sub, px(w) - px(0.02), px(0.014), '{s}px ' + H.BODY); g.fillText(opts.sub, px(x + w / 2), px(y + h / 2 + 0.05)); }
       }
-      if (opts && opts.icon) { g.globalAlpha = 0.22; g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = px(opts.iconSize || 0.1) + 'px ' + H.DISPLAY; g.fillText(opts.icon, px(x + w / 2), px(y + h / 2 + 0.02)); g.globalAlpha = 1; }
       g.restore();
     }
-    function chipRing(g, k, cx, cy, r, tac, label, fs) {
+    function chipSpot(g, k, cx, cy, r, tac, label, fs) {
+      // a dashed ring in the tactic's colour, a pale fill and the tactic's name underneath
       g.save();
-      g.fillStyle = 'rgba(8,4,18,.6)'; g.beginPath(); g.arc(cx * k, cy * k, r * k, 0, Math.PI * 2); g.fill();
-      g.setLineDash([r * k * 0.18, r * k * 0.12]); g.lineWidth = r * k * 0.07; g.strokeStyle = tac.color; g.shadowColor = tac.color; g.shadowBlur = r * k * 0.25;
+      var c = new THREE.Color(tac.color), tint = '#' + c.clone().lerp(new THREE.Color(P.paper), 0.86).getHexString();
+      g.fillStyle = tint; g.beginPath(); g.arc(cx * k, cy * k, r * k, 0, Math.PI * 2); g.fill();
+      g.setLineDash([r * k * 0.16, r * k * 0.1]); g.lineWidth = Math.max(2, r * k * 0.045); g.strokeStyle = tac.color;
       g.beginPath(); g.arc(cx * k, cy * k, r * k, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
       var im = imgs['chip:' + tac.id];
-      if (im) { g.globalAlpha = 0.22; g.shadowBlur = 0; g.drawImage(im, (cx - r * 0.8) * k, (cy - r * 0.8) * k, r * 1.6 * k, r * 1.6 * k); g.globalAlpha = 1; }
+      if (im) { g.globalAlpha = 0.28; g.drawImage(im, (cx - r * 0.62) * k, (cy - r * 0.62) * k, r * 1.24 * k, r * 1.24 * k); g.globalAlpha = 1; }
       if (label) {
-        g.shadowBlur = 0; g.fillStyle = '#f3ecff'; g.textAlign = 'center'; g.textBaseline = 'top';
-        var nm = L(tac.name); H.fitText(g, nm, (r * 2.4) * k, fs * k, 'bold {s}px ' + H.BODY); g.fillText(nm, cx * k, (cy + r + 0.012) * k);
+        g.fillStyle = P.ink; g.textAlign = 'center'; g.textBaseline = 'top';
+        var nm = L(tac.name); H.fitText(g, nm, (r * 2.5) * k, fs * k, 'bold {s}px ' + H.BODY); g.fillText(nm, cx * k, (cy + r + 0.01) * k);
       }
       g.restore();
     }
 
-    /* ---------------- center mat ---------------- */
+    /* ---------------- center mat (the printed Board Mat) ---------------- */
     var CMK = 1080;   // px per metre
     function cmX(i) { return 0.0775 + 0.295 * i; }           // victim slot left edge (6 slots: 5 victims + deck)
     function supplyX(k) { return 0.95 + (k - 4.5) * 0.17; }
     var centerTex = H.canvasTex(Math.round(CM.w * CMK), Math.round(CM.d * CMK), function (g, w, h) {
-      var k = CMK;
-      feltBg(g, w, h, '#2b1552', '#100820');
-      neonFrame(g, 10, 10, w - 20, h - 20, 40, '#ff3ea5', 7);
-      neonFrame(g, 26, 26, w - 52, h - 52, 30, 'rgba(52,231,255,.55)', 2.5);
-      // decks (top corners)
-      slot(g, k, 0.05, 0.05, 0.4, 0.27, '#34e7ff', T('DEFENSE DECK', '防御牌堆'), { icon: '⛨', iconSize: 0.14 });
-      slot(g, k, 1.45, 0.05, 0.4, 0.27, '#b26bff', T('SCAMMER DECK', '骗子牌堆'), { icon: '☻', iconSize: 0.14 });
-      // title with the mascots
-      g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.font = (0.105 * k) + 'px ' + H.DISPLAY; g.lineJoin = 'round';
-      g.shadowColor = '#ff3ea5'; g.shadowBlur = 30; g.lineWidth = 0.012 * k; g.strokeStyle = '#ff3ea5'; g.strokeText('SCAMBOO!', 0.95 * k, 0.13 * k);
-      g.shadowBlur = 8; g.fillStyle = '#ffe9f6'; g.fillText('SCAMBOO!', 0.95 * k, 0.13 * k);
-      g.shadowColor = '#34e7ff'; g.shadowBlur = 12; g.fillStyle = '#c9fbff';
-      var tag = T('THINK LIKE A SCAMMER · LEARN TO DEFEND', '像骗子一样思考 · 学会保护自己');
-      H.fitText(g, tag, 0.56 * k, 0.03 * k, '{s}px ' + H.DISPLAY); g.fillText(tag, 0.95 * k, 0.255 * k);
-      g.restore();
-      if (imgs['m:panda']) g.drawImage(imgs['m:panda'], 0.47 * k, 0.17 * k, 0.17 * k, 0.17 * k * 259 / 420);
-      if (imgs['m:fox']) g.drawImage(imgs['m:fox'], 1.26 * k, 0.17 * k, 0.17 * k, 0.17 * k * 252 / 420);
-      // active victims + victim deck
-      g.save(); g.fillStyle = '#ffcf3a'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = (0.034 * k) + 'px ' + H.DISPLAY;
-      g.shadowColor = '#ffcf3a'; g.shadowBlur = 10; g.fillText('★ ' + T('ACTIVE VICTIMS', '当前受害者'), 0.08 * k, 0.375 * k); g.restore();
-      for (var i = 0; i < 5; i++) slot(g, k, cmX(i), 0.405, 0.27, 0.345, '#ffcf3a', null, { icon: '?', iconSize: 0.12 });
-      slot(g, k, cmX(5), 0.405, 0.27, 0.345, '#34e7ff', T('VICTIM DECK', '受害者牌堆'), {});
-      // chip supply
-      g.save(); g.fillStyle = '#ffcf3a'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = (0.034 * k) + 'px ' + H.DISPLAY;
-      g.shadowColor = '#ffcf3a'; g.shadowBlur = 10; g.fillText('★ ' + T('SCAM TACTIC CHIPS', '骗术筹码'), 0.08 * k, 0.81 * k);
-      g.shadowBlur = 0; g.fillStyle = 'rgba(243,236,255,.8)'; g.textAlign = 'right'; g.font = 'bold ' + (0.024 * k) + 'px ' + H.BODY;
-      g.fillText(T('take 3 different, or 2 of the same', '拿 3 枚不同的，或 2 枚相同的'), 1.84 * k, 0.812 * k); g.restore();
-      D.TACTICS.forEach(function (tac, j) { chipRing(g, k, supplyX(j), 0.96, 0.068, tac, true, 0.024); });
+      var k = CMK, px = function (m) { return m * k; };
+      paperBg(g, w, h, P.paper, px(0.03));
+      g.strokeStyle = P.navy; g.lineWidth = px(0.004); H.roundRect(g, px(0.012), px(0.012), w - px(0.024), h - px(0.024), px(0.022)); g.stroke();
+      // decks in the top corners
+      caps(g, T('DEFENSE DECK', '防御牌堆'), px(0.05), px(0.038), px(0.018), P.red);
+      slot(g, k, 0.05, 0.055, 0.4, 0.265, T('Defense deck', '防御牌堆'), { icon: 'shield', iconSize: 0.06, sub: '57 × 89 mm' });
+      caps(g, T('SCAMMER DECK', '骗子牌堆'), px(1.85), px(0.038), px(0.018), P.red, 'right');
+      slot(g, k, 1.45, 0.055, 0.4, 0.265, T('Scammer deck', '骗子牌堆'), { icon: 'mask', iconSize: 0.06, sub: '70 × 70 mm' });
+      // the navy title plate
+      g.fillStyle = P.navy; H.roundRect(g, px(0.5), px(0.055), px(0.9), px(0.265), px(0.024)); g.fill();
+      g.fillStyle = P.cream; g.textAlign = 'center'; g.textBaseline = 'middle';
+      H.fitText(g, 'Scamboo!', px(0.8), px(0.105), '800 {s}px ' + H.DISPLAY); g.fillText('Scamboo!', px(0.95), px(0.15));
+      g.fillStyle = 'rgba(245,239,230,.85)'; var tag = T('Think like a scammer. Learn to defend.', '像骗子一样思考，学会保护自己。');
+      H.fitText(g, tag, px(0.78), px(0.026), '{s}px ' + H.BODY); g.fillText(tag, px(0.95), px(0.225));
+      pill(g, px(0.69), px(0.255), px(0.52), px(0.042), P.cream, P.navy, T('FIRST TO ' + goal + ' POINTS WINS', '先拿到 ' + goal + ' 分获胜'), px(0.02));
+      // victims: the deck and five face up
+      caps(g, T('VICTIMS', '受害者'), px(0.08), px(0.375), px(0.02), P.red);
+      g.fillStyle = P.muted; g.font = px(0.017) + 'px ' + H.BODY; g.textAlign = 'left'; g.fillText(T('· deck + 5 face up', '· 牌堆 + 5 张翻开'), px(0.08) + g.measureText('VICTIMS').width * 1.9 + px(0.03), px(0.376));
+      for (var i = 0; i < 5; i++) slot(g, k, cmX(i), 0.4, 0.27, 0.35, T('Victim ', '受害者 ') + (i + 1), { icon: 'person', iconSize: 0.05, sub: '88 × 63 mm' });
+      slot(g, k, cmX(5), 0.4, 0.27, 0.35, T('Victim deck', '受害者牌堆'), { icon: 'bang', iconSize: 0.05, sub: T('face down', '背面朝上') });
+      // the chip supply
+      caps(g, T('SCAM TACTIC SUPPLY', '骗术筹码'), px(0.08), px(0.81), px(0.02), P.red);
+      g.fillStyle = P.muted; g.textAlign = 'right'; g.font = 'bold ' + px(0.019) + 'px ' + H.BODY;
+      g.fillText(T('Take 3 different, or 2 of the same', '拿 3 枚不同的，或 2 枚相同的'), px(1.84), px(0.81));
+      D.TACTICS.forEach(function (tac, j) { chipSpot(g, k, supplyX(j), 0.96, 0.066, tac, true, 0.021); });
     }, { text: true });
-    var centerMat = new THREE.Mesh(new THREE.PlaneGeometry(CM.w * CMS, CM.d * CMS), new THREE.MeshStandardMaterial({ map: centerTex, roughness: 0.9, envMapIntensity: 0.2, emissive: 0xffffff, emissiveMap: centerTex, emissiveIntensity: 0.14 }));
+    var centerMat = new THREE.Mesh(new THREE.PlaneGeometry(CM.w * CMS, CM.d * CMS), new THREE.MeshStandardMaterial({ map: centerTex, color: 0xcfc8bc, roughness: 0.95, envMapIntensity: 0.12, emissive: 0xffffff, emissiveMap: centerTex, emissiveIntensity: 0.035 }));
     centerMat.rotation.x = -Math.PI / 2; centerMat.position.y = TOP + 0.001; centerMat.receiveShadow = true; group.add(centerMat);
+    // the board's thickness: a navy edge under the paper
+    var matEdge = new THREE.Mesh(new THREE.BoxGeometry(CM.w * CMS + 0.012, 0.006, CM.d * CMS + 0.012), new THREE.MeshStandardMaterial({ color: 0x263248, roughness: 0.6 }));
+    matEdge.position.y = TOP - 0.0022; matEdge.receiveShadow = true; group.add(matEdge);
     function cm(x, y) { return new THREE.Vector3((x - CM.w / 2) * CMS, TOP, (y - CM.d / 2) * CMS); }   // center-mat canvas metres → table-local
 
     /* ---------------- player mats ---------------- */
     function matTexture(kind, color, title) {
       var w = kind === 'you' ? PM.w : BM.w, d = kind === 'you' ? PM.d : BM.d, k = kind === 'you' ? 1230 : 1100;
       return H.canvasTex(Math.round(w * k), Math.round(d * k), function (g, cw, ch) {
-        feltBg(g, cw, ch, kind === 'you' ? '#2a1648' : '#1f1236', '#0f0820');
-        neonFrame(g, 8, 8, cw - 16, ch - 16, 26, color, 5);
+        var px = function (m) { return m * k; };
+        paperBg(g, cw, ch, P.paper, px(0.025));
+        g.strokeStyle = P.navy; g.lineWidth = px(0.004); H.roundRect(g, px(0.01), px(0.01), cw - px(0.02), ch - px(0.02), px(0.02)); g.stroke();
         if (kind === 'you') {
-          slot(g, k, 0.04, 0.05, 0.28, 0.43, '#ff3ea5', T('SCAMMER CARD', '骗子牌'), {});
-          slot(g, k, 0.36, 0.05, 0.58, 0.43, '#ffcf3a', T('YOUR CHIPS · MAX 10', '你的筹码 · 最多 10 枚'), {});
-          D.TACTICS.forEach(function (tac, j) { var c = j % 5, r = Math.floor(j / 5); chipRing(g, k, 0.65 + (c - 2) * 0.112, 0.19 + r * 0.17, 0.046, tac, true, 0.017); });
-          slot(g, k, 0.98, 0.05, 0.28, 0.43, '#34e7ff', T('DEFENSE CARD', '防御牌'), {});
-          // the three steps, as a reminder on the mat itself
-          var steps = [['1', T('COLLECT chips', '收集筹码'), '#ffcf3a'], ['2', T('SCAM a victim', '诈骗受害者'), '#ff3ea5'], ['3', T('BLOCK a scam', '挡住骗局'), '#34e7ff']];
-          steps.forEach(function (s, i) {
-            var x = 0.05 + i * 0.4;
-            g.save(); g.fillStyle = 'rgba(8,4,18,.6)'; H.roundRect(g, x * k, 0.52 * k, 0.37 * k, 0.08 * k, 0.04 * k); g.fill();
-            g.strokeStyle = s[2]; g.lineWidth = 0.004 * k; g.shadowColor = s[2]; g.shadowBlur = 8; H.roundRect(g, x * k, 0.52 * k, 0.37 * k, 0.08 * k, 0.04 * k); g.stroke();
-            g.shadowBlur = 0; g.fillStyle = s[2]; g.beginPath(); g.arc((x + 0.04) * k, 0.56 * k, 0.027 * k, 0, Math.PI * 2); g.fill();
-            g.fillStyle = '#140a1e'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = (0.034 * k) + 'px ' + H.DISPLAY; g.fillText(s[0], (x + 0.04) * k, 0.563 * k);
-            g.fillStyle = '#f7f2ff'; g.textAlign = 'left'; H.fitText(g, s[1], 0.27 * k, 0.032 * k, '{s}px ' + H.DISPLAY); g.fillText(s[1], (x + 0.08) * k, 0.563 * k);
-            if (i < 2) { g.fillStyle = 'rgba(255,255,255,.5)'; g.font = (0.03 * k) + 'px ' + H.DISPLAY; g.fillText('›', (x + 0.375) * k, 0.56 * k); }
-            g.restore();
+          caps(g, T('SCAMMER CARD', '骗子牌'), px(0.18), px(0.035), px(0.016), P.red, 'center');
+          slot(g, k, 0.04, 0.05, 0.28, 0.43, null, { icon: 'mask', iconSize: 0.06 });
+          caps(g, T('YOUR CHIPS · MAX 10', '你的筹码 · 最多 10 枚'), px(0.65), px(0.035), px(0.016), P.red, 'center');
+          slot(g, k, 0.36, 0.05, 0.58, 0.43, null, {});
+          D.TACTICS.forEach(function (tac, j) { var c = j % 5, r = Math.floor(j / 5); chipSpot(g, k, 0.65 + (c - 2) * 0.112, 0.19 + r * 0.17, 0.044, tac, true, 0.016); });
+          caps(g, T('DEFENSE CARD', '防御牌'), px(1.12), px(0.035), px(0.016), P.red, 'center');
+          slot(g, k, 0.98, 0.05, 0.28, 0.43, null, { icon: 'shield', iconSize: 0.06 });
+          // "your turn: choose one", as on the printed board
+          var steps = [['1', T('Collect chips', '收集筹码')], ['2', T('Scam a victim', '诈骗受害者')], ['3', T('Block a scam', '挡住骗局')]];
+          g.fillStyle = P.navy; H.roundRect(g, px(0.04), px(0.515), px(1.22), px(0.095), px(0.022)); g.fill();
+          caps(g, T('YOUR TURN', '轮到你'), px(0.07), px(0.562), px(0.017), 'rgba(245,239,230,.75)');
+          steps.forEach(function (st2, i) {
+            var x = 0.3 + i * 0.32;
+            g.fillStyle = P.gold; g.beginPath(); g.arc(px(x), px(0.562), px(0.024), 0, Math.PI * 2); g.fill();
+            g.fillStyle = P.navy; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 ' + px(0.03) + 'px ' + H.DISPLAY; g.fillText(st2[0], px(x), px(0.564));
+            g.fillStyle = P.cream; g.textAlign = 'left'; H.fitText(g, st2[1], px(0.24), px(0.03), '800 {s}px ' + H.DISPLAY); g.fillText(st2[1], px(x + 0.038), px(0.564));
           });
         } else {
-          slot(g, k, 0.03, 0.03, 0.18, 0.3, color, null, { icon: '☻', iconSize: 0.08 });
-          D.TACTICS.forEach(function (tac, j) { var c = j % 5, r = Math.floor(j / 5); chipRing(g, k, 0.44 + (c - 2) * 0.08, 0.11 + r * 0.14, 0.033, tac, false); });
-          slot(g, k, 0.665, 0.03, 0.105, 0.3, '#34e7ff', null, { icon: '⛨', iconSize: 0.06 });
-          g.save(); g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; H.fitText(g, title, 0.4 * k, 0.026 * k, '{s}px ' + H.DISPLAY);
-          g.shadowColor = color; g.shadowBlur = 8; g.fillText(title, 0.44 * k, 0.325 * k); g.restore();
+          slot(g, k, 0.03, 0.03, 0.18, 0.3, null, { icon: 'mask', iconSize: 0.05 });
+          D.TACTICS.forEach(function (tac, j) { var c = j % 5, r = Math.floor(j / 5); chipSpot(g, k, 0.44 + (c - 2) * 0.08, 0.11 + r * 0.14, 0.032, tac, false); });
+          slot(g, k, 0.665, 0.03, 0.105, 0.3, null, { icon: 'shield', iconSize: 0.04 });
+          g.save(); g.fillStyle = P.navy; H.roundRect(g, px(0.22), px(0.29), px(0.44), px(0.05), px(0.025)); g.fill();
+          g.fillStyle = color; g.beginPath(); g.arc(px(0.25), px(0.315), px(0.012), 0, Math.PI * 2); g.fill();
+          g.fillStyle = P.cream; g.textAlign = 'center'; g.textBaseline = 'middle'; H.fitText(g, title, px(0.36), px(0.028), '800 {s}px ' + H.DISPLAY);
+          g.fillText(title, px(0.455), px(0.317)); g.restore();
         }
       }, { text: true });
     }
 
-    /* ---------------- card faces ---------------- */
+    /* ---------------- card faces (the printed cards, redrawn upright) ---------------- */
     function chipIcon(g, id, x, y, s) { var im = imgs['chip:' + id]; if (im) g.drawImage(im, x, y, s, s); else { g.fillStyle = D.tactic[id].color; g.beginPath(); g.arc(x + s / 2, y + s / 2, s / 2, 0, Math.PI * 2); g.fill(); } }
+    function art(g, key, x, y, w, h) {
+      var im = imgs[key]; if (!im) return;
+      var r = Math.min(w / im.width, h / im.height), dw = im.width * r, dh = im.height * r;
+      g.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    }
+    function cardBase(g, w, h, bg, edge) {
+      g.fillStyle = edge || bg; H.roundRect(g, 0, 0, w, h, 18); g.fill();
+      g.fillStyle = bg; H.roundRect(g, 5, 5, w - 10, h - 10, 14); g.fill();
+      for (var n = 0; n < 900; n++) { g.fillStyle = 'rgba(0,0,0,' + (Math.random() * 0.035) + ')'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+    }
+    function kicker(g, text, x, y, bg, fg) {
+      g.save(); g.font = 'bold 15px ' + H.BODY; if ('letterSpacing' in g) g.letterSpacing = '2px';
+      var tw = g.measureText(text).width + 22; g.fillStyle = bg; H.roundRect(g, x, y, tw, 26, 13); g.fill();
+      g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x + tw / 2 + 1, y + 14); g.restore(); return tw;
+    }
     function victimFront(id) {
       return H.canvasTex(300, 360, function (g, w, h) {
-        var v = D.victim[id], tier = v.score >= 4 ? '#ff3ea5' : v.score >= 2 ? '#ffcf3a' : '#34e7ff';
-        g.fillStyle = '#fbf7ea'; H.roundRect(g, 0, 0, w, h, 22); g.fill();
-        g.fillStyle = tier; H.roundRect(g, 0, 0, w, 64, 22); g.fill(); g.fillRect(0, 40, w, 24);
-        g.strokeStyle = tier; g.lineWidth = 8; H.roundRect(g, 4, 4, w - 8, h - 8, 20); g.stroke();
-        g.fillStyle = '#17141c'; g.textAlign = 'left'; g.textBaseline = 'middle';
-        H.fitText(g, L(v.name), w - 96, 34, '{s}px ' + H.DISPLAY); g.fillText(L(v.name), 16, 34);
-        // points coin
-        g.fillStyle = '#ffcf3a'; g.beginPath(); g.arc(w - 38, 34, 26, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#8a5a00'; g.lineWidth = 4; g.stroke();
-        g.fillStyle = '#3a2600'; g.textAlign = 'center'; g.font = '36px ' + H.DISPLAY; g.fillText(String(v.score), w - 38, 37);
-        var im = imgs['v:' + id]; if (im) g.drawImage(im, w / 2 - 82, 72, 164, 164);
-        g.fillStyle = '#5b4a3a'; g.textAlign = 'center'; H.fitText(g, L(v.trait), w - 24, 22, 'bold {s}px ' + H.BODY); g.fillText(L(v.trait), w / 2, 250);
+        var v = D.victim[id];
+        cardBase(g, w, h, P.victim, '#e2c37a');
+        kicker(g, T('VICTIM', '受害者'), 16, 16, P.cream, P.ink);
+        // points
+        g.fillStyle = P.navy; g.beginPath(); g.arc(w - 40, 40, 26, 0, Math.PI * 2); g.fill();
+        g.fillStyle = P.cream; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 30px ' + H.DISPLAY; g.fillText(String(v.score), w - 40, 35);
+        g.font = 'bold 10px ' + H.BODY; g.fillText(T('PTS', '分'), w - 40, 55);
+        g.fillStyle = P.ink; g.textAlign = 'left'; H.fitText(g, L(v.name), w - 96, 30, '800 {s}px ' + H.DISPLAY); g.fillText(L(v.name), 18, 66);
+        g.fillStyle = P.victimBox; H.roundRect(g, 18, 88, w - 36, 156, 16); g.fill();
+        art(g, 'v:' + id, 26, 92, w - 52, 148);
+        pill(g, 40, 252, w - 80, 28, P.cream, P.ink, L(v.trait), 16);
         // what they fall for
-        g.fillStyle = 'rgba(23,20,28,.08)'; H.roundRect(g, 12, 270, w - 24, 78, 16); g.fill();
-        var needs = Object.keys(v.needs), n = needs.length, s = 52, gap = 8, tw = 0;
-        needs.forEach(function (t) { tw += s + (v.needs[t] > 1 ? 30 : 0) + gap; }); tw -= gap;
+        caps(g, T('VULNERABLE TO', '容易被这些骗到'), w / 2, 296, 11, P.victimInk, 'center', 0.16);
+        var needs = Object.keys(v.needs), s = 42, gap = 6, tw = 0;
+        needs.forEach(function (t) { tw += s + (v.needs[t] > 1 ? 26 : 0) + gap; }); tw -= gap;
         var x = w / 2 - tw / 2;
         needs.forEach(function (t) {
-          chipIcon(g, t, x, 283, s); x += s;
-          if (v.needs[t] > 1) { g.fillStyle = '#17141c'; g.font = '28px ' + H.DISPLAY; g.textAlign = 'left'; g.fillText('×' + v.needs[t], x + 2, 311); x += 30; }
+          chipIcon(g, t, x, 308, s); x += s;
+          if (v.needs[t] > 1) { g.fillStyle = P.ink; g.font = '800 22px ' + H.DISPLAY; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('×' + v.needs[t], x + 2, 330); x += 26; }
           x += gap;
         });
       }, { text: true });
     }
-    var victimBack = H.canvasTex(300, 360, function (g, w, h) {
-      var gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#0f5d63'); gr.addColorStop(1, '#0a3440');
-      g.fillStyle = gr; H.roundRect(g, 0, 0, w, h, 22); g.fill();
-      g.strokeStyle = '#9ff6ff'; g.lineWidth = 7; H.roundRect(g, 14, 14, w - 28, h - 28, 14); g.stroke();
-      g.fillStyle = '#d9fdff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '130px ' + H.DISPLAY; g.fillText('?', w / 2, h / 2 - 20);
-      H.fitText(g, T('VICTIM CARD', '受害者牌'), w - 60, 34, '{s}px ' + H.DISPLAY); g.fillText(T('VICTIM CARD', '受害者牌'), w / 2, h - 64);
-    }, { text: true });
+    function backFace(w, h, bg, mark, label, labelBg, labelFg, markScale) {
+      return H.canvasTex(w, h, function (g) {
+        cardBase(g, w, h, bg);
+        g.save(); g.strokeStyle = 'rgba(0,0,0,.07)'; for (var y = 14; y < h; y += 14) for (var x = 14; x < w; x += 14) { g.beginPath(); g.arc(x, y, 1.2, 0, 7); g.stroke(); } g.restore();
+        var im = imgs['b:' + mark]; if (im) { var ms = (markScale || 0.36) * w, r = im.height / im.width; g.drawImage(im, w / 2 - ms / 2, h * 0.4 - ms * r / 2, ms, ms * r); }
+        g.fillStyle = labelFg === P.cream ? P.cream : P.navy; g.textAlign = 'center'; g.textBaseline = 'middle';
+        H.fitText(g, 'Scamboo!', w - 40, Math.round(w * 0.15), '800 {s}px ' + H.DISPLAY); g.fillText('Scamboo!', w / 2, h * 0.66);
+        g.font = 'bold ' + Math.round(w * 0.05) + 'px ' + H.BODY; var tw = Math.min(w - 40, g.measureText(label).width + 30);
+        pill(g, w / 2 - tw / 2, h * 0.73, tw, Math.round(w * 0.085), labelBg, labelFg, label, Math.round(w * 0.05));
+      }, { text: true });
+    }
+    var victimBack = backFace(300, 360, P.victimBox, 'victim', T('VICTIM CARD', '受害者牌'), P.navy, P.cream, 0.18);
     function scammerFront(id) {
       return H.canvasTex(300, 396, function (g, w, h) {
         var s = D.scammer[id], col = NPC_COLORS[id];
-        g.fillStyle = '#140a1e'; H.roundRect(g, 0, 0, w, h, 22); g.fill();
-        g.save(); g.shadowColor = col; g.shadowBlur = 16; g.strokeStyle = col; g.lineWidth = 8; H.roundRect(g, 6, 6, w - 12, h - 12, 18); g.stroke(); g.restore();
-        var im = imgs['s:' + id]; if (im) { g.save(); H.roundRect(g, 18, 18, w - 36, w - 36, 14); g.clip(); g.drawImage(im, 18, 18, w - 36, w - 36); g.restore(); }
-        g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; H.fitText(g, L(s.name), w - 30, 34, '{s}px ' + H.DISPLAY); g.fillText(L(s.name), w / 2, w + 6);
-        var cs = 52; s.tactics.forEach(function (t, i) { chipIcon(g, t, w / 2 - cs - 6 + i * (cs + 12), w + 30, cs); });
+        cardBase(g, w, h, P.scammer, '#1c2638');
+        kicker(g, T('SCAMMER', '骗子'), 16, 16, P.cream, P.ink);
+        g.fillStyle = 'rgba(245,239,230,.6)'; g.textAlign = 'right'; g.textBaseline = 'middle'; g.font = 'bold 14px ' + H.BODY;
+        g.fillText('No. 0' + (D.SCAMMERS.indexOf(s) + 1), w - 18, 30);
+        g.fillStyle = P.scammerBox; H.roundRect(g, 18, 54, w - 36, 190, 16); g.fill();
+        g.fillStyle = col; g.fillRect(18, 240, w - 36, 4);
+        art(g, 's:' + id, 26, 58, w - 52, 184);
+        g.fillStyle = P.cream; g.textAlign = 'center'; H.fitText(g, L(s.name), w - 30, 30, '800 {s}px ' + H.DISPLAY); g.fillText(L(s.name), w / 2, 270);
+        caps(g, T('SIGNATURE TACTICS', '招牌骗术'), w / 2, 300, 11, 'rgba(245,239,230,.7)', 'center', 0.16);
+        var cs = 52; s.tactics.forEach(function (t, i) { chipIcon(g, t, w / 2 - cs - 8 + i * (cs + 16), 316, cs); });
       }, { text: true });
     }
-    var scammerBack = H.canvasTex(300, 396, function (g, w, h) {
-      var gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#6b0a1c'); gr.addColorStop(1, '#2a0410');
-      g.fillStyle = gr; H.roundRect(g, 0, 0, w, h, 22); g.fill();
-      g.strokeStyle = '#ffcf3a'; g.lineWidth = 6; H.roundRect(g, 14, 14, w - 28, h - 28, 14); g.stroke();
-      H.drawLogo(g, w / 2 - 80, 70, 160, true);
-      g.fillStyle = '#ffe9a8'; g.textAlign = 'center'; g.textBaseline = 'middle'; H.fitText(g, T('SCAMMER CARD', '骗子牌'), w - 60, 38, '{s}px ' + H.DISPLAY); g.fillText(T('SCAMMER CARD', '骗子牌'), w / 2, 300);
-    }, { text: true });
+    var scammerBack = backFace(300, 396, '#2d3a55', 'scammer', T('SCAMMER CARD', '骗子牌'), P.cream, P.navy, 0.42);
     function defenseFront(id) {
       return H.canvasTex(180, 424, function (g, w, h) {
         var d = D.defense[id];
-        var gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#dff3ff'); gr.addColorStop(1, '#b8dcff');
-        g.fillStyle = gr; H.roundRect(g, 0, 0, w, h, 18); g.fill();
-        g.strokeStyle = '#2b7bff'; g.lineWidth = 7; H.roundRect(g, 4, 4, w - 8, h - 8, 16); g.stroke();
-        g.fillStyle = '#0d2a66'; g.textAlign = 'center'; g.textBaseline = 'middle';
-        var words = L(d.name).split(' '), lines = [], cur = '';
-        g.font = '30px ' + H.DISPLAY;
-        words.forEach(function (wd) { var t2 = cur ? cur + ' ' + wd : wd; if (g.measureText(t2).width > w - 24 && cur) { lines.push(cur); cur = wd; } else cur = t2; });
+        cardBase(g, w, h, P.defense, '#7da390');
+        kicker(g, T('DEFENSE', '防御'), 12, 12, P.cream, P.ink);
+        g.fillStyle = P.ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+        var words = L(d.name).split(zh() ? '' : ' '), lines = [], cur = '';
+        g.font = '800 24px ' + H.DISPLAY;
+        words.forEach(function (wd) { var t2 = cur ? cur + (zh() ? '' : ' ') + wd : wd; if (g.measureText(t2).width > w - 24 && cur) { lines.push(cur); cur = wd; } else cur = t2; });
         if (cur) lines.push(cur);
-        lines.slice(0, 3).forEach(function (ln, i) { H.fitText(g, ln, w - 20, 30, '{s}px ' + H.DISPLAY); g.fillText(ln, w / 2, 36 + i * 32); });
-        var im = imgs['d:' + id]; if (im) g.drawImage(im, 12, 120, w - 24, (w - 24) * 220 / 251);
-        g.fillStyle = '#0d2a66'; g.font = 'bold 20px ' + H.BODY; g.fillText(T('Protects against', '防住'), w / 2, 300);
-        chipIcon(g, d.counters, w / 2 - 34, 316, 68);
-        H.fitText(g, L(D.tactic[d.counters].name), w - 20, 22, 'bold {s}px ' + H.BODY); g.fillText(L(D.tactic[d.counters].name), w / 2, 402);
+        lines.slice(0, 3).forEach(function (ln, i) { H.fitText(g, ln, w - 20, 24, '800 {s}px ' + H.DISPLAY); g.fillText(ln, w / 2, 62 + i * 26); });
+        var top = 62 + Math.min(3, lines.length) * 26 - 6;
+        g.fillStyle = P.defenseBox; H.roundRect(g, 12, top, w - 24, 140, 14); g.fill();
+        art(g, 'd:' + id, 16, top + 4, w - 32, 132);
+        pill(g, 16, top + 148, w - 32, 26, P.cream, P.ink, L(d.tip), 13);
+        caps(g, T('PROTECTS AGAINST', '防住'), w / 2, 352, 10, P.defenseInk, 'center', 0.16);
+        chipIcon(g, d.counters, w / 2 - 22, 362, 44);
+        g.fillStyle = P.ink; g.textAlign = 'center'; H.fitText(g, L(D.tactic[d.counters].name), w - 20, 15, 'bold {s}px ' + H.BODY); g.fillText(L(D.tactic[d.counters].name), w / 2, 413);
       }, { text: true });
     }
-    var defenseBack = H.canvasTex(180, 424, function (g, w, h) {
-      var gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2b7bff'); gr.addColorStop(1, '#0d2a66');
-      g.fillStyle = gr; H.roundRect(g, 0, 0, w, h, 18); g.fill();
-      g.strokeStyle = '#c9e6ff'; g.lineWidth = 6; H.roundRect(g, 12, 12, w - 24, h - 24, 12); g.stroke();
-      g.save(); g.translate(w / 2, h / 2 - 30); g.strokeStyle = '#e8f5ff'; g.lineWidth = 9; g.shadowColor = '#9fd2ff'; g.shadowBlur = 14;
-      g.stroke(new Path2D('M0 -60 L50 -40 L50 0 C50 35 26 58 0 68 C-26 58 -50 35 -50 0 L-50 -40 Z')); g.restore();
-      g.fillStyle = '#e8f5ff'; g.textAlign = 'center'; g.textBaseline = 'middle'; H.fitText(g, T('DEFENSE', '防御'), w - 30, 32, '{s}px ' + H.DISPLAY); g.fillText(T('DEFENSE', '防御'), w / 2, h - 80);
-    }, { text: true });
+    var defenseBack = backFace(180, 424, P.defense, 'defense', T('DEFENSE CARD', '防御牌'), P.navy, P.cream, 0.5);
 
     /* ---------------- meshes ---------------- */
-    var edgeM = new THREE.MeshStandardMaterial({ color: 0xf2ead8, roughness: 0.6 });
+    var edgeM = new THREE.MeshStandardMaterial({ color: 0xd8cfbd, roughness: 0.7 });
     function cardMesh(w, h, front, back) {
-      var fm = new THREE.MeshStandardMaterial({ map: front, roughness: 0.55, envMapIntensity: 0.3, emissive: 0xffffff, emissiveMap: front, emissiveIntensity: 0.12 });
-      var bm = new THREE.MeshStandardMaterial({ map: back, roughness: 0.55, envMapIntensity: 0.3, emissive: 0xffffff, emissiveMap: back, emissiveIntensity: 0.1 });
+      var fm = new THREE.MeshStandardMaterial({ map: front, color: 0xe2ddd6, roughness: 0.6, envMapIntensity: 0.22, emissive: 0xffffff, emissiveMap: front, emissiveIntensity: 0.06 });
+      var bm = new THREE.MeshStandardMaterial({ map: back, color: 0xe2ddd6, roughness: 0.6, envMapIntensity: 0.22, emissive: 0xffffff, emissiveMap: back, emissiveIntensity: 0.05 });
       var m = new THREE.Mesh(new THREE.BoxGeometry(w, CT, h), [edgeM, edgeM, fm, bm, edgeM, edgeM]);
       m.castShadow = true; m.receiveShadow = true; m.rotation.order = 'YXZ';
       return m;
@@ -307,7 +346,7 @@
         f.color = i === 0 ? '#ffcf3a' : NPC_COLORS[p.npc] || '#b26bff';
         var w = i === 0 ? PM.w : BM.w, d = i === 0 ? PM.d : BM.d;
         var tex = matTexture(f.kind, f.color, i === 0 ? '' : (p.npc ? L(D.scammer[p.npc].name) : p.name));
-        var m = new THREE.Mesh(new THREE.PlaneGeometry(w * f.s, d * f.s), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9, envMapIntensity: 0.25, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.14 }));
+        var m = new THREE.Mesh(new THREE.PlaneGeometry(w * f.s, d * f.s), new THREE.MeshStandardMaterial({ map: tex, color: 0xcfc8bc, roughness: 0.95, envMapIntensity: 0.12, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.035 }));
         m.rotation.order = 'YXZ'; m.rotation.y = f.rot; m.rotation.x = -Math.PI / 2;
         m.position.set(f.origin.x, TOP + 0.0015, f.origin.z); m.receiveShadow = true;
         group.add(m); matMeshes.push(m); f.mat = m;
@@ -344,8 +383,10 @@
 
     /* ---------------- sync with the game ---------------- */
     var last = null, first = true;
+    function redrawTex(tx) { var c = tx.userData.canvas, g2 = c.getContext('2d'); g2.setTransform(1, 0, 0, 1, 0, 0); g2.clearRect(0, 0, c.width, c.height); tx.userData.draw(g2, c.width, c.height); tx.needsUpdate = true; }
     function sync(g, ui) {
       if (!g) return;
+      var gl0 = g.targetScore || 10; if (gl0 !== goal) { goal = gl0; redrawTex(centerTex); }
       var snap = first; first = false;
       var you = 0, myTurn = g.phase === 'action' && g.current === you;
       var E = SB.engine;
@@ -498,7 +539,7 @@
     D.SCAMMERS.forEach(function (s) { jobs.push(['s:' + s.id, 'scammers/' + s.img + '.webp']); });
     D.DEFENSES.forEach(function (d) { jobs.push(['d:' + d.id, 'defense/' + d.img + '.webp']); });
     D.TACTICS.forEach(function (t) { jobs.push(['chip:' + t.id, 'chips/' + t.chip + '.webp']); });
-    ['panda', 'fox'].forEach(function (m) { jobs.push(['m:' + m, 'mascots/' + m + '.webp']); });
+    ['victim', 'defense', 'scammer'].forEach(function (b) { jobs.push(['b:' + b, 'backs/' + b + '.webp']); });
     var loaded = Promise.all(jobs.map(function (j) { return H.loadImg(H.asset(j[1])).then(function (im) { imgs[j[0]] = im; }); })).then(function () { H.relabel(); });
 
     function idle() {

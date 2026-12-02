@@ -9,7 +9,7 @@
   var SB = root.SB, D = SB.data;
   function t(k, p) { return SB.i18n.t(k, p); }
   function asset(p) { return SB.ui && SB.ui.asset ? SB.ui.asset(p) : 'assets/img/' + p; }
-  var DISPLAY = '"Lilita One", "Arial Black", "PingFang SC", "Microsoft YaHei", sans-serif';
+  var DISPLAY = '"Bricolage Grotesque", "Arial Black", "PingFang SC", "Microsoft YaHei", sans-serif';
   var BODY = '"Atkinson Hyperlegible Next", "PingFang SC", "Microsoft YaHei", sans-serif';
   var imgs = {};
   function load(key, src) { var i = new Image(); i.onload = function () { imgs[key] = i; }; i.src = src; }
@@ -92,7 +92,7 @@
       D.SCAMMERS.forEach(function (sc, i) {
         var k = easeOut(s * 2.4 - i * 0.12); if (k <= 0) return;
         var x = 70 + i * 100, y = 220 - (1 - k) * 40, im = imgs['s:' + sc.id];
-        g.save(); g.globalAlpha = k; g.beginPath(); g.arc(x, y, 40, 0, Math.PI * 2); g.clip(); if (im) g.drawImage(im, x - 40, y - 40, 80, 80); g.restore();
+        g.save(); g.globalAlpha = k; g.beginPath(); g.arc(x, y, 40, 0, Math.PI * 2); g.clip(); g.fillStyle = '#263248'; g.fill(); if (im) g.drawImage(im, x - 40, y - 40, 80, 80); g.restore();
         g.strokeStyle = '#ff3ea5'; g.lineWidth = 4; g.beginPath(); g.arc(x, y, 40, 0, Math.PI * 2); g.stroke(); g.globalAlpha = 1;
       });
       center(g, t('tv.t6'), w / 2, 320, w * 0.88, 34, '#ffffff');

@@ -5,7 +5,7 @@ The video guide in `assets/video/` is recorded from the real site, so it can be 
 1. Serve the site: `npm start` (port 8766).
 2. Take the screenshots (1920×1080, one set per language) with Playwright:
    `LANG2=en node tools/video/capture.js` and `LANG2=zh node tools/video/capture.js` (writes `shots/<lang>/`).
-3. Convert the site's fonts for Pillow, once: for each of `lilita-one-latin-400-normal`,
+3. Convert the site's fonts for Pillow, once: for each of `bricolage-grotesque-latin-800-normal`,
    `atkinson-hyperlegible-next-latin-400-normal` and `atkinson-hyperlegible-next-latin-700-normal`, run
    `fonttools ttLib.woff2 decompress assets/fonts/<name>.woff2 -o tools/video/fonts/<name>.ttf`.
    Chinese uses WenQuanYi Zen Hei (`fonts-wqy-zenhei`).

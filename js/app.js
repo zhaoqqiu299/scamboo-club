@@ -10,7 +10,7 @@
   var t = SB.i18n.t, L = SB.i18n.L;
 
   var SECTIONS = ['about', 'tricks', 'victims', 'defenses', 'regulars', 'why', 'call', 'rules', 'notes', 'print', 'play'];
-  var NPC_COLORS = { 'yahooze': '#ffb020', 'scamboo': '#ff7a1a', 'sagi-sushi': '#2be38b', 'officer-whang': '#3d8bff', 'confidence-man': '#a25bff', 'perfect-lover-alex': '#ff3b6b' };
+  var NPC_COLORS = { 'yahooze': '#f2c14e', 'scamboo': '#f0874f', 'sagi-sushi': '#4cc3b8', 'officer-whang': '#7aa7ec', 'confidence-man': '#e07a6a', 'perfect-lover-alex': '#ef8fb0' };
   var YOU = 0;
 
   function freshUi() {
@@ -419,8 +419,9 @@
   function endGameNow() { state.modal = null; dispatch({ type: 'endGame', player: 0 }); }
 
   /* ---------------- print & play ---------------- */
-  var KIT = 'assets/print/scamboo-print-at-home.pdf';
-  function kitUrl() { return (SB.ui && SB.ui.assetBase ? SB.ui.assetBase : '') + KIT; }
+  var KIT = 'assets/print/scamboo-print-and-play.pdf';
+  // the whole kit, or one sheet of it (rules, board-mat, victim-cards, defense-cards, scammer-cards, chips)
+  function kitUrl(part) { return (SB.ui && SB.ui.assetBase ? SB.ui.assetBase : '') + (part ? 'assets/print/scamboo-' + part + '.pdf' : KIT); }
 
   /* ---------------- boot ---------------- */
   function subscribe(fn) { listeners.push(fn); }

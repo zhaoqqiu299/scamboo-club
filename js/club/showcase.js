@@ -36,12 +36,14 @@
     function polaroidTex(v) {
       return H.canvasTex(512, 614, function (g, w, h) {
         g.fillStyle = '#fbf8f0'; g.fillRect(0, 0, w, h);
-        g.fillStyle = '#efe7d3'; g.fillRect(28, 28, w - 56, w - 56);
-        var im = imgs['v:' + v.id]; if (im) g.drawImage(im, 28, 28, w - 56, w - 56);
-        g.fillStyle = '#2a1a0a'; g.textAlign = 'center'; g.textBaseline = 'middle';
-        H.fitText(g, L(v.name), w - 60, 58, '{s}px ' + H.DISPLAY); g.fillText(L(v.name), w / 2, 552);
-        g.fillStyle = '#ffcf3a'; g.beginPath(); g.arc(w - 62, 64, 38, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#8a5a00'; g.lineWidth = 5; g.stroke();
-        g.fillStyle = '#3a2600'; g.font = '46px ' + H.DISPLAY; g.fillText(String(v.score), w - 62, 67);
+        // the photo is the Victim Card's portrait, on its mustard ground
+        var gr = g.createLinearGradient(0, 28, 0, w - 28); gr.addColorStop(0, '#efd38f'); gr.addColorStop(1, '#e4c172');
+        g.fillStyle = gr; g.fillRect(28, 28, w - 56, w - 56);
+        var im = imgs['v:' + v.id]; if (im) g.drawImage(im, 40, 40, w - 80, w - 80);
+        g.fillStyle = '#1d2230'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        H.fitText(g, L(v.name), w - 60, 54, '800 {s}px ' + H.DISPLAY); g.fillText(L(v.name), w / 2, 552);
+        g.fillStyle = '#263248'; g.beginPath(); g.arc(w - 66, 68, 38, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#f5efe6'; g.font = '800 44px ' + H.DISPLAY; g.fillText(String(v.score), w - 66, 70);
       }, { text: true });
     }
     var paperBack = new THREE.MeshStandardMaterial({ color: 0xf3eddf, roughness: 0.9 });
@@ -74,22 +76,24 @@
     /* ---------------- the defense shield ---------------- */
     function defenseTex(d) {
       return H.canvasTex(256, 604, function (g, w, h) {
-        var gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#e6f4ff'); gr.addColorStop(1, '#b6d9ff');
-        g.fillStyle = gr; H.roundRect(g, 0, 0, w, h, 22); g.fill();
-        g.strokeStyle = '#2b7bff'; g.lineWidth = 9; H.roundRect(g, 5, 5, w - 10, h - 10, 18); g.stroke();
-        g.fillStyle = '#0d2a66'; g.textAlign = 'center'; g.textBaseline = 'middle';
-        var words = L(d.name).split(' '), lines = [], cur = '';
-        g.font = '40px ' + H.DISPLAY;
-        words.forEach(function (wd) { var t2 = cur ? cur + ' ' + wd : wd; if (g.measureText(t2).width > w - 30 && cur) { lines.push(cur); cur = wd; } else cur = t2; });
+        // the printed Defense Card: sage, a cream kicker, the picture on a lighter panel
+        g.fillStyle = '#7da390'; H.roundRect(g, 0, 0, w, h, 22); g.fill();
+        g.fillStyle = '#8fb3a0'; H.roundRect(g, 6, 6, w - 12, h - 12, 18); g.fill();
+        g.fillStyle = '#1d2230'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        var zhs = H.lang() === 'zh', words = L(d.name).split(zhs ? '' : ' '), lines = [], cur = '';
+        g.font = '800 38px ' + H.DISPLAY;
+        words.forEach(function (wd) { var t2 = cur ? cur + (zhs ? '' : ' ') + wd : wd; if (g.measureText(t2).width > w - 30 && cur) { lines.push(cur); cur = wd; } else cur = t2; });
         if (cur) lines.push(cur);
-        lines.slice(0, 3).forEach(function (ln, i) { H.fitText(g, ln, w - 26, 40, '{s}px ' + H.DISPLAY); g.fillText(ln, w / 2, 48 + i * 42); });
-        var im = imgs['d:' + d.id]; if (im) g.drawImage(im, 14, 172, w - 28, (w - 28) * 220 / 251);
+        lines.slice(0, 3).forEach(function (ln, i) { H.fitText(g, ln, w - 26, 38, '800 {s}px ' + H.DISPLAY); g.fillText(ln, w / 2, 48 + i * 40); });
+        g.fillStyle = '#a3c2b1'; H.roundRect(g, 14, 168, w - 28, (w - 28) * 0.9, 16); g.fill();
+        var im = imgs['d:' + d.id]; if (im) { var r = Math.min((w - 36) / im.width, ((w - 28) * 0.9 - 8) / im.height); g.drawImage(im, w / 2 - im.width * r / 2, 172, im.width * r, im.height * r); }
+        g.fillStyle = '#1f3a2e';
         g.font = 'bold 24px ' + H.BODY; g.fillText(T('Protects against', '防住'), w / 2, 432);
         chipIcon(g, d.counters, w / 2 - 46, 452, 92);
         H.fitText(g, L(D.tactic[d.counters].name), w - 24, 28, 'bold {s}px ' + H.BODY); g.fillText(L(D.tactic[d.counters].name), w / 2, 572);
       }, { text: true });
     }
-    var cardBack = new THREE.MeshStandardMaterial({ color: 0x2b7bff, roughness: 0.5 });
+    var cardBack = new THREE.MeshStandardMaterial({ color: 0x7da390, roughness: 0.6 });
     function makeShield() {
       var grp = new THREE.Group(), W = 2.0, Ht = 2.36;
       var s = new THREE.Shape(), hw = W / 2;

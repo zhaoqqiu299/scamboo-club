@@ -60,22 +60,17 @@ function noise(g, w, h, alpha, n) {
     g.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5);
   }
 }
-const DISPLAY = '"Lilita One", "Arial Black", "PingFang SC", "Microsoft YaHei", sans-serif';
+const DISPLAY = '"Bricolage Grotesque", "Arial Black", "PingFang SC", "Microsoft YaHei", sans-serif';
 const BODY = '"Atkinson Hyperlegible Next", "PingFang SC", "Microsoft YaHei", sans-serif';
 
-/* Devil-cat logo as Path2D (same drawing as the SVG logo, 120×120 box) */
+/* The Scamboo! mark as Path2D (same drawing as the SVG logo, 120×120 box) */
 function drawLogo(g, x, y, s, neon) {
+  // the Scamboo! mask on a navy disc (same as the HTML mark)
   g.save(); g.translate(x, y); g.scale(s / 120, s / 120);
-  if (neon) { g.shadowColor = '#ff3ea5'; g.shadowBlur = 18; }
-  g.lineWidth = 7; g.strokeStyle = '#ff3ea5';
-  g.beginPath(); g.arc(60, 64, 44, 0, Math.PI * 2); g.stroke();
-  g.fillStyle = '#221d29'; g.lineWidth = 3.4;
-  const head = new Path2D('M33 47 28 22l18 12c4-1.6 9-2.4 14-2.4s10 .8 14 2.4l18-12-5 25c4 5.4 6 11.4 6 17.6C93 82 78 93 60 93S27 82 27 64.6c0-6.2 2-12.2 6-17.6z');
-  g.fill(head); g.stroke(head);
-  g.shadowColor = '#ffe135';
-  g.fillStyle = '#ffe135'; g.fill(new Path2D('M38 56l17 6-3 6c-6 .6-11-3-14-12zM82 56l-17 6 3 6c6 .6 11-3 14-12z'));
-  g.fill(new Path2D('M44 17l7 8 9-12 9 12 7-8-2 14H46l-2-14z'));
-  g.strokeStyle = '#ff3ea5'; g.lineWidth = 3; g.beginPath(); g.moveTo(46, 76); g.quadraticCurveTo(60, 84, 74, 76); g.stroke();
+  if (neon) { g.shadowColor = '#f5efe6'; g.shadowBlur = 16; }
+  g.fillStyle = '#263248'; g.beginPath(); g.arc(60, 60, 54, 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
+  g.strokeStyle = '#f5efe6'; g.lineWidth = 3; g.setLineDash([7, 6]); g.beginPath(); g.arc(60, 60, 48, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+  g.translate(0, -6); g.fillStyle = '#f5efe6'; g.fill(new Path2D(SB.ui.LOGO_MASK)); g.fillStyle = '#263248'; g.fill(new Path2D(SB.ui.LOGO_EYES));
   g.restore();
 }
 
@@ -474,20 +469,26 @@ const printStand = new THREE.Group();
 printStand.add(at(box(0.62, 0.9, 0.62, mat(0x1a0d26, { roughness: 0.45 }), 0.03), 0, 0.45, 0));
 printStand.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.02, 0.64), glowMat('#ffcf3a', 1.5)), 0, 0.91, 0));
 const boxTex = canvasTex(512, 512, function (g, w, h) {
-  const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#2b1552'); gr.addColorStop(1, '#120a24');
-  g.fillStyle = gr; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#ff3ea5'; g.lineWidth = 14; g.shadowColor = '#ff3ea5'; g.shadowBlur = 20; g.strokeRect(14, 14, w - 28, h - 28); g.shadowBlur = 0;
-  drawLogo(g, w / 2 - 110, 40, 220, true);
-  g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '96px ' + DISPLAY; g.lineWidth = 10; g.strokeStyle = '#ff3ea5'; g.strokeText('SCAMBOO!', w / 2, 330);
-  g.fillStyle = '#fff'; g.fillText('SCAMBOO!', w / 2, 330);
-  g.fillStyle = '#ffcf3a'; fitText(g, lang() === 'zh' ? '桌游 · 在家打印' : 'BOARD GAME · PRINT & PLAY', w - 60, 40, '{s}px ' + DISPLAY); g.fillText(lang() === 'zh' ? '桌游 · 在家打印' : 'BOARD GAME · PRINT & PLAY', w / 2, 420);
+  // the box lid, in the print edition's navy and cream
+  g.fillStyle = '#263248'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(245,239,230,.35)'; g.lineWidth = 4; g.setLineDash([14, 10]); g.strokeRect(26, 26, w - 52, h - 52); g.setLineDash([]);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#f5efe6'; fitText(g, 'Scamboo!', w - 80, 110, '800 {s}px ' + DISPLAY); g.fillText('Scamboo!', w / 2, 200);
+  g.fillStyle = 'rgba(245,239,230,.8)'; fitText(g, lang() === 'zh' ? '像骗子一样思考，学会保护自己' : 'Think like a scammer. Learn to defend.', w - 90, 28, '{s}px ' + BODY);
+  g.fillText(lang() === 'zh' ? '像骗子一样思考，学会保护自己' : 'Think like a scammer. Learn to defend.', w / 2, 268);
+  ['#D9722E', '#3F6FB0', '#8C5A3A', '#C0392B', '#2E8B85', '#D9779A', '#4E9A55', '#6E4BA0', '#8E2F45', '#E0B341'].forEach(function (c, i) {
+    const x = 76 + (i % 5) * 90, y = 340 + Math.floor(i / 5) * 62; g.fillStyle = c; g.beginPath(); g.arc(x, y, 24, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(245,239,230,.9)'; g.lineWidth = 5; g.setLineDash([6, 7]); g.beginPath(); g.arc(x, y, 20, 0, 7); g.stroke(); g.setLineDash([]);
+  });
+  g.fillStyle = '#e0b341'; roundRect(g, 106, 440, w - 212, 44, 22); g.fill();
+  g.fillStyle = '#263248'; fitText(g, lang() === 'zh' ? '桌游 · 在家打印' : 'BOARD GAME · PRINT & PLAY', w - 240, 24, 'bold {s}px ' + BODY);
+  g.fillText(lang() === 'zh' ? '桌游 · 在家打印' : 'BOARD GAME · PRINT & PLAY', w / 2, 463);
 }, { text: true });
-const boxSide = mat(0xff3ea5, { roughness: 0.4 });
-const gameBox = box(0.44, 0.1, 0.44, [boxSide, boxSide, new THREE.MeshStandardMaterial({ map: boxTex, roughness: 0.5, emissive: 0xffffff, emissiveMap: boxTex, emissiveIntensity: 0.35 }), boxSide, boxSide, boxSide], 0.01);
+const boxSide = mat(0x263248, { roughness: 0.5 });
+const gameBox = box(0.44, 0.1, 0.44, [boxSide, boxSide, new THREE.MeshStandardMaterial({ map: boxTex, roughness: 0.55, emissive: 0xffffff, emissiveMap: boxTex, emissiveIntensity: 0.18 }), boxSide, boxSide, boxSide], 0.01);
 gameBox.position.set(0, 0.98, 0); gameBox.rotation.y = 0.35; printStand.add(gameBox);
 // a few printed sheets fanned out next to the box
 const sheetTex = {};
-['rules', 'center-mat', 'chips'].forEach(function (k, i) {
+['rules', 'board-mat', 'victims'].forEach(function (k, i) {
   const tx = new THREE.TextureLoader().load(asset('print/' + k + '.webp')); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = maxAniso; sheetTex[k] = tx;
 });
 const printSign = canvasTex(1024, 220, function (g, w, h) {
@@ -496,7 +497,7 @@ const printSign = canvasTex(1024, 220, function (g, w, h) {
 }, { text: true });
 const pSign = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 0.27), new THREE.MeshBasicMaterial({ map: printSign, transparent: true, toneMapped: false, color: new THREE.Color(1.4, 1.4, 1.4) }));
 pSign.position.set(-0.36, 2.15, 0); pSign.rotation.y = Math.PI / 2; printStand.add(pSign);
-[['rules', 0.21, 0.297, -0.42, 0.08], ['center-mat', 0.3, 0.23, -0.05, -0.12], ['chips', 0.24, 0.18, 0.34, 0.15]].forEach(function (s) {
+[['rules', 0.21, 0.272, -0.42, 0.08], ['board-mat', 0.34, 0.168, -0.04, -0.12], ['victims', 0.2, 0.27, 0.36, 0.15]].forEach(function (s) {
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(s[1], s[2]), new THREE.MeshStandardMaterial({ map: sheetTex[s[0]], roughness: 0.85, emissive: 0xffffff, emissiveMap: sheetTex[s[0]], emissiveIntensity: 0.06 }));
   sh.position.set(-0.35, 1.55, s[3]); sh.rotation.y = Math.PI / 2; sh.rotation.z = s[4]; printStand.add(sh);
 });
@@ -521,7 +522,7 @@ dust.raycast = function () {}; scene.add(dust);
 /* ------------------------------------------------------------------ */
 /* the regulars: six 3D characters who wander the club (characters.js) */
 /* ------------------------------------------------------------------ */
-const NPC_COLORS = { 'yahooze': '#ffb020', 'scamboo': '#ff7a1a', 'sagi-sushi': '#2be38b', 'officer-whang': '#3d8bff', 'confidence-man': '#a25bff', 'perfect-lover-alex': '#ff3b6b' };
+const NPC_COLORS = { 'yahooze': '#f2c14e', 'scamboo': '#f0874f', 'sagi-sushi': '#4cc3b8', 'officer-whang': '#7aa7ec', 'confidence-man': '#e07a6a', 'perfect-lover-alex': '#ef8fb0' };
 const WAYPOINTS = [[-1.9, -3.2], [-3.4, -2.2], [-3.3, 1.0], [-3.3, 2.4], [2.9, -2.4], [3.6, -0.6], [3.7, 1.4], [3.1, 2.9], [0.5, 3.4], [-1.3, 3.3], [-2.4, 2.7], [-0.4, -2.75], [3.5, 0.6], [1.3, -2.75]];
 const TABLE_C = new THREE.Vector2(0, 0.2);
 function insideTable(x, z) { const dx = (x - TABLE_C.x) / (TBL.A + 0.95), dz = (z - TABLE_C.y) / (TBL.B + 0.95); return dx * dx + dz * dz < 1; }
@@ -1004,6 +1005,6 @@ gameBoard.idle();
 if (SB.app && SB.app.subscribe) SB.app.subscribe(function (s) { if (s.game && (mode === 'seated' || mode === 'seating') && s.route === 'game') { gameBoard.sync(s.game, s.ui); lastSync = s.game; } });
 
 if (document.fonts && document.fonts.load) {
-  Promise.all([document.fonts.load('64px "Lilita One"'), document.fonts.load('bold 30px "Atkinson Hyperlegible Next"')]).then(function () { SB.club.relabel(); redraw(signTex); redraw(tvTex); });
+  Promise.all([document.fonts.load('800 64px "Bricolage Grotesque"'), document.fonts.load('bold 30px "Atkinson Hyperlegible Next"')]).then(function () { SB.club.relabel(); redraw(signTex); redraw(tvTex); });
 }
 requestAnimationFrame(step);

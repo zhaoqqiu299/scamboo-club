@@ -72,7 +72,7 @@
       <p class="lead">${t('club.defenses.lead')}</p>
       <div class="card-grid">${D.DEFENSES.map(function (d) {
         return html`<article class="item" aria-labelledby=${'de-' + d.id}>
-          <img src=${U.asset('defense/' + d.img + '.webp')} alt="" width="250" height="220" loading="lazy" style="border-radius:12px;background:#ddebff;aspect-ratio:25/22;object-fit:cover" />
+          <img src=${U.asset('defense/' + d.img + '.webp')} alt="" width="250" height="220" loading="lazy" style="border-radius:12px;aspect-ratio:25/22;object-fit:cover" />
           <h3 id=${'de-' + d.id}>${L(d.name)}</h3><p style="font-size:var(--t-sm)"><strong>${L(d.tip)}</strong> ${L(d.desc)}</p>
           <p class="muted" style="font-size:var(--t-sm)">${t('def.protects')}:</p><${U.Chip} id=${d.counters} />
         </article>`;
@@ -218,8 +218,10 @@
       </details>
     <//>`;
   }
-  var KIT_ITEMS = [['rules', 'club.print.i.rules'], ['box', 'club.print.i.box'], ['center-mat', 'club.print.i.center'], ['player-mat', 'club.print.i.player'],
-                   ['chips', 'club.print.i.chips'], ['victims', 'club.print.i.victims'], ['defense', 'club.print.i.defense'], ['scammers', 'club.print.i.scammers']];
+  // the kit, sheet by sheet: [thumbnail, label, file, pages, size]
+  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 2, '0.6 MB'], ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
+                   ['victims', 'club.print.i.victims', 'victim-cards', 6, '4.6 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 4, '3.1 MB'],
+                   ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.4 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '1.3 MB']];
   function Print() {
     var a = A();
     return html`<${U.Fragment}>
@@ -229,9 +231,12 @@
         <p class="muted" style="font-size:var(--t-sm);text-align:center">${t('club.print.meta')} · ${t('club.print.players')}</p>
       </div>
       <h3 class="h-gold">${t('club.print.inside')}</h3>
-      <ul class="kit-grid">${KIT_ITEMS.map(function (i) { return html`<li><span class="kit-grid__img"><img src=${U.asset('print/' + i[0] + '.webp')} alt="" width="420" height="320" loading="lazy" /></span><span>${t(i[1])}</span></li>`; })}</ul>
+      <ul class="kit-grid">${KIT_ITEMS.map(function (i) {
+        var file = 'Scamboo-' + i[2] + '.pdf';
+        return html`<li><span class="kit-grid__img"><img src=${U.asset('print/' + i[0] + '.webp')} alt="" width="420" height="320" loading="lazy" /></span><span>${t(i[1])}</span>
+          <a class="kit-grid__dl" href=${a.kitUrl(i[2])} download=${file} aria-label=${t('club.print.one', { what: t(i[1]) })}><${U.Icon} name="download" />PDF · ${t('club.print.pages', { n: i[3] })} · ${i[4]}</a></li>`; })}</ul>
       <h3 class="h-gold">${t('club.print.how')}</h3>
-      <ol class="stack-sm"><li>${t('club.print.h1')}</li><li>${t('club.print.h2')}</li><li>${t('club.print.h3')}</li><li>${t('club.print.h4')}</li></ol>
+      <ol class="stack-sm"><li>${t('club.print.h1')}</li><li>${t('club.print.h2')}</li><li>${t('club.print.h3')}</li><li>${t('club.print.h4')}</li><li>${t('club.print.h5')}</li></ol>
       <p class="callout">${t('club.print.share')}</p>
       <div class="row"><button type="button" class="btn" onClick=${function () { a.openSection('play'); }}><${U.Icon} name="play" />${t('club.print.tryFirst')}</button>
         <${U.ReadAloud} text=${t('club.print.title') + '. ' + t('club.print.lead') + ' ' + t('club.print.h1') + ' ' + t('club.print.h2') + ' ' + t('club.print.h3')} /></div>

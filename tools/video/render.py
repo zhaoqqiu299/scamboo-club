@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 LANG = sys.argv[1] if len(sys.argv) > 1 else 'en'
 HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = os.environ.get('SITE', os.path.join(HERE, '..', '..'))   # the site's folder (for the regulars' portraits)
 SHOTS = os.path.join(HERE, 'shots', LANG)
 OUT = os.path.join(HERE, 'out', LANG); os.makedirs(OUT, exist_ok=True)
 W, H, FPS = 1920, 1080, 30
@@ -16,7 +17,7 @@ F = os.path.join(HERE, 'fonts')
 CJK = '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc'
 def font(kind, size):
     if LANG == 'zh': return ImageFont.truetype(CJK, size)
-    return ImageFont.truetype(os.path.join(F, {'display': 'lilita-one-latin-400-normal.ttf', 'bold': 'atkinson-hyperlegible-next-latin-700-normal.ttf', 'body': 'atkinson-hyperlegible-next-latin-400-normal.ttf'}[kind]), size)
+    return ImageFont.truetype(os.path.join(F, {'display': 'bricolage-grotesque-latin-800-normal.ttf', 'bold': 'atkinson-hyperlegible-next-latin-700-normal.ttf', 'body': 'atkinson-hyperlegible-next-latin-400-normal.ttf'}[kind]), size)
 
 PINK, CYAN, GOLD, NIGHT = (255, 62, 165), (52, 231, 255), (255, 207, 58), (11, 7, 20)
 
@@ -152,11 +153,12 @@ def title_frame(t, dur):
     glow_text(img, (W / 2, 480), T['title'], F_BIG, (255, 233, 246), PINK, 22)
     ImageDraw.Draw(img).text((W / 2, 640), T['sub'], font=F_SUB, fill=(220, 232, 255), anchor='mm')
     faces = ['yahooze', 'scamboo', 'sagi-sushi', 'officer-whang', 'confidence-man', 'perfect-lover-alex']
-    cols = [(255, 176, 32), (255, 122, 26), (43, 227, 139), (61, 139, 255), (162, 91, 255), (255, 59, 107)]
+    cols = [(242, 193, 78), (240, 135, 79), (76, 195, 184), (122, 167, 236), (224, 122, 106), (239, 143, 176)]
     for i, (f, c) in enumerate(zip(faces, cols)):
         k = ease((t - 0.3 - i * 0.12) / 0.5)
         if k <= 0: continue
-        av = Image.open('/home/user/scamboo-club/assets/img/scammers/' + f + '.webp').convert('RGB').resize((120, 120))
+        art = Image.open(os.path.join(SITE, 'assets', 'img', 'scammers', f + '.webp')).convert('RGBA').resize((120, 120), Image.LANCZOS)
+        av = Image.new('RGBA', (120, 120), (38, 50, 72, 255)); av.alpha_composite(art); av = av.convert('RGB')
         m = Image.new('L', (120, 120), 0); ImageDraw.Draw(m).ellipse((0, 0, 119, 119), fill=int(255 * k))
         x = int(W / 2 - 3 * 150 + i * 150 + 15); y = int(760 + (1 - k) * 30)
         img.paste(av, (x, y), m)

@@ -80,7 +80,7 @@
           'Choice and autonomy. Visitors explore in any order and decide when to sit down, which supports intrinsic motivation (Ryan & Deci, 2000).',
           'A plain path for everyone. Every object is also in the menu, the menu works without 3D, and a simple version opens automatically when a device cannot show 3D.',
           'A video guide before you start. A short guide (under two minutes, English and Chinese) walks through the club in 11 numbered steps, recorded from the real site, with a spotlight on what to press and large captions. Numbered steps and highlights follow the segmenting and signaling principles of multimedia learning (Mayer, 2009). The device can read each caption aloud, and the video waits for the voice to finish, so people who cannot see the captions still get every step; a text transcript sits under the video.',
-          'Play where you sit. There is no separate game screen: you sit down and the game is dealt onto the club’s table, using the Center Mat and Player Mat from the print edition redrawn in the club’s style. Chips fly to whoever takes them and victim cards slide to whoever scams them, so the rules are seen, not only read.',
+          'Play where you sit. There is no separate game screen: you sit down and the game is dealt onto the club’s table, laid out like the print edition’s Board Mat, with the printed cards and chips (the same art as the kit you can download). Chips fly to whoever takes them and victim cards slide to whoever scams them, so the rules are seen, not only read.',
           'From screen to kitchen table. The Print & Play stand, a button that is always on screen and the end of every game all lead to the free print-at-home kit, because the goal is for families to play the real board game together.'
         ] }
       ] },
@@ -91,7 +91,7 @@
           ['Any player may defend; the fastest one wins', 'People are asked to defend before computer players; wrong blocks and missed blocks get feedback', 'Every defense prompt becomes a practice moment that a bot cannot take away'],
           ['Chip counts are not specified', '7 chips per tactic', 'Tested in 300+ simulated games: every game ends, and no piece is ever lost or duplicated'],
           ['2–5 people at a table', 'One visitor against 1–4 of the club’s regulars (Friendly, Normal, Clever), on the 3D table or in an accessible list view of the same table', 'Nothing to set up; groups are invited to the Print & Play edition instead'],
-          ['Players read the rulebook first', 'Three short steps before the first turn, a reminder printed on the player mat and a hint for the next move', 'Less to read up front; help arrives at the moment it is needed (Sweller, 1988)'],
+          ['Players read the rulebook first', 'Three short steps before the first turn, a reminder printed on your side of the table and a hint for the next move', 'Less to read up front; help arrives at the moment it is needed (Sweller, 1988)'],
           ['End of each round: optional chip trading', 'Left out of the digital edition', 'Bargaining is the most social part of the game and works best face to face, in the printed version'],
           ['Scammer Cards are dealt at random', 'The club’s regulars play as themselves; the visitor’s own Scammer Card stays a random secret', 'Visitors meet a persona in the room and face the same persona at the table'],
           ['First to 10 points', 'Full game (10) or Short game (6), plus “End the game now”', 'Fits a class period or a senior-center session'],
@@ -182,7 +182,7 @@
           '选择与自主。访客可以按任意顺序探索，自己决定何时坐下，这有助于激发内在动机（Ryan & Deci, 2000）。',
           '人人都有简单通道。每件物品也都在菜单里，菜单不依赖3D；设备无法显示3D时会自动打开简易版。',
           '开始前先看一段视频指南。一段不到两分钟的指南（中英文各一版）用真实网站录制，分 11 个编号步骤带你走一遍俱乐部，用聚光灯标出要点的地方，并配有大字幕。编号步骤和高亮提示遵循多媒体学习的“分段”和“标记”原则（Mayer, 2009）。设备可以朗读每条字幕，视频会等朗读说完再继续，看不清字幕的人也能听到每一步；视频下方附有文字稿。',
-          '坐下就开玩。没有单独的游戏界面：一坐下，牌就发在俱乐部的牌桌上，用的是打印版里的中央桌垫和玩家垫，并按俱乐部的风格重新绘制。筹码会飞到拿走它的人面前，受害者卡会滑到骗到他的人那里，规则看得见，而不只是读出来。',
+          '坐下就开玩。没有单独的游戏界面：一坐下，牌就发在俱乐部的牌桌上，布局和打印版的游戏桌垫一样，卡牌和筹码也是打印版的同一套美术（和可下载的打印包一致）。筹码会飞到拿走它的人面前，受害者卡会滑到骗到他的人那里，规则看得见，而不只是读出来。',
           '从屏幕回到餐桌。打印版展台、一直在屏幕上的按钮和每局结束时的提示，都会引向免费的打印版，因为最终目的是让一家人一起玩真正的桌游。'
         ] }
       ] },
@@ -193,7 +193,7 @@
           ['任何玩家都可以防御，谁快谁先', '真人玩家先于电脑玩家被询问是否防御；用错卡和错过阻止都会得到反馈', '每一次防御提示都成为练习机会，不会被电脑玩家抢走'],
           ['规则没有写筹码数量', '每种骗术7个筹码', '经过300多局模拟测试：每局都能结束，没有任何配件丢失或重复'],
           ['2到5个人围坐一桌', '一位访客对战1到4位俱乐部常客（友好、普通、聪明三档），可以在3D牌桌上玩，也可以用同一张牌桌的无障碍列表视图', '不需要设置；多人一起玩时推荐打印版'],
-          ['玩家先读规则书', '第一轮之前只有三步简短说明，玩家垫上印着提示，并随时给出下一步的建议', '一开始要读的更少，需要时才出现帮助（Sweller, 1988）'],
+          ['玩家先读规则书', '第一轮之前只有三步简短说明，你面前的桌面上印着提示，并随时给出下一步的建议', '一开始要读的更少，需要时才出现帮助（Sweller, 1988）'],
           ['每轮结束时可以交换筹码', '电子版中省略', '讨价还价是最有社交性的环节，在打印版里面对面玩效果最好'],
           ['骗子卡随机发放', '俱乐部常客扮演自己；访客自己的骗子卡仍是随机的秘密', '访客在房间里认识的人设，就是牌桌上的对手'],
           ['先到10分获胜', '完整局（10分）或短局（6分），并可“现在结束游戏”', '适合一节课或一次老年中心活动的时长'],

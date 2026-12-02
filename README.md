@@ -7,11 +7,12 @@ at home. English and 简体中文.
 
 - **The club (Three.js):** every object is modelled in code and every texture is drawn on a canvas. Hover glow,
   labels, camera moves, a ringing scam phone, a lounge loop made with the Web Audio API (starts only after “Enter the club”).
-- **The regulars:** Yahooze! (shiba), Scamboo… (panda), Sagi-Sushi (cat), Officer Whang (owl), Confidence Man (bear) and
-  The Perfect Lover Alex (bunny), each a 3D character built in code that walks, sits, talks and reacts. Invite one to
-  four of them; they play as their own Scammer Card.
-- **The game, on the table:** no separate game screen. The Center Mat and Player Mats from the print edition are
-  redrawn in the club's style on the oval table; chips fly to whoever takes them and victim cards slide to whoever
+- **The regulars:** Yahooze! (eagle), Scamboo… (elephant), Sagi-Sushi (red-crowned crane), Officer Whang (panda),
+  Confidence Man (bear) and The Perfect Lover Alex (bunny), drawn from the print edition's Scammer Cards. Each is a 3D
+  character modelled in code (lathed bodies, sculpted heads, eyes with lids that blink and squint, outfits and props)
+  that walks, sits, talks and reacts. Invite one to four of them; they play as their own Scammer Card.
+- **The game, on the table:** no separate game screen. The print edition's Board Mat (cream board, navy title plate,
+  dashed card spaces and chip spots) and its cards are redrawn on the oval table; chips fly to whoever takes them and victim cards slide to whoever
   scams them. You play against the regulars (18 victims, 10 tricks, 10 defenses, 10-chip limit; first to 6 or 10).
   Three short steps before the first turn, a hint for the next move, and real buttons over every chip and card.
 - **Video guide:** an onboarding video (under two minutes, English and Chinese, captions in the picture, transcript in
@@ -19,7 +20,8 @@ at home. English and 简体中文.
   descriptions track lets the device read each caption aloud, and the video waits for the voice when it needs longer.
   `tools/video/` records it again from the real site.
 - **Print & Play:** a stand in the room, a button that is always on screen and the end of every game lead to the
-  free print-at-home kit (`assets/print/scamboo-print-at-home.pdf`).
+  free kit (`assets/print/scamboo-print-and-play.pdf`, 20 pages): rules in English and Chinese, the Board Mat (one
+  large page or three tiles), Victim, Defense and Scammer Cards, and 70 tactic chips. Each part is also its own PDF.
 - **Access:** a menu reaches everything without the 3D room, a simple version opens automatically when a device
   cannot show 3D, a list view of the game table (the default on phones), text up to 200%, high contrast, reading fonts
   (Atkinson Hyperlegible, Lexend, OpenDyslexic), “wait for me” pacing, reduced motion, and read-aloud that picks the
@@ -104,7 +106,9 @@ Chinese at 200% with high contrast; tablet at 150%; 1280 × 720 at 200%): no vio
 
 ## Credits
 
-- Game design, rules and illustrations: the *Scamboo!* board game (print-and-play edition).
-- Fonts: Lilita One, Atkinson Hyperlegible Next, Lexend, OpenDyslexic (SIL Open Font License, see `assets/fonts/`).
+- Game design, rules and illustrations: the *Scamboo!* board game (print-and-play edition, 2026 art). The rules and
+  chip sheets in the kit are set in the same style.
+- Fonts: Bricolage Grotesque (the print edition's display face), Atkinson Hyperlegible Next, Lexend, OpenDyslexic
+  (SIL Open Font License, see `assets/fonts/`).
 - Libraries: Three.js (MIT), Preact (MIT), htm (Apache-2.0), see `js/vendor/`.
 - Statistics: FBI IC3 *2025 Internet Crime Report*; FTC *Protecting Older Consumers 2025–2026*.

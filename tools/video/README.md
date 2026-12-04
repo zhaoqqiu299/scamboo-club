@@ -10,11 +10,23 @@ The onboarding video teaches the tabletop game from its working rules document, 
    one PNG per tactic id), `board/board-top-view.png` and `renders/` (`01_A2_assembled.png`, `06_chips_all_ten.png`,
    `07_chip_macro_braille_notches.png`) from the 3D-printed set.
 2. Fonts (`FONTS`): the `.ttf` files listed in step 3 below; Chinese uses WenQuanYi Zen Hei.
-3. `ASSETS=… FONTS=… SITE=. python3 tools/video/tabletop.py en` (and `zh`): a 1080p MP4 with captions in the picture,
-   generated music and the sound of pieces landing, a poster and `.vtt`/`.srt` captions in `out/<lang>/`.
+3. The voice-over (optional, recommended): `voice.py` reads each line with Kokoro-82M (Apache-2.0; English voice
+   `af_heart`, Chinese voice `zf_001` from `Kokoro-82M-v1.1-zh`). Kokoro needs Python 3.10–3.12:
+   `uv venv -p python3.12 venv12 && . venv12/bin/activate && uv pip install torch kokoro "misaki[en,zh]" soundfile`.
+   The models download from huggingface.co (in a cloud session, allow huggingface.co, cdn-lfs.huggingface.co,
+   cdn-lfs.hf.co, cdn-lfs-us-1.hf.co and us.aws.cdn.hf.co, and set `HF_HUB_DISABLE_XET=1`).
+   - `LINES=lines-en.json ASSETS=… FONTS=… python3 tools/video/tabletop.py en` writes the lines and the length, then stops.
+   - `python tools/video/voice.py en lines-en.json voice/` writes `voice/en/NN.wav` and `voice/en/manifest.json`.
+   Do the same for `zh`. Every line is a scene's caption (or its `say=` text); when you change a caption, record again.
+4. `ASSETS=… FONTS=… VOICE=voice python3 tools/video/tabletop.py en` (and `zh`), with the Python that has Pillow and
+   NumPy: each scene lasts at least as long as its line plus a short breath, the music dips under the voice and never
+   stops, and you get two 1080p MP4s in `out/<lang>/`: `scamboo-onboarding-<lang>.mp4` (voice-over and music, the
+   site's default) and `scamboo-onboarding-<lang>-music.mp4` (music only), plus a poster, `.vtt`/`.srt` captions
+   and `script.json`. Without `VOICE` you get the music-only cut as `scamboo-onboarding-<lang>.mp4`.
    `ONLY=17:6` writes a single still (scene 17 at 6 s) for checking a shot.
-4. Web copies: see step 5 below. The `.vtt` file is the descriptions track the site reads aloud; keep the transcript
-   in `js/i18n-v3.js` (`vid.*`) in step with the script in `tabletop.py`.
+5. Web copies (1280×720, as in step 5 below) of both MP4s and the poster go in `assets/video/`. The site plays the
+   voice-over cut and its "Voice-over" button swaps to the music-only file at the same moment. Keep the transcript
+   in `js/i18n-v3.js` (`vid.*`) in step with the lines in `tabletop.py`.
 
 ## The club walkthrough (`capture.js` + `render.py`, earlier version)
 
@@ -33,5 +45,4 @@ The video guide in `assets/video/` is recorded from the real site, so it can be 
    `ffmpeg -i out/en/scamboo-onboarding-en.mp4 -vf scale=1280:720:flags=lanczos -c:v libx264 -preset slow -crf 23 -c:a aac -b:a 96k -movflags +faststart assets/video/scamboo-onboarding-en.mp4`,
    then copy the `.vtt` and a 1280×720 poster next to it.
 
-The `.vtt` file is the video's descriptions track: the site reads each caption aloud and holds the picture until
-the voice is done. Keep the caption text in `render.py` and the transcript in `js/i18n-v3.js` (`vid.*`) in step.
+That earlier video had no voice-over; keep its caption text in `render.py` in step with what it shows.

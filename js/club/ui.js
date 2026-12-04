@@ -405,62 +405,36 @@
     <//>`;
   }
 
-  /* the onboarding video guide. The captions are part of the picture; a hidden
-     descriptions track holds the same text, so the device can read each step aloud,
-     and the video waits for the voice when it needs longer (extended description). */
-  var vidNarr = { on: false };
+  /* the onboarding video guide. The captions are part of the picture. There are two cuts of the
+     same picture: one with a recorded voice-over (the default) and one with music only. The button
+     swaps the file and carries on from the same moment, so nothing ever pauses for a voice. */
+  var vidVoice = { on: true };   // remembered while the page is open
   function VideoModal() {
-    var a = A(), sp = SB.services.speech, lang = SB.i18n.lang() === 'zh' ? 'zh' : 'en';
-    var base = 'assets/video/scamboo-onboarding-' + lang;
-    // music only by default; the reading voice is one press away, and already on for people who chose read-aloud in Settings
-    var st = useState(function () { return sp.supported && !!a.settings().autoRead; }), narr = st[0], setNarr = st[1];
-    vidNarr.on = narr;
-    var ctl = useState({})[0];
+    var a = A(), lang = SB.i18n.lang() === 'zh' ? 'zh' : 'en';
+    var base = 'assets/video/scamboo-onboarding-' + lang, file = function (on) { return base + (on ? '' : '-music') + '.mp4'; };
+    var st = useState(vidVoice.on), voice = st[0], setVoice = st[1];
+    var first = useState(function () { return file(vidVoice.on); })[0];   // later swaps set the element's src directly
     useEffect(function () {
-      if (SB.sound) SB.sound.duck(true); sp.stop();
-      var v = document.getElementById('guide-video'), tr = v && v.textTracks && v.textTracks[0];
-      if (!v || !tr) return function () { sp.stop(); };
-      tr.mode = 'hidden';
-      var held = false, last = null, talking = false, guard = 0, seq = 0;   // seq: only the latest line's end counts
-      function resume() { clearTimeout(guard); if (held) { held = false; v.play().catch(function () {}); } }
-      function now() {   // the caption at the playhead (activeCues can lag behind a seek)
-        var cs = tr.cues, tm = v.currentTime; if (!cs) return null;
-        for (var i = 0; i < cs.length; i++) if (cs[i].startTime <= tm && tm < cs[i].endTime) return cs[i];
-        return null;
-      }
-      function cue() {
-        if (v.seeking) return;
-        var c = now();
-        // the line is still being read when its caption ends (or the next one begins):
-        // hold the picture, but only while the voice is really speaking, and never for long
-        if (c !== last && talking && sp.speaking && vidNarr.on && !v.paused) { held = true; v.pause(); clearTimeout(guard); guard = setTimeout(resume, 9000); return; }
-        if (!c || c === last || !vidNarr.on || v.paused) return;
-        last = c; talking = true; var my = ++seq;
-        sp.speak(c.text, { onDone: function () { if (my !== seq) return; talking = false; resume(); } });
-      }
-      function quiet() { seq++; talking = false; sp.stop(); }
-      function onPause() { if (held) return; last = null; quiet(); }
-      function onPlay() { clearTimeout(guard); held = false; cue(); }
-      function onSeek() { clearTimeout(guard); held = false; last = null; quiet(); }
-      function onSeeked() { cue(); }   // a seek inside one caption fires no cue change: read it again
-      // cue changes drive the voice; time updates catch any change the browser folds away
-      ctl.toggle = function (on) { v.volume = on ? 0.45 : 1; if (on) { last = null; cue(); } else { quiet(); resume(); } };
-      v.volume = vidNarr.on ? 0.45 : 1;
-      tr.addEventListener('cuechange', cue); v.addEventListener('timeupdate', cue); v.addEventListener('pause', onPause); v.addEventListener('play', onPlay); v.addEventListener('seeking', onSeek); v.addEventListener('seeked', onSeeked);
-      return function () {
-        clearTimeout(guard); tr.removeEventListener('cuechange', cue); v.removeEventListener('timeupdate', cue); v.removeEventListener('pause', onPause); v.removeEventListener('play', onPlay); v.removeEventListener('seeking', onSeek); v.removeEventListener('seeked', onSeeked);
-        sp.stop(); if (SB.sound && A().state.route !== 'game') SB.sound.duck(false);
-      };
+      if (SB.sound) SB.sound.duck(true); if (SB.services.speech) SB.services.speech.stop();
+      return function () { if (SB.sound && A().state.route !== 'game') SB.sound.duck(false); };
     }, []);
-    function toggle() { var on = !narr; vidNarr.on = on; setNarr(on); if (ctl.toggle) ctl.toggle(on); }
+    function toggle() {
+      var on = !voice, v = document.getElementById('guide-video'); vidVoice.on = on; setVoice(on);
+      if (!v) return;
+      var at = v.currentTime, go = !v.paused && !v.ended;
+      v.addEventListener('loadedmetadata', function back() {
+        v.removeEventListener('loadedmetadata', back);
+        try { v.currentTime = at; } catch (e) {}
+        if (go) v.play().catch(function () {});
+      });
+      v.src = file(on);
+    }
     var steps = []; for (var i = 1; i <= 7; i++) steps.push(i);
     return html`<${U.Modal} title=${t('vid.title')} kicker=${t('vid.kicker')} kickerIcon="play" id="vid-title" wide=${true} onClose=${a.closeModal}>
-      <video id="guide-video" class="guide-video" controls autoplay playsinline preload="metadata" poster=${base + '-poster.jpg'} aria-describedby="vid-note" data-autofocus>
-        <source src=${base + '.mp4'} type="video/mp4" />
-        <track kind="descriptions" src=${base + '.vtt'} srclang=${lang} label=${t('vid.narrate')} /></video>
+      <video id="guide-video" class="guide-video" controls autoplay playsinline preload="metadata" src=${first} poster=${base + '-poster.jpg'} aria-describedby="vid-note" data-autofocus></video>
       <div class="row" style="align-items:center">
-        ${sp.supported ? html`<button type="button" class=${'btn' + (narr ? ' btn--cyan' : '')} aria-pressed=${narr ? 'true' : 'false'} onClick=${toggle}><${U.Icon} name=${narr ? 'speaker' : 'mute'} />${t('vid.narrate')}</button>` : null}
-        <p class="muted" id="vid-note" style="font-size:var(--t-sm);flex:1 1 16rem;margin:0">${t(sp.supported ? 'vid.note' : 'vid.noteQuiet')}</p>
+        <button type="button" id="vid-voice" class=${'btn' + (voice ? ' btn--cyan' : '')} aria-pressed=${voice ? 'true' : 'false'} onClick=${toggle}><${U.Icon} name=${voice ? 'speaker' : 'mute'} />${t('vid.narrate')}</button>
+        <p class="muted" id="vid-note" style="font-size:var(--t-sm);flex:1 1 16rem;margin:0">${t('vid.note')}</p>
       </div>
       <details class="more"><summary>${t('vid.transcript')}</summary>
         <ol class="stack-sm" style="margin-top:.6rem">${steps.map(function (n) { return html`<li><strong>${t('vid.s' + n + 't')}.</strong> ${t('vid.s' + n + 'b')}</li>`; })}</ol></details>

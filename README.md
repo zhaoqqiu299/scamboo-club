@@ -19,17 +19,16 @@ at home. English and 简体中文.
   a tray in the same style. Chips fly to whoever takes them and victim cards slide to whoever
   scams them. You play against the regulars (18 victims, 10 tricks, 10 defenses, 10-chip limit; first to 6 or 10).
   Three short steps before the first turn, a hint for the next move, and real buttons over every chip and card.
-- **Video guide:** how to play the *board game*, following its working rules document (about 4 minutes, English and
-  Chinese): what's in the box, set-up (a Scammer Card face up and 2 hidden Defense Cards each), visible chips and
-  hidden cards, the five actions (collect 3, collect 2, collect + reserve, swap defense, attempt a scam), the five
-  steps of a scam with telling it as a story, defending (naming one tactic on both the Defense Card and the victim and
-  paying a chip of it) and the counter-defense, draw two keep one, reservations, the 10-chip limit, empty piles and
-  how to win. It is acted out with the real parts: the 3D-printed board, mats and chips and the printed cards (in the
-  new layout, with the 3D-printed chips drawn on them). Captions are in
-  the picture and in a descriptions track that the device can read aloud (the video waits for the voice); the dialog
-  has a transcript. `tools/video/tabletop.py` makes it (see `tools/video/README.md`). The club's own table plays a
-  shorter version of the rules for learning the tricks; the rulebook in the room says so and lists the board game's
-  full rules.
+- **Video guide:** how to play the *board game*, following its working rules document (about 3 minutes, English and
+  Chinese). It opens with the idea in two shots: the chips you collect match a victim's weak spots one to one, and
+  one tactic on a rival's Defense Card blocks the scam. Then the cards and chips, set-up, the five actions (each on an
+  empty Player Mat), a scam told as a story, defending, pushing through, a blocked scam, draw two keep one, the
+  10-chip limit, empty piles and how to win. It is acted out with the real parts: the 3D-printed board, mats and
+  chips and the printed cards (in the new layout, with the 3D-printed chips drawn on them). It has a recorded
+  voice-over (an open-source speech model, Kokoro) over light music, and captions in the picture; one button switches
+  to the music-only cut at the same moment, and the dialog has a transcript. `tools/video/tabletop.py` and
+  `tools/video/voice.py` make it (see `tools/video/README.md`). The club's own table plays a shorter version of the
+  rules for learning the tricks; the rulebook in the room says so and lists the board game's full rules.
 - **Print & Play:** a stand in the room, a button that is always on screen and the end of every game lead to the
   free kit (`assets/print/scamboo-print-and-play.pdf`, 24 pages): the Rules of Play in English and Chinese (`tools/kit-rules.js`), the Board Mat (one
   large page or three tiles), Victim, Defense and Scammer Cards (the card faces in the new layout with the 3D-printed

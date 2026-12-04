@@ -446,7 +446,7 @@ s.mark('rect', (bxy(440, 920), bxy(1530, 1420)), 4.4, 7.0)
 # key rules
 s = nxt('rules', tr('After playing a Defense Card, the defender discards it, draws 2, keeps 1 hidden and shuffles the other back into the deck, so they’re back to 2 Defense Cards.',
                     '打出防御牌之后，防御的玩家把它弃掉，再抽 2 张，留下 1 张（不给别人看），另一张洗回牌堆，这样手里又是 2 张防御牌。'), 10.0,
-        cam=[(0, CAM_SCORE), (1.8, (2000, 1250, 3300))])
+        cam=[(0, CAM_SCORE), (1.8, (2000, 1250, 3300)), (5.4, (2000, 1250, 3300)), (6.6, (1900, 1000, 3300))])
 s.move('df1:top', 0.4, 1.4, arc=0.25, x=DISCARD[0] - 10, y=DISCARD[1] - 12, scale=1.0, rot=-3)
 tdx, tdy = mat_defense2('top', 0)
 for k, nm in enumerate(['dr1', 'dr2']):
@@ -458,7 +458,7 @@ s.mark('rect', (mat_point('top', 1470, 30), mat_point('top', 1790, 520)), 7.2, 1
 gx, gy = victim_slot(2)
 s = nxt('rules', tr('Reservations: only you may scam your reserved victim, but rivals can still defend. It lasts until you attempt to scam that victim. Win or lose, it then ends.',
                     '预约：只有你能对你预约的受害者行骗，但对手照样可以防御。预约一直有效，直到你对这位受害者行骗；无论成败，预约随后结束。'), 9.6,
-        cam=[(0, (2000, 1250, 3300)), (1.0, CAM_RESV)], side=True)
+        cam=[(0, (1900, 1000, 3300)), (1.0, CAM_RESV)], side=True)
 s.mark('rect', ((gx - VW / 2 - 14, gy - VH / 2 - 14), (gx + VW / 2 + 14, gy + VH / 2 + 14)), 0.8, 2.6)
 s.move('v2', 2.4, 3.4, arc=0.3, x=RES[0], y=RES[1], scale=RS)
 s.add('v6', Item('back-victim', PILE[0], PILE[1], z=6), 4.6); s.move('v6', 4.7, 5.5, arc=0.22, x=gx, y=gy); s.move('v6', 5.7, 6.2, flipto='nerdy-narwhal')
@@ -582,7 +582,8 @@ def world_frame(sc_, t):
         k = min(1, (t - m['t0']) / 0.35, (m['t1'] - t) / 0.35)
         col = GOLD + (int(255 * k * pulse),)
         if m['kind'] == 'rect':
-            (a0, b0), (a1, b1) = m['geo']; p0, p1 = sp(a0, b0), sp(a1, b1)
+            (a0, b0), (a1, b1) = m['geo']; q0, q1 = sp(a0, b0), sp(a1, b1)   # corners in any order (a turned mat flips them)
+            p0, p1 = (min(q0[0], q1[0]), min(q0[1], q1[1])), (max(q0[0], q1[0]), max(q0[1], q1[1]))
             d.rounded_rectangle((p0[0], p0[1], p1[0], p1[1]), 22, outline=col, width=7)
             lab_at = ((p0[0] + p1[0]) / 2, p0[1] - 40)
         else:

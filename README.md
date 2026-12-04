@@ -20,17 +20,21 @@ at home. English and 简体中文.
   scams them. You play against the regulars (18 victims, 10 tricks, 10 defenses, 10-chip limit; first to 6 or 10).
   Three short steps before the first turn, a hint for the next move, and real buttons over every chip and card.
 - **Video guide:** how to play the *board game*, following its working rules document (about 4 minutes, English and
-  Chinese): what's in the box, set-up, visible chips and hidden cards, the four actions (collect 3, collect 2,
-  collect + reserve, attempt a scam), the five steps of a scam with defending (paying a chip of the tactic the
-  Defense Card protects against) and the counter-defense, reservations, draw two keep one, the 10-chip limit and how
-  to win. It is acted out with the real parts: the 3D-printed board and chips and the printed cards. Captions are in
+  Chinese): what's in the box, set-up (a Scammer Card face up and 2 hidden Defense Cards each), visible chips and
+  hidden cards, the five actions (collect 3, collect 2, collect + reserve, swap defense, attempt a scam), the five
+  steps of a scam with telling it as a story, defending (naming one tactic on both the Defense Card and the victim and
+  paying a chip of it) and the counter-defense, draw two keep one, reservations, the 10-chip limit, empty piles and
+  how to win. It is acted out with the real parts: the 3D-printed board, mats and chips and the printed cards (in the
+  new layout, with the 3D-printed chips drawn on them). Captions are in
   the picture and in a descriptions track that the device can read aloud (the video waits for the voice); the dialog
   has a transcript. `tools/video/tabletop.py` makes it (see `tools/video/README.md`). The club's own table plays a
   shorter version of the rules for learning the tricks; the rulebook in the room says so and lists the board game's
   full rules.
 - **Print & Play:** a stand in the room, a button that is always on screen and the end of every game lead to the
-  free kit (`assets/print/scamboo-print-and-play.pdf`, 22 pages): the Rules of Play in English and Chinese (`tools/kit-rules.js`), the Board Mat (one
-  large page or three tiles), Victim, Defense and Scammer Cards, and 70 paper chips with the 3D-printed chips' artwork.
+  free kit (`assets/print/scamboo-print-and-play.pdf`, 24 pages): the Rules of Play in English and Chinese (`tools/kit-rules.js`), the Board Mat (one
+  large page or three tiles), Victim, Defense and Scammer Cards (the card faces in the new layout with the 3D-printed
+  chips, `tools/cards.py` and `tools/kit-cards.py`), and 50 paper chips, 5 of each tactic, with the 3D-printed chips'
+  artwork (`tools/kit-chips.js`).
   Each part is also its own PDF. The section also shows the 3D-printed edition (tactile chips, braille, notched wells).
 - **Access:** a menu reaches everything without the 3D room, a simple version opens automatically when a device
   cannot show 3D, a list view of the game table (the default on phones), text up to 200%, high contrast, reading fonts

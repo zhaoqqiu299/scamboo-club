@@ -2,10 +2,11 @@
 
 ## How to play the board game (`tabletop.py`, the one on the site)
 
-The onboarding video teaches the tabletop game from its official rules sheet, acted out with the real parts.
+The onboarding video teaches the tabletop game from its working rules document, acted out with the real parts.
 
 1. Inputs, in one folder (`ASSETS`): `cards/` (every printed card cropped from the card PDFs at 300 dpi, plus
-   `back-victim`, `back-defense`, `back-scammer`), `chips/` (the 3D chips rendered top-down from `js/club/chip3d.js`,
+   `back-victim`, `back-defense`, `back-scammer`, then repainted in the new layout with the 3D-printed chips by
+   `tools/cards.py`; the same faces go on the kit's card PDFs with `tools/kit-cards.py`), `chips/` (the 3D chips rendered top-down from `js/club/chip3d.js`,
    one PNG per tactic id), `board/board-top-view.png` and `renders/` (`01_A2_assembled.png`, `06_chips_all_ten.png`,
    `07_chip_macro_braille_notches.png`) from the 3D-printed set.
 2. Fonts (`FONTS`): the `.ttf` files listed in step 3 below; Chinese uses WenQuanYi Zen Hei.

@@ -50,7 +50,7 @@ T = {
  'pts': tr('+2 POINTS', '+2 分'), 'you': tr('YOU', '你'), 'p': tr('PLAYER', '玩家'),
  'first': tr('GOES FIRST', '先开始'), 'visible': tr('Chips: everyone can see them', '筹码：大家都看得见'), 'hidden': tr('Defense Cards: hidden', '防御牌：保密'),
  'yours': tr('Your chips', '你的筹码'), 'clear': tr('Next example', '下一个例子'), 'earlier': tr('Chips collected on earlier turns', '之前几个回合收集的筹码'), 'matched': tr('Every weak spot matched', '每个弱点都对上了'), 'blocked': tr('Blocked!', '挡住了！'), 'ifblocked': tr('If you can’t pay', '如果付不起'),
- 'keep': tr('Keep', '留下'), 'discard': tr('Discard', '弃掉'), 'backdeck': tr('Back in the deck', '洗回牌堆'), 'max10': tr('No more than 10 chips', '最多 10 枚筹码'),
+ 'keep': tr('Keep', '留下'), 'discard': tr('Discard', '弃掉'), 'bottom': tr('Bottom of the pile', '放回牌堆底部'), 'backdeck': tr('Back in the deck', '洗回牌堆'), 'max10': tr('No more than 10 chips', '最多 10 枚筹码'),
  'reserved': tr('Reserved', '已预约'), 'empty': tr('Empty: can’t take it', '拿光了：不能拿'),
  'score2': tr('Points: 2', '分数：2'), 'score10': tr('Points: 10', '分数：10'),
  'perm': tr('Permanent tactic', '永久骗术'), 'chip': tr('Collected chip', '收集的筹码'), 'extra': tr('1 more chip of the blocked tactic', '再付 1 枚被挡住的骗术'),
@@ -340,8 +340,8 @@ def res_rect(pad=14): return ((RES[0] - VW * RS / 2 - pad, RES[1] - VH * RS / 2 
 RES_TAG = (RES[0], RES[1] - VH * RS / 2 - 70)
 CAM_RESV = (2100, 1750, 3800)                      # the board row and the reserved victim by your mat (caption on the side)
 def reserved(s, a0, a1=E): s.extra.append(('counter', RES_TAG, T['reserved'], a0, a1))
-s = nxt('turn', tr('C: take 2 different chips and reserve a victim. Only you can scam it. A new victim fills its spot.',
-                   'C：拿 2 枚不同的筹码，并预约一位受害者，只有你能骗他。空出的位置补一张新的受害者。'), 8.0,
+s = nxt('turn', tr('C: take any 2 chips and reserve a victim. Only you can scam it. A new victim fills its spot.',
+                   'C：任拿 2 枚筹码，并预约一位受害者，只有你能骗他。空出的位置补一张新的受害者。'), 8.0,
         cam=[(0, CAM_PLAY), (0.5, CAM_RESV)], side=True)
 s.mark('rect', ((lx - VW / 2 - 14, ly - VH / 2 - 14), (lx + VW / 2 + 14, ly + VH / 2 + 14)), 0.5, 2.6)
 take(s, 'falseIdentity', 0.9, 'm:falseIdentity'); take(s, 'secrecy', 1.4, 'm:secrecy')
@@ -349,7 +349,7 @@ s.move('v0', 2.6, 3.6, arc=0.3, x=RES[0], y=RES[1], scale=RS)
 reserved(s, 3.8); s.mark('rect', res_rect(), 3.8, E)
 s.add('v5', Item('back-victim', PILE[0], PILE[1], z=6), 4.4); s.move('v5', 4.5, 5.3, arc=0.22, x=lx, y=ly); s.move('v5', 5.5, 6.0, flipto='reckless-rhino')
 s.extra.append(('optpill', 'C', 0.1)); clear_mat(s, ['m:falseIdentity', 'm:secrecy'], s.dur - 1.1)
-s = nxt('turn', tr('D: swap a Defense Card. Discard one, draw two, and keep one.', 'D：换防御牌。弃掉一张，抽两张，留下一张。'), 7.0,
+s = nxt('turn', tr('D: swap a Defense Card. Discard one, draw two, keep one, and put the other at the bottom of the pile.', 'D：换防御牌。弃掉一张，抽两张，留下一张，另一张放回牌堆底部。'), 7.0,
         cam=[(0, CAM_RESV), (0.8, CAM_PLAY)])
 s.extra.append(('optpill', 'D', 0.1)); reserved(s, 0)
 d1x, d1y = mat_defense2('you', 0)
@@ -357,9 +357,9 @@ s.mark('rect', (mat_point('you', 1470, 30), mat_point('you', 1790, 520)), 0.6, 1
 s.move('df1:you', 1.0, 2.0, arc=0.3, x=DISCARD[0], y=DISCARD[1], rot=0, scale=1.0)
 for k, nm in enumerate(['sw1', 'sw2']):
     s.add(nm, Item('back-defense', DECK[0], DECK[1], z=9 + k), 2.2 + k * 0.3); s.move(nm, 2.3 + k * 0.3, 3.1 + k * 0.3, arc=0.25, x=2230 + k * 340, y=1990, scale=1.15, lift=0.3)
-s.extra.append(('tag', (2230, 1720), T['keep'], 3.6, 5.2, (0, 158, 115))); s.extra.append(('tag', (2570, 1720), T['discard'], 3.6, 5.2, NAVY))
+s.extra.append(('tag', (2230, 1720), T['keep'], 3.6, 5.2, (0, 158, 115))); s.extra.append(('tag', (2570, 1720), T['bottom'], 3.6, 5.2, NAVY))
 s.move('sw1', 5.0, 5.9, arc=0.3, x=d1x, y=d1y, scale=MS, rot=DROT[0], lift=0.0)
-s.move('sw2', 5.2, 6.2, arc=0.3, x=DISCARD[0] + 14, y=DISCARD[1] + 10, scale=1.0, rot=3, lift=0.0)
+s.move('sw2', 5.2, 6.2, arc=0.3, x=DECK[0], y=DECK[1], scale=1.0, rot=0, lift=0.0, z=1)   # slides under the Defense deck
 s = nxt('turn', tr('E: try a scam. Here’s how it works.', 'E：尝试行骗。来看看怎么做。'), 4.8, cam=[(0, CAM_PLAY), (0.8, CAM_RESV)], side=True)
 s.extra.append(('optpill', 'E', 0.1)); reserved(s, 0)
 for k, (nm, t) in enumerate([('m:urgency', 'urgency'), ('m:authority', 'authority'), ('m:flattery2', 'flattery'), ('m:falseIdentity', 'falseIdentity')]):

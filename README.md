@@ -30,7 +30,7 @@ at home. English and 简体中文.
   `tools/video/voice.py` make it (see `tools/video/README.md`). The club's own table plays a shorter version of the
   rules for learning the tricks; the rulebook in the room says so and lists the board game's full rules.
 - **Print & Play:** a stand in the room, a button that is always on screen and the end of every game lead to the
-  free kit (`assets/print/scamboo-print-and-play.pdf`, 24 pages): the Rules of Play in English and Chinese (`tools/kit-rules.js`), the Board Mat (one
+  free kit (`assets/print/scamboo-print-and-play.pdf`, 24 pages): the Rules of Play in English and Chinese (`tools/kit-rules.js`, with the pictures from the rules document in `tools/rules-art/`), the Board Mat (one
   large page or three tiles), Victim, Defense and Scammer Cards (the card faces in the new layout with the 3D-printed
   chips, `tools/cards.py` and `tools/kit-cards.py`), and 50 paper chips, 5 of each tactic, with the 3D-printed chips'
   artwork (`tools/kit-chips.js`).

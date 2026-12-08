@@ -19,7 +19,7 @@
   SB.club3d.makeShowcase = function (THREE, H) {
     var D = SB.data, L = H.L, camera = H.camera, scene = H.scene;
     var imgs = {}, items = {};
-    function T(en, zh) { return H.lang() === 'zh' ? zh : en; }
+    function T(en, zh, es) { return H.lang() === 'zh' ? zh : H.lang() === 'es' && es != null ? es : en; }
     function rm() { return SB.services && SB.services.reducedMotion(SB.app && SB.app.settings()); }
     function register(kind, id, obj, w, h) { var k = kind + ':' + id; items[k] = { key: k, kind: kind, id: id, obj: obj, w: w, h: h }; obj.userData.pick = k; return items[k]; }
     function chipIcon(g, id, x, y, s) { var im = imgs['chip:' + id]; if (im) g.drawImage(im, x, y, s, s); }
@@ -31,7 +31,7 @@
       for (var i = 0; i < 52000; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(70,35,10,.28)' : 'rgba(255,220,170,.2)'; g.fillRect(Math.random() * w, Math.random() * h, 2.4, 2.4); }
       g.save(); g.translate(w / 2, 62); g.rotate(-0.012); g.fillStyle = '#f7f0dc'; H.roundRect(g, -470, -42, 940, 84, 8); g.fill();
       g.fillStyle = '#b3261e'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      var title = T('WHO FALLS FOR WHAT?', '谁会被什么骗？'); H.fitText(g, title, 900, 62, '{s}px ' + H.DISPLAY); g.fillText(title, 0, 3); g.restore();
+      var title = T('WHO FALLS FOR WHAT?', '谁会被什么骗？', '¿QUIÉN CAE CON QUÉ?'); H.fitText(g, title, 900, 62, '{s}px ' + H.DISPLAY); g.fillText(title, 0, 3); g.restore();
     }, { text: true });
     function polaroidTex(v) {
       return H.canvasTex(512, 614, function (g, w, h) {
@@ -88,7 +88,7 @@
         g.fillStyle = '#a3c2b1'; H.roundRect(g, 14, 168, w - 28, (w - 28) * 0.9, 16); g.fill();
         var im = imgs['d:' + d.id]; if (im) { var r = Math.min((w - 36) / im.width, ((w - 28) * 0.9 - 8) / im.height); g.drawImage(im, w / 2 - im.width * r / 2, 172, im.width * r, im.height * r); }
         g.fillStyle = '#1f3a2e';
-        g.font = 'bold 24px ' + H.BODY; g.fillText(T('Protects against', '防住'), w / 2, 432);
+        g.font = 'bold 24px ' + H.BODY; g.fillText(T('Protects against', '防住', 'Protege contra'), w / 2, 432);
         chipIcon(g, d.counters, w / 2 - 46, 452, 92);
         H.fitText(g, L(D.tactic[d.counters].name), w - 24, 28, 'bold {s}px ' + H.BODY); g.fillText(L(D.tactic[d.counters].name), w / 2, 572);
       }, { text: true });
@@ -106,7 +106,7 @@
       grp.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 220, 0.016, 8, true), H.glowMat('#34e7ff', 2.2)));
       var titleTex = H.canvasTex(1024, 160, function (g, w, h) {
         g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#34e7ff'; g.shadowBlur = 26; g.fillStyle = '#d9fdff';
-        var tx = T('REAL-LIFE DEFENSES', '现实中的防骗招'); H.fitText(g, tx, w - 80, 96, '{s}px ' + H.DISPLAY); g.fillText(tx, w / 2, h / 2 + 4);
+        var tx = T('REAL-LIFE DEFENSES', '现实中的防骗招', 'DEFENSAS DE LA VIDA REAL'); H.fitText(g, tx, w - 80, 96, '{s}px ' + H.DISPLAY); g.fillText(tx, w / 2, h / 2 + 4);
       }, { text: true });
       var title = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.25), new THREE.MeshBasicMaterial({ map: titleTex, transparent: true, toneMapped: false, color: new THREE.Color(1.3, 1.3, 1.3) }));
       title.position.set(0, 0.98, 0.05); grp.add(title);
@@ -132,7 +132,7 @@
           g.fillStyle = '#17141c'; g.fillRect(0, 26, w, 10); g.fillRect(0, h - 36, w, 10);
           H.drawLogo(g, w / 2 - 110, 120, 220, false);
           g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#17141c';
-          var a = T('RULES', '游戏规则'), b = T('OF PLAY', 'SCAMBOO!');
+          var a = T('RULES', '游戏规则', 'REGLAS'), b = T('OF PLAY', 'SCAMBOO!', 'DEL JUEGO');
           H.fitText(g, a, w - 70, 96, '{s}px ' + H.DISPLAY); g.fillText(a, w / 2, 430); H.fitText(g, b, w - 70, 70, '{s}px ' + H.DISPLAY); g.fillText(b, w / 2, 520);
         } else {
           g.fillStyle = '#b98d56'; g.fillRect(0, 0, w, h);
@@ -140,7 +140,7 @@
           g.fillStyle = '#7a5530'; g.fillRect(0, 0, 44, h);
           g.fillStyle = '#f7efe0'; H.roundRect(g, 90, 220, w - 150, 200, 10); g.fill();
           g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#2a1a0a';
-          var c = T('DESIGNER’S', '设计'), d = T('NOTES', '笔记');
+          var c = T('DESIGNER’S', '设计', 'NOTAS'), d = T('NOTES', '笔记', 'DE DISEÑO');
           H.fitText(g, c, w - 200, 64, '{s}px ' + H.DISPLAY); g.fillText(c, w / 2 + 16, 288); H.fitText(g, d, w - 200, 64, '{s}px ' + H.DISPLAY); g.fillText(d, w / 2 + 16, 362);
         }
       }, { text: true });

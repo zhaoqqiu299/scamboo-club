@@ -221,7 +221,7 @@
     <//>`;
   }
   // the kit, sheet by sheet: [thumbnail, label, file, pages, size]
-  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 6, '1.7 MB'], ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
+  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 9, '1.9 MB'], ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
                    ['victims', 'club.print.i.victims', 'victim-cards', 6, '5.4 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 4, '3.3 MB'],
                    ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.7 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '0.7 MB']];
   function Print() {
@@ -309,8 +309,9 @@
       <button type="button" class="btn btn--ghost print-cta-btn" onClick=${function () { a.openSection('print'); }}><${U.Icon} name="print" /><span class="btn__lbl">${t('club.print.ctaShort')}</span></button>
       <button type="button" class="btn btn--gold play-cta" onClick=${function () { a.openSection('play'); }}><${U.Icon} name="play" />${t('club.nav.play')}</button>
       <div class="seg-pill" role="group" aria-label=${t('lang.switch')}>
-        <button type="button" lang="en" aria-pressed=${s.lang === 'en' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'en' }); }}>EN</button>
+        <button type="button" lang="en" aria-label="English" aria-pressed=${s.lang === 'en' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'en' }); }}>EN</button>
         <button type="button" lang="zh-Hans" aria-pressed=${s.lang === 'zh' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'zh' }); }}>中文</button>
+        <button type="button" lang="es" aria-label="Español" aria-pressed=${s.lang === 'es' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'es' }); }}>ES</button>
       </div>
       <button type="button" class="icon-btn" aria-label=${t('nav.comfort')} onClick=${function () { a.set({ modal: { type: 'settings' } }); }}><${U.Icon} name="aa" /></button>
       <button type="button" class="icon-btn" aria-pressed=${s.sound ? 'true' : 'false'} aria-label=${s.sound ? t('club.soundOn') : t('club.soundOff')} onClick=${function () { a.updateSettings({ sound: !s.sound }); }}><${U.Icon} name=${s.sound ? 'speaker' : 'mute'} /></button>
@@ -330,7 +331,6 @@
         <${U.Logo} cls="enter__logo" />
         <p class="eyebrow">${t('club.enter.kicker')}</p>
         <h1 id="enter-title" class="neon-title">SCAMBOO<br />CLUB</h1>
-        <p class="enter__lead">${t('club.enter.lead')}</p>
         <div class="enter__cast" aria-hidden="true">${D.SCAMMERS.map(function (x) { return html`<img src=${sc(x.id)} alt="" width="262" height="262" style=${'--c:' + a.NPC_COLORS[x.id]} />`; })}</div>
         ${s.clubFailed ? html`<p class="callout">${t('club.enter.noGl')}</p>` : null}
         <div class="enter__actions">
@@ -338,11 +338,10 @@
           <button type="button" class="btn btn--lg" onClick=${function () { a.enter(false); }}>${t('club.enter.quiet')}</button>
         </div>
         <${WatchGuide} cls="btn--cyan" />
-        <button type="button" class="btn btn--ghost" onClick=${a.enterPlain}>${t('club.enter.plain')}</button>
-        <a class="enter__kit" href=${a.kitUrl()} download="Scamboo-Print-and-Play.pdf"><${U.Icon} name="download" />${t('club.print.cta')} ${t('club.print.download')}</a>
         <div class="seg-pill" role="group" aria-label=${t('lang.switch')}>
           <button type="button" lang="en" aria-pressed=${a.settings().lang === 'en' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'en' }); }}>English</button>
           <button type="button" lang="zh-Hans" aria-pressed=${a.settings().lang === 'zh' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'zh' }); }}>中文</button>
+          <button type="button" lang="es" aria-pressed=${a.settings().lang === 'es' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'es' }); }}>Español</button>
         </div>
         ${!s.clubReady && !s.clubFailed ? html`<p class="muted" role="status">${t('club.enter.loading')}</p>` : null}
       </div>
@@ -363,10 +362,10 @@
 
   var voiceTick = 0;
   function VoicePicker() {
-    var a = A(), s = a.settings(), sp = SB.services.speech, lang = s.lang === 'zh' ? 'zh' : 'en';
+    var a = A(), s = a.settings(), sp = SB.services.speech, lang = s.lang === 'zh' || s.lang === 'es' ? s.lang : 'en';
     var st = useState(0), force = st[1];
     useEffect(function () { var alive = true; sp.onChange(function () { if (alive) force(++voiceTick); }); return function () { alive = false; }; }, []);
-    var list = sp.voices(lang).slice(0, 16), key = lang === 'zh' ? 'voiceZh' : 'voiceEn', cur = s[key] || '';
+    var list = sp.voices(lang).slice(0, 16), key = lang === 'zh' ? 'voiceZh' : lang === 'es' ? 'voiceEs' : 'voiceEn', cur = s[key] || '';
     var best = list[0];
     return html`<div class="field"><label for="s-voice-pick">${t('set.voicePick')}</label>
       <div class="row" style="flex-wrap:wrap">
@@ -382,7 +381,7 @@
     var a = A(), s = a.settings(), up = a.updateSettings, sp = SB.services.speech;
     return html`<${U.Modal} title=${t('set.title')} id="set-title" wide=${true} onClose=${a.closeModal}>
       <div class="stack">
-        <${U.Seg} name="s-lang" legend=${t('lang.switch')} value=${s.lang} options=${[{ value: 'en', label: 'English' }, { value: 'zh', label: '中文' }]} onChange=${function (v) { up({ lang: v }); }} />
+        <${U.Seg} name="s-lang" legend=${t('lang.switch')} value=${s.lang} options=${[{ value: 'en', label: 'English' }, { value: 'zh', label: '中文' }, { value: 'es', label: 'Español' }]} onChange=${function (v) { up({ lang: v }); }} />
         <${U.Seg} name="s-size" legend=${t('set.text')} value=${s.textScale} options=${[1, 1.25, 1.5, 1.75, 2].map(function (v) { return { value: v, label: Math.round(v * 100) + '%' }; })} onChange=${function (v) { up({ textScale: v }); }} />
         <div>
           <${U.Switch} id="s-contrast" label=${t('set.contrast')} help=${t('comfort.contrastDesc')} checked=${s.contrast === 'high'} onChange=${function (v) { up({ contrast: v ? 'high' : 'normal' }); }} />
@@ -410,7 +409,7 @@
      swaps the file and carries on from the same moment, so nothing ever pauses for a voice. */
   var vidVoice = { on: true };   // remembered while the page is open
   function VideoModal() {
-    var a = A(), lang = SB.i18n.lang() === 'zh' ? 'zh' : 'en';
+    var a = A(), lang = ({ zh: 'zh', es: 'es' })[SB.i18n.lang()] || 'en';   // one cut per language
     var base = 'assets/video/scamboo-onboarding-' + lang, file = function (on) { return base + (on ? '' : '-music') + '.mp4'; };
     var st = useState(vidVoice.on), voice = st[0], setVoice = st[1];
     var first = useState(function () { return file(vidVoice.on); })[0];   // later swaps set the element's src directly

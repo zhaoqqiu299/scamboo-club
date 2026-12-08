@@ -22,6 +22,7 @@ const D = SB.data;
 function L(o) { return SB.i18n.L(o); }
 function tt(k, p) { return SB.i18n.t(k, p); }
 function lang() { return SB.i18n.lang(); }
+function tx(en, zh, es) { return SB.i18n.pick(en, zh, es); }   // the same words in English, Chinese and Spanish
 function asset(p) { return (SB.ui && SB.ui.asset) ? SB.ui.asset(p) : 'assets/img/' + p; }
 function reduceMotion() { return SB.services && SB.services.reducedMotion(SB.app && SB.app.settings()); }
 function loadImg(src) {
@@ -203,8 +204,10 @@ const signTex = canvasTex(2048, 640, function (g, w, h) {
   g.shadowColor = '#ff3ea5'; g.shadowBlur = 40; g.lineWidth = 16; g.strokeStyle = '#ff3ea5';
   g.strokeText('SCAMBOO!', w / 2 + 120, h * 0.42);
   g.shadowBlur = 12; g.fillStyle = '#ffd6ee'; g.fillText('SCAMBOO!', w / 2 + 120, h * 0.42);
-  g.font = '78px ' + DISPLAY; g.shadowColor = '#34e7ff'; g.shadowBlur = 24; g.fillStyle = '#c9fbff';
-  g.fillText(lang() === 'zh' ? '像骗子一样思考 · 学会保护自己' : 'THINK LIKE A SCAMMER · LEARN TO DEFEND', w / 2 + 120, h * 0.84);
+  const tag = tx('THINK LIKE A SCAMMER · LEARN TO DEFEND', '像骗子一样思考 · 学会保护自己', 'PIENSA COMO UN ESTAFADOR · APRENDE A DEFENDERTE');
+  fitText(g, tag, 2 * (w - (w / 2 + 120)) - 60, 78, '{s}px ' + DISPLAY);   // the longer Spanish line shrinks to stay on the sign
+  g.shadowColor = '#34e7ff'; g.shadowBlur = 24; g.fillStyle = '#c9fbff';
+  g.fillText(tag, w / 2 + 120, h * 0.84);
   drawLogo(g, 30, 120, 330, true);
 }, { text: true });
 
@@ -219,15 +222,16 @@ function drawTV(g, w, h) {
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
   g.fillStyle = '#e0101c'; g.fillRect(0, 22, w, 64);
   g.fillStyle = '#fff'; g.font = '46px ' + DISPLAY; g.textBaseline = 'middle'; g.textAlign = 'left';
-  g.fillText(lang() === 'zh' ? '诈骗新闻 · 直播' : 'SCAM NEWS · LIVE', 24, 55);
+  g.fillText(tx('SCAM NEWS · LIVE', '诈骗新闻 · 直播', 'NOTICIAS DE ESTAFAS · EN VIVO'), 24, 55);
   g.textAlign = 'center'; g.fillStyle = '#ffe135'; g.font = '150px ' + DISPLAY; g.fillText('$7.7B', w / 2, 200);
   g.fillStyle = '#dce8ff'; g.font = 'bold 30px ' + BODY;
-  g.fillText(lang() === 'zh' ? '2025年美国60岁以上人群被骗损失' : 'lost by Americans 60+ in 2025', w / 2, 290);
-  g.fillStyle = 'rgba(220,232,255,.7)'; g.font = '24px ' + BODY; g.fillText(lang() === 'zh' ? '来源：FBI 互联网犯罪报告' : 'Source: FBI Internet Crime Report', w / 2, 330);
+  g.fillText(tx('lost by Americans 60+ in 2025', '2025年美国60岁以上人群被骗损失', 'perdidos por estadounidenses de 60+ en 2025'), w / 2, 290);
+  g.fillStyle = 'rgba(220,232,255,.7)'; g.font = '24px ' + BODY; g.fillText(tx('Source: FBI Internet Crime Report', '来源：FBI 互联网犯罪报告', 'Fuente: Informe de Delitos en Internet del FBI'), w / 2, 330);
   g.fillStyle = '#ffe135'; g.fillRect(0, h - 72, w, 72);
   g.fillStyle = '#17141c'; g.font = '34px ' + DISPLAY; g.textAlign = 'left';
-  const msg = lang() === 'zh' ? '突发：“黄警官”要求用购物卡交罚款 · 绝不透露验证码 · 先挂断，再用官方号码回拨 · 谁都可能上当 · '
-                              : 'BREAKING: “Officer Whang” demands gift cards · Never share a one-time code · Hang up and call back on a number you trust · Anyone can be fooled · ';
+  const msg = tx('BREAKING: “Officer Whang” demands gift cards · Never share a one-time code · Hang up and call back on a number you trust · Anyone can be fooled · ',
+                 '突发：“黄警官”要求用购物卡交罚款 · 绝不透露验证码 · 先挂断，再用官方号码回拨 · 谁都可能上当 · ',
+                 'ÚLTIMA HORA: el “Agente Whang” exige tarjetas regalo · Nunca compartas un código de un solo uso · Cuelga y vuelve a llamar a un número de confianza · A cualquiera lo pueden engañar · ');
   const mw = g.measureText(msg).width;
   const x = -(tickerX % mw);
   g.fillText(msg, x, h - 36); g.fillText(msg, x + mw, h - 36);
@@ -238,24 +242,24 @@ function drawTV(g, w, h) {
 const rulebookTex = canvasTex(512, 128, function (g, w, h) {
   g.fillStyle = '#ffe135'; g.fillRect(0, 0, w, h);
   g.fillStyle = '#17141c'; g.fillRect(0, 10, w, 6); g.fillRect(0, h - 16, w, 6);
-  g.textAlign = 'center'; g.textBaseline = 'middle'; fitText(g, lang() === 'zh' ? '游戏规则' : 'RULES OF PLAY', w - 40, 64, '{s}px ' + DISPLAY);
-  g.fillText(lang() === 'zh' ? '游戏规则' : 'RULES OF PLAY', w / 2, h / 2 + 2);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; fitText(g, tx('RULES OF PLAY', '游戏规则', 'REGLAS DEL JUEGO'), w - 40, 64, '{s}px ' + DISPLAY);
+  g.fillText(tx('RULES OF PLAY', '游戏规则', 'REGLAS DEL JUEGO'), w / 2, h / 2 + 2);
 }, { text: true });
 
 const notebookTex = canvasTex(512, 380, function (g, w, h) {
   g.fillStyle = '#c9a46a'; g.fillRect(0, 0, w, h); noise(g, w, h, 0.12, 6000);
   g.fillStyle = '#8b6a3a'; g.fillRect(0, 0, 38, h);
   g.fillStyle = '#2a1a0a'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  fitText(g, lang() === 'zh' ? '设计笔记' : "DESIGNER'S NOTES", w - 90, 54, '{s}px ' + DISPLAY);
-  g.fillText(lang() === 'zh' ? '设计笔记' : "DESIGNER'S NOTES", w / 2 + 18, h / 2 - 20);
-  g.font = '26px ' + BODY; g.fillText(lang() === 'zh' ? '学习设计 · 无障碍 · 理论' : 'learning design · access · theory', w / 2 + 18, h / 2 + 40);
+  fitText(g, tx("DESIGNER'S NOTES", '设计笔记', 'NOTAS DE DISEÑO'), w - 90, 54, '{s}px ' + DISPLAY);
+  g.fillText(tx("DESIGNER'S NOTES", '设计笔记', 'NOTAS DE DISEÑO'), w / 2 + 18, h / 2 - 20);
+  g.font = '26px ' + BODY; g.fillText(tx('learning design · access · theory', '学习设计 · 无障碍 · 理论', 'diseño del aprendizaje · accesibilidad · teoría'), w / 2 + 18, h / 2 + 40);
 }, { text: true });
 
 const plateTex = canvasTex(1024, 160, function (g, w, h) {
   g.fillStyle = '#120a1e'; roundRect(g, 0, 0, w, h, 30); g.fill();
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#34e7ff'; g.shadowBlur = 22; g.fillStyle = '#d9fdff';
-  fitText(g, lang() === 'zh' ? '10种骗术' : 'THE 10 TRICKS', w - 60, 96, '{s}px ' + DISPLAY);
-  g.fillText(lang() === 'zh' ? '10种骗术' : 'THE 10 TRICKS', w / 2, h / 2 + 4);
+  fitText(g, tx('THE 10 TRICKS', '10种骗术', 'LOS 10 TRUCOS'), w - 60, 96, '{s}px ' + DISPLAY);
+  g.fillText(tx('THE 10 TRICKS', '10种骗术', 'LOS 10 TRUCOS'), w / 2, h / 2 + 4);
 }, { text: true });
 
 const shieldTex = canvasTex(256, 256, function (g, w, h) {
@@ -471,15 +475,15 @@ const boxTex = canvasTex(512, 512, function (g, w, h) {
   g.fillStyle = '#263248'; g.fillRect(0, 0, w, h);
   g.strokeStyle = 'rgba(245,239,230,.35)'; g.lineWidth = 4; g.setLineDash([14, 10]); g.strokeRect(26, 26, w - 52, h - 52); g.setLineDash([]);
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#f5efe6'; fitText(g, 'Scamboo!', w - 80, 110, '800 {s}px ' + DISPLAY); g.fillText('Scamboo!', w / 2, 200);
-  g.fillStyle = 'rgba(245,239,230,.8)'; fitText(g, lang() === 'zh' ? '像骗子一样思考，学会保护自己' : 'Think like a scammer. Learn to defend.', w - 90, 28, '{s}px ' + BODY);
-  g.fillText(lang() === 'zh' ? '像骗子一样思考，学会保护自己' : 'Think like a scammer. Learn to defend.', w / 2, 268);
+  g.fillStyle = 'rgba(245,239,230,.8)'; fitText(g, tx('Think like a scammer. Learn to defend.', '像骗子一样思考，学会保护自己', 'Piensa como un estafador. Aprende a defenderte.'), w - 90, 28, '{s}px ' + BODY);
+  g.fillText(tx('Think like a scammer. Learn to defend.', '像骗子一样思考，学会保护自己', 'Piensa como un estafador. Aprende a defenderte.'), w / 2, 268);
   ['#D9722E', '#3F6FB0', '#8C5A3A', '#C0392B', '#2E8B85', '#D9779A', '#4E9A55', '#6E4BA0', '#8E2F45', '#E0B341'].forEach(function (c, i) {
     const x = 76 + (i % 5) * 90, y = 340 + Math.floor(i / 5) * 62; g.fillStyle = c; g.beginPath(); g.arc(x, y, 24, 0, 7); g.fill();
     g.strokeStyle = 'rgba(245,239,230,.9)'; g.lineWidth = 5; g.setLineDash([6, 7]); g.beginPath(); g.arc(x, y, 20, 0, 7); g.stroke(); g.setLineDash([]);
   });
   g.fillStyle = '#e0b341'; roundRect(g, 106, 440, w - 212, 44, 22); g.fill();
-  g.fillStyle = '#263248'; fitText(g, lang() === 'zh' ? '桌游 · 在家打印' : 'BOARD GAME · PRINT & PLAY', w - 240, 24, 'bold {s}px ' + BODY);
-  g.fillText(lang() === 'zh' ? '桌游 · 在家打印' : 'BOARD GAME · PRINT & PLAY', w / 2, 463);
+  g.fillStyle = '#263248'; fitText(g, tx('BOARD GAME · PRINT & PLAY', '桌游 · 在家打印', 'JUEGO DE MESA · IMPRIME Y JUEGA'), w - 240, 24, 'bold {s}px ' + BODY);
+  g.fillText(tx('BOARD GAME · PRINT & PLAY', '桌游 · 在家打印', 'JUEGO DE MESA · IMPRIME Y JUEGA'), w / 2, 463);
 }, { text: true });
 const boxSide = mat(0x263248, { roughness: 0.5 });
 const gameBox = box(0.44, 0.1, 0.44, [boxSide, boxSide, new THREE.MeshStandardMaterial({ map: boxTex, roughness: 0.55, emissive: 0xffffff, emissiveMap: boxTex, emissiveIntensity: 0.18 }), boxSide, boxSide, boxSide], 0.01);
@@ -491,7 +495,7 @@ const sheetTex = {};
 });
 const printSign = canvasTex(1024, 220, function (g, w, h) {
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '120px ' + DISPLAY; g.shadowColor = '#ffcf3a'; g.shadowBlur = 30; g.lineWidth = 8; g.strokeStyle = '#ffcf3a';
-  const s = lang() === 'zh' ? '打印 · 回家玩' : 'PRINT & PLAY'; fitText(g, s, w - 60, 120, '{s}px ' + DISPLAY); g.strokeText(s, w / 2, h / 2); g.shadowBlur = 10; g.fillStyle = '#fff5cc'; g.fillText(s, w / 2, h / 2);
+  const s = tx('PRINT & PLAY', '打印 · 回家玩', 'IMPRIME Y JUEGA'); fitText(g, s, w - 60, 120, '{s}px ' + DISPLAY); g.strokeText(s, w / 2, h / 2); g.shadowBlur = 10; g.fillStyle = '#fff5cc'; g.fillText(s, w / 2, h / 2);
 }, { text: true });
 const pSign = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 0.27), new THREE.MeshBasicMaterial({ map: printSign, transparent: true, toneMapped: false, color: new THREE.Color(1.4, 1.4, 1.4) }));
 pSign.position.set(-0.36, 2.15, 0); pSign.rotation.y = Math.PI / 2; printStand.add(pSign);

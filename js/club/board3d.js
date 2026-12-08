@@ -84,7 +84,7 @@
     var NPC_COLORS = { 'yahooze': '#f2c14e', 'scamboo': '#f0874f', 'sagi-sushi': '#4cc3b8', 'officer-whang': '#7aa7ec', 'confidence-man': '#e07a6a', 'perfect-lover-alex': '#ef8fb0' };
     CHH = SB.club3d.CHIP_H(CR);
     function zh() { return H.lang() === 'zh'; }
-    function T(en, zhs) { return zh() ? zhs : en; }
+    function T(en, zhs, es) { return H.lang() === 'es' && es != null ? es : zh() ? zhs : en; }
 
     /* ---------------- outlines: card wells (rounded rectangle + finger notch) and chip wells (circle + lobe) ---------------- */
     function arc(cx, cy, r, a0, a1, n, out) { for (var i = 0; i <= n; i++) { var a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; out.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return out; }
@@ -240,10 +240,10 @@
       return H.canvasTex(704, 504, function (g, w, h) {   // 88 × 63 mm at 8 px/mm
         var v = D.victim[id];
         fill(g, '#e6cb88', 0, 0, w, h, 26); fill(g, '#f0d9a0', 4, 4, w - 8, h - 8, 22); grain(g, w, h);
-        var kw = pill(g, T('VICTIM', '受害者'), 24, 22, 34, CREAM, INK, 16);
+        var kw = pill(g, T('VICTIM', '受害者', 'VÍCTIMA'), 24, 22, 34, CREAM, INK, 16);
         g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle'; H.fitText(g, L(v.name), w - kw - 150, 44, '800 {s}px ' + H.DISPLAY); g.fillText(L(v.name), 24 + kw + 16, 40);
         g.fillStyle = NAVY; g.beginPath(); g.arc(w - 58, 50, 36, 0, Math.PI * 2); g.fill();
-        g.fillStyle = CREAM; g.textAlign = 'center'; g.font = '800 34px ' + H.DISPLAY; g.fillText(String(v.score), w - 58, 44); g.font = 'bold 12px ' + H.BODY; g.fillText(T('PTS', '分'), w - 58, 70);
+        g.fillStyle = CREAM; g.textAlign = 'center'; g.font = '800 34px ' + H.DISPLAY; g.fillText(String(v.score), w - 58, 44); g.font = 'bold 12px ' + H.BODY; g.fillText(T('PTS', '分', 'PTS'), w - 58, 70);
         fill(g, '#e8c97e', 24, 92, 196, 180, 22); art(g, 'v:' + id, 32, 98, 180, 168);
         var x = 244, mw = w - x - 24;
         g.fillStyle = '#5a4416'; g.textAlign = 'left'; g.textBaseline = 'top'; g.font = 'italic 21px ' + H.BODY;
@@ -251,12 +251,12 @@
         var ty = 100 + Math.min(2, q.length) * 26 + 10;
         pill(g, L(v.trait), x, ty, 34, CREAM, INK, 18);
         g.fillStyle = INK; g.textBaseline = 'top'; g.font = '20px ' + H.BODY; wrap(g, L(v.desc), mw).slice(0, 3).forEach(function (ln, i) { g.fillText(ln, x, ty + 46 + i * 25); });
-        caps(g, T('VULNERABLE TO', '容易被这些骗到'), 24, 296, 15, '#6e5418');
+        caps(g, T('VULNERABLE TO', '容易被这些骗到', 'VULNERABLE A'), 24, 296, 15, '#6e5418');
         chipRow(g, Object.keys(v.needs).map(function (t) { return [t, v.needs[t]]; }), w / 2, 314, 62, 17, INK, w - 48);
         fill(g, CREAM, 24, h - 64, w - 48, 44, 16);
         g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = 'bold 17px ' + H.BODY;
-        var lead = T('Say: ', '说：'), sw = g.measureText(lead).width; g.fillText(lead, 40, h - 42);
-        var say = T('“I’m going to scam ____ using ____ because this victim ____.”', '“我要用 ____ 骗 ____，因为这位受害者 ____。”');
+        var lead = T('Say: ', '说：', 'Di: '), sw = g.measureText(lead).width; g.fillText(lead, 40, h - 42);
+        var say = T('“I’m going to scam ____ using ____ because this victim ____.”', '“我要用 ____ 骗 ____，因为这位受害者 ____。”', '“Voy a estafar a ____ con ____ porque esta víctima ____.”');
         H.fitText(g, say, w - 90 - sw, 17, '{s}px ' + H.BODY); g.fillText(say, 40 + sw, h - 42);
       }, { text: true });
     }
@@ -264,7 +264,7 @@
       return H.canvasTex(456, 712, function (g, w, h) {   // 57 × 89 mm at 8 px/mm
         var d = D.defense[id];
         fill(g, '#7fa592', 0, 0, w, h, 24); fill(g, '#8fb3a0', 4, 4, w - 8, h - 8, 20); grain(g, w, h);
-        pill(g, T('DEFENSE', '防御'), 22, 20, 30, CREAM, INK, 14);
+        pill(g, T('DEFENSE', '防御', 'DEFENSA'), 22, 20, 30, CREAM, INK, 14);
         g.save(); g.translate(w - 44, 36); g.fillStyle = NAVY; g.fill(new Path2D('M0 -16 L13 -11 L13 0 C13 9 7 15 0 18 C-7 15 -13 9 -13 0 L-13 -11 Z'));
         g.strokeStyle = CREAM; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(-6, 1); g.lineTo(-1, 6); g.lineTo(7, -4); g.stroke(); g.restore();
         g.fillStyle = INK; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 34px ' + H.DISPLAY;
@@ -274,18 +274,18 @@
         pill(g, L(d.tip), w / 2, 352, 34, CREAM, INK, 17, true);
         g.fillStyle = INK; g.font = '19px ' + H.BODY; g.textAlign = 'center'; g.textBaseline = 'top';
         wrap(g, L(d.desc), w - 60).slice(0, 3).forEach(function (ln, i) { g.fillText(ln, w / 2, 402 + i * 24); });
-        caps(g, T('PROTECTS AGAINST', '防住'), w / 2, 494, 13, '#1f3a2e', 'center');
+        caps(g, T('PROTECTS AGAINST', '防住', 'PROTEGE CONTRA'), w / 2, 494, 13, '#1f3a2e', 'center');
         chipRow(g, [[d.counters, 1]], w / 2, 510, 70, 17, INK, w - 44);
         fill(g, CREAM, 22, h - 82, w - 44, 60, 16);
         g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = 'bold 15px ' + H.BODY;
-        wrap(g, T('Say: “I am going to ____ to protect against ____.”', '说：“我要 ____ 来防住 ____。”'), w - 76).slice(0, 2).forEach(function (ln, i) { g.fillText(ln, 38, h - 62 + i * 21); });
+        wrap(g, T('Say: “I am going to ____ to protect against ____.”', '说：“我要 ____ 来防住 ____。”', 'Di: “Voy a ____ para protegerme de ____.”'), w - 76).slice(0, 2).forEach(function (ln, i) { g.fillText(ln, 38, h - 62 + i * 21); });
       }, { text: true });
     }
     function scammerFront(id) {
       return H.canvasTex(560, 560, function (g, w, h) {   // 70 × 70 mm at 8 px/mm
         var s = D.scammer[id];
         fill(g, '#1c2638', 0, 0, w, h, 26); fill(g, NAVY, 4, 4, w - 8, h - 8, 22); grain(g, w, h, 0.05);
-        pill(g, T('SCAMMER', '骗子'), 24, 22, 30, CREAM, INK, 14);
+        pill(g, T('SCAMMER', '骗子', 'ESTAFADOR'), 24, 22, 30, CREAM, INK, 14);
         g.fillStyle = 'rgba(245,239,230,.65)'; g.textAlign = 'right'; g.textBaseline = 'middle'; g.font = 'bold 16px ' + H.BODY; g.fillText('No. 0' + (D.SCAMMERS.indexOf(s) + 1), w - 26, 38);
         fill(g, '#33415c', 24, 72, 212, 236, 22); art(g, 's:' + id, 30, 78, 200, 224);
         g.fillStyle = NPC_COLORS[id]; g.fillRect(24, 304, 212, 4);
@@ -294,7 +294,7 @@
         var nl = wrap(g, L(s.name), mw).slice(0, 2); nl.forEach(function (ln, i) { H.fitText(g, ln, mw, 38, '800 {s}px ' + H.DISPLAY); g.fillText(ln, x, 84 + i * 42); });
         g.fillStyle = 'rgba(245,239,230,.82)'; g.font = 'italic 20px ' + H.BODY;
         wrap(g, '“' + L(s.quote) + '”', mw).slice(0, 4).forEach(function (ln, i) { g.fillText(ln, x, 96 + nl.length * 42 + i * 26); });
-        caps(g, T('SIGNATURE TACTICS', '招牌骗术'), 24, 352, 15, 'rgba(245,239,230,.72)');
+        caps(g, T('SIGNATURE TACTICS', '招牌骗术', 'TÁCTICAS PROPIAS'), 24, 352, 15, 'rgba(245,239,230,.72)');
         chipRow(g, s.tactics.map(function (t) { return [t, 1]; }), w / 2, 378, 96, 19, CREAM, w - 48);
       }, { text: true });
     }
@@ -308,9 +308,9 @@
         pill(g, label(), w / 2, h * 0.78, Math.round(Math.min(w, h) * 0.075), labelBg, labelFg, Math.round(Math.min(w, h) * 0.04), true);
       }, { text: true });
     }
-    var victimBack = backFace(704, 504, '#e8c97e', 'victim', function () { return T('VICTIM CARD', '受害者牌'); }, NAVY, CREAM, 0.16, NAVY);
-    var defenseBack = backFace(456, 712, '#8fb3a0', 'defense', function () { return T('DEFENSE CARD', '防御牌'); }, NAVY, CREAM, 0.42, NAVY);
-    var scammerBack = backFace(560, 560, '#2d3a55', 'scammer', function () { return T('SCAMMER CARD', '骗子牌'); }, CREAM, NAVY, 0.46, CREAM);
+    var victimBack = backFace(704, 504, '#e8c97e', 'victim', function () { return T('VICTIM CARD', '受害者牌', 'CARTA DE VÍCTIMA'); }, NAVY, CREAM, 0.16, NAVY);
+    var defenseBack = backFace(456, 712, '#8fb3a0', 'defense', function () { return T('DEFENSE CARD', '防御牌', 'CARTA DE DEFENSA'); }, NAVY, CREAM, 0.42, NAVY);
+    var scammerBack = backFace(560, 560, '#2d3a55', 'scammer', function () { return T('SCAMMER CARD', '骗子牌', 'CARTA DE ESTAFADOR'); }, CREAM, NAVY, 0.46, CREAM);
 
     /* ---------------- meshes ---------------- */
     var edgeM = new THREE.MeshStandardMaterial({ color: 0xbdb5a5, roughness: 0.8 });

@@ -31,11 +31,11 @@
   /* ---------------- settings ---------------- */
   var navLang = (root.navigator && (root.navigator.language || '')) || '';
   var DEFAULTS = {
-    lang: /^zh/i.test(navLang) ? 'zh' : 'en',
+    lang: /^zh/i.test(navLang) ? 'zh' : /^es/i.test(navLang) ? 'es' : 'en',
     textScale: 1, theme: 'system', contrast: 'normal', font: 'atkinson', spacing: 'normal',
     autoRead: false, rate: 0.95, motion: 'system', pace: 'normal', coach: true,
     realLife: 'first', defensePrompt: 'always', sound: false, comfortDone: false,
-    voiceEn: '', voiceZh: '', tableView: '', talk: null
+    voiceEn: '', voiceZh: '', voiceEs: '', tableView: '', talk: null
   };
   var hostTheme = null; // a theme the host page may already have set on <html>
 
@@ -54,7 +54,7 @@
     },
     apply: function (s) {
       var el = root.document.documentElement;
-      el.lang = s.lang === 'zh' ? 'zh-Hans' : 'en';
+      el.lang = s.lang === 'zh' ? 'zh-Hans' : s.lang === 'es' ? 'es' : 'en';
       el.style.setProperty('--scale', String(s.textScale));
       if (s.theme === 'light' || s.theme === 'dark') el.setAttribute('data-theme', s.theme);
       else if (hostTheme) el.setAttribute('data-theme', hostTheme);
@@ -88,14 +88,15 @@
     score: function (v, lang) {
       var n = (v.name || '') + ' ' + (v.voiceURI || ''), l = (v.lang || '').replace('_', '-'), sc = 0;
       if (lang === 'zh') { if (/^zh-(CN|Hans)/i.test(l)) sc += 30; else if (/^zh/i.test(l)) sc += 12; else return -999; if (/(HK|yue|Canton)/i.test(l + n)) sc -= 20; }
+      else if (lang === 'es') { if (/^es-(ES|MX|US|419)/i.test(l)) sc += 30; else if (/^es/i.test(l)) sc += 24; else return -999; }
       else { if (/^en-US/i.test(l)) sc += 30; else if (/^en-(GB|AU|CA|IE|NZ)/i.test(l)) sc += 24; else if (/^en/i.test(l)) sc += 15; else return -999; }
       if (/natural|neural/i.test(n)) sc += 70;
       if (/premium/i.test(n)) sc += 60;
       if (/enhanced|improved/i.test(n)) sc += 48;
       if (/google/i.test(n)) sc += 40;
-      if (/(Aria|Jenny|Guy|Ava|Andrew|Emma|Brian|Michelle|Sonia|Libby|Ryan|Xiaoxiao|Xiaoyi|Yunxi|Yunjian|Xiaochen|Xiaohan)/.test(n)) sc += 12;
-      if (/(Samantha|Allison|Susan|Zoe|Evan|Nathan|Joelle|Noelle|Tingting|Ting-Ting|Meijia|Lili|Yu-shu|Lilian|Shanshan)/i.test(n)) sc += 14;
-      if (/(David|Zira|Mark|Hazel|George|Huihui|Kangkang|Yaoyao)/.test(n) && !/natural/i.test(n)) sc -= 25;
+      if (/(Aria|Jenny|Guy|Ava|Andrew|Emma|Brian|Michelle|Sonia|Libby|Ryan|Xiaoxiao|Xiaoyi|Yunxi|Yunjian|Xiaochen|Xiaohan|Elvira|Alvaro|Dalia|Jorge|Paloma|Ximena)/.test(n)) sc += 12;
+      if (/(Samantha|Allison|Susan|Zoe|Evan|Nathan|Joelle|Noelle|Tingting|Ting-Ting|Meijia|Lili|Yu-shu|Lilian|Shanshan|Monica|Mónica|Paulina|Marisol|Jimena)/i.test(n)) sc += 14;
+      if (/(David|Zira|Mark|Hazel|George|Huihui|Kangkang|Yaoyao|Helena|Laura|Pablo|Raul|Sabina)/.test(n) && !/natural/i.test(n)) sc -= 25;
       if (/espeak|e-speak|mbrola/i.test(n)) sc -= 60;
       if (/(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Princess|Deranged|Hysterical|Grandma|Grandpa|Rocko|Sandy|Shelley|Flo|Eddy|Reed)\b/.test(n)) sc -= 90;
       if (v['default']) sc += 3;
@@ -109,13 +110,13 @@
     voice: function (lang) {
       if (!speech.supported) return null;
       var list = speech.voices(lang), s = SB.app ? SB.app.settings() : DEFAULTS;
-      var want = lang === 'zh' ? s.voiceZh : s.voiceEn;
+      var want = lang === 'zh' ? s.voiceZh : lang === 'es' ? s.voiceEs : s.voiceEn;
       if (want) { var hit = list.filter(function (v) { return v.voiceURI === want || v.name === want; })[0]; if (hit) return hit; }
       return list[0] || null;
     },
     /** Make text easier to say: no symbols, "×2" as words. */
     tidy: function (text, lang) {
-      return String(text).replace(/\s+/g, ' ').replace(/[★☆•·]/g, ', ').replace(/×\s?(\d+)/g, lang === 'zh' ? '$1 个' : 'times $1')
+      return String(text).replace(/\s+/g, ' ').replace(/[★☆•·]/g, ', ').replace(/×\s?(\d+)/g, lang === 'zh' ? '$1 个' : lang === 'es' ? '$1 veces' : 'times $1')
         .replace(/[“”«»]/g, '"').replace(/\s+,/g, ',').replace(/(,\s*){2,}/g, ', ');
     },
     /** Speak text. Long text is split into sentences (some browsers stop after ~15 s). */
@@ -132,7 +133,7 @@
       if (!parts.length) { finish(); return; }
       parts.forEach(function (p, i) {
         var u = new root.SpeechSynthesisUtterance(p);
-        u.lang = v ? v.lang : (lang === 'zh' ? 'zh-CN' : 'en-US');
+        u.lang = v ? v.lang : (lang === 'zh' ? 'zh-CN' : lang === 'es' ? 'es-ES' : 'en-US');
         // natural voices sound best near their own pace; older voices a little slower and warmer
         u.rate = Math.max(0.6, Math.min(1.6, (s.rate || 0.95) * (natural ? 1.0 : 0.94) * (opts.rate || 1)));
         u.pitch = Math.max(0.5, Math.min(1.6, (natural ? 1 : 0.96) * (opts.pitch || 1))); u.volume = 1;

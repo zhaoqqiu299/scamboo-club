@@ -35,7 +35,7 @@ function checkInvariants(s) {
   assert.equal(defs.length, 10);
 }
 
-test('content: 10 tactics, 18 victims, 10 defenses, 6 scammers, all bilingual', () => {
+test('content: 10 tactics, 18 victims, 10 defenses, 6 scammers, all in English, Chinese and Spanish', () => {
   assert.equal(D.TACTICS.length, 10);
   assert.equal(D.VICTIMS.length, 18);
   assert.equal(D.DEFENSES.length, 10);
@@ -47,7 +47,7 @@ test('content: 10 tactics, 18 victims, 10 defenses, 6 scammers, all bilingual', 
     assert.equal(D.DEFENSES.filter((d) => d.counters === t).length, 1, t);
     assert.equal(D.defenseFor(t).id, D.tactic[t].defense, 'tactic.defense matches card for ' + t);
   });
-  const textFields = (o, keys) => keys.forEach((k) => { assert.ok(o[k].en, o.id + '.' + k + '.en'); assert.ok(o[k].zh, o.id + '.' + k + '.zh'); });
+  const textFields = (o, keys) => keys.forEach((k) => { assert.ok(o[k].en, o.id + '.' + k + '.en'); assert.ok(o[k].zh, o.id + '.' + k + '.zh'); assert.ok(o[k].es, o.id + '.' + k + '.es'); });
   D.VICTIMS.forEach((v) => { textFields(v, ['name', 'quote', 'trait', 'desc', 'because', 'real']); Object.keys(v.needs).forEach((t) => assert.ok(D.tactic[t], t)); });
   D.TACTICS.forEach((t) => textFields(t, ['name', 'short', 'example', 'todo']));
   D.DEFENSES.forEach((d) => textFields(d, ['name', 'tip', 'desc']));

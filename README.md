@@ -3,7 +3,7 @@
 An explorable 3D neon club for the **Scamboo!** anti-scam card game. Visitors look around the room, where every
 glowing object explains one idea of the game, meet six scammer characters who wander and talk, sit down at the table
 and play Scamboo! with them right there in 3D, and can download the free Print & Play kit to play the real board game
-at home. English and 简体中文.
+at home. English, 简体中文 and Español (pick one on the welcome screen or at the top right).
 
 - **The club (Three.js):** every object is modelled in code and every texture is drawn on a canvas. Hover glow,
   labels, camera moves, a ringing scam phone, a lounge loop made with the Web Audio API (starts only after “Enter the club”).
@@ -15,12 +15,12 @@ at home. English and 简体中文.
   view and renders: a charcoal board in six tiles on a blue chamfered frame, recessed wells with finger notches, raised
   outlines, labels and braille (Victim 1–5; Defense Discard, the ten chip wells A–Z, Victim Pile, Defense Deck), and the
   3D-printed chips built from their own outlines (`js/club/chipdata.js`, made by `tools/chips.py`): notched edges and
-  raised ring, icon, braille and name. Cards are their printed sizes and layouts in both languages, and every player has
+  raised ring, icon, braille and name. Cards are their printed sizes and layouts in every language, and every player has
   a tray in the same style. Chips fly to whoever takes them and victim cards slide to whoever
   scams them. You play against the regulars (18 victims, 10 tricks, 10 defenses, 10-chip limit; first to 6 or 10).
   Three short steps before the first turn, a hint for the next move, and real buttons over every chip and card.
-- **Video guide:** how to play the *board game*, following its working rules document (about 3 minutes, English and
-  Chinese). It opens with the idea in two shots: the chips you collect match a victim's weak spots one to one, and
+- **Video guide:** how to play the *board game*, following its working rules document (about 3 minutes; English,
+  Chinese and Spanish). It opens with the idea in two shots: the chips you collect match a victim's weak spots one to one, and
   one tactic on a rival's Defense Card blocks the scam. Then the cards and chips, set-up, the five actions (each on an
   empty Player Mat), a scam told as a story, defending, pushing through, a blocked scam, draw two keep one, the
   10-chip limit, empty piles and how to win. It is acted out with the real parts: the 3D-printed board, mats and
@@ -30,7 +30,7 @@ at home. English and 简体中文.
   `tools/video/voice.py` make it (see `tools/video/README.md`). The club's own table plays a shorter version of the
   rules for learning the tricks; the rulebook in the room says so and lists the board game's full rules.
 - **Print & Play:** a stand in the room, a button that is always on screen and the end of every game lead to the
-  free kit (`assets/print/scamboo-print-and-play.pdf`, 24 pages): the Rules of Play in English and Chinese (`tools/kit-rules.js`, with the pictures from the rules document in `tools/rules-art/`), the Board Mat (one
+  free kit (`assets/print/scamboo-print-and-play.pdf`, 27 pages): the Rules of Play in English, Chinese and Spanish (`tools/kit-rules.js`, with the pictures from the rules document in `tools/rules-art/`), the Board Mat (one
   large page or three tiles), Victim, Defense and Scammer Cards (the card faces in the new layout with the 3D-printed
   chips, `tools/cards.py` and `tools/kit-cards.py`), and 50 paper chips, 5 of each tactic, with the 3D-printed chips'
   artwork (`tools/kit-chips.js`).
@@ -92,7 +92,7 @@ js/club/content.js      what the regulars say, the scam call script
 js/game/table.js        the HUD over the 3D table, the list view, and the dialogs
 js/app.js               controller: club flow, game loop, bots, pass-and-play
 js/core/                cards, rules engine, bots (pure logic, tested in Node)
-js/i18n.js, js/i18n-club.js, js/i18n-v3.js, js/notes.js   text in English and Chinese
+js/i18n.js, js/i18n-club.js, js/i18n-v3.js, js/notes.js   text in English, Chinese and Spanish (SB.i18n.pick(en, zh, es) for words drawn in 3D)
 js/sound.js             Web Audio music and sounds
 js/vendor/              Preact, htm, Three.js r160 (+ the add-ons used)
 assets/img, assets/fonts, assets/print (the Print & Play PDF)
@@ -112,10 +112,12 @@ npm run build:artifact
 
 Vercel needs no settings: `vercel.json` copies the site into `public/` and serves it.
 
-The tests check every rule, simulate 300 complete bot games, and check that each regular keeps their own Scammer Card.
+The tests check every rule, simulate 300 complete bot games, check that each regular keeps their own Scammer Card, and
+check that every text exists in Chinese and Spanish with the same placeholders.
 During development the HTML interface was audited with axe-core (WCAG 2.2 AA) on every screen (welcome, video guide,
 room, all eleven sections, a victim close-up, a regular, settings, the intro, the 3D table, the defense dialog, game
-over and the simple version) in 3 setups (desktop; phone in Chinese at 200% with high contrast; tablet at 150%), and a
+over and the simple version) in 3 setups (desktop; phone in Chinese at 200% with high contrast; tablet at 150%), and again in Spanish (desktop,
+phone, phone at 200% with OpenDyslexic and wide spacing, tablet at 150% with high contrast), and a
 whole game was played to the end on the 3D table: no violations, no script errors.
 
 ## Credits

@@ -23,7 +23,7 @@
   function banner(g, w, label, k) {
     var x = -w + w * easeOut(k * 2);
     g.fillStyle = '#e0101c'; g.fillRect(x, 18, w, 44);
-    g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = '30px ' + DISPLAY; g.fillText(label, x + 20, 41);
+    g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle'; fit(g, label, w - 60, 30, '{s}px ' + DISPLAY); g.fillText(label, x + 20, 41);   // longer labels (Spanish) shrink to fit
   }
   function center(g, text, x, y, maxW, size, color, font) { g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; fit(g, text, maxW, size, (font || DISPLAY) === DISPLAY ? '{s}px ' + DISPLAY : 'bold {s}px ' + BODY); g.fillText(text, x, y); }
   function wrap(g, text, x, y, maxW, lh, color, size) {
@@ -46,8 +46,12 @@
     } },
     { key: 'tv.s2', draw: function (g, w, h, s) {
       bg(g, w, h, '#0c1a3a', '#06122a'); banner(g, w, t('tv.special'), 1);
-      var v = (7.7 * easeOut(s * 1.6)).toFixed(1);
-      center(g, '$' + v + 'B', w / 2, h / 2 - 30, w * 0.9, 150, '#ffe135');
+      var k = easeOut(s * 1.6);
+      if (SB.i18n.lang() === 'es') {
+        // "$7.7B" does not read as Spanish ("billón" means a million million): count up to 7700 "millones de dólares"
+        center(g, String(Math.round(7700 * k)), w / 2, h / 2 - 50, w * 0.9, 130, '#ffe135');
+        center(g, 'millones de dólares', w / 2, h / 2 + 32, w * 0.86, 40, '#ffe135');
+      } else center(g, '$' + (7.7 * k).toFixed(1) + 'B', w / 2, h / 2 - 30, w * 0.9, 150, '#ffe135');
       center(g, t('tv.t2'), w / 2, h / 2 + 70, w * 0.86, 28, '#dce8ff', BODY);
       g.globalAlpha = clamp(s * 3 - 1); center(g, t('tv.src2'), w / 2, h / 2 + 112, w * 0.8, 20, 'rgba(220,232,255,.75)', BODY); g.globalAlpha = 1;
     } },

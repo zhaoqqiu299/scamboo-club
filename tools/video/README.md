@@ -9,16 +9,17 @@ The onboarding video teaches the tabletop game from its working rules document, 
    `tools/cards.py`; the same faces go on the kit's card PDFs with `tools/kit-cards.py`), `chips/` (the 3D chips rendered top-down from `js/club/chip3d.js`,
    one PNG per tactic id), `board/board-top-view.png` and `renders/` (`01_A2_assembled.png`, `06_chips_all_ten.png`,
    `07_chip_macro_braille_notches.png`) from the 3D-printed set.
-2. Fonts (`FONTS`): the `.ttf` files listed in step 3 below; Chinese uses WenQuanYi Zen Hei.
+2. Fonts (`FONTS`): the `.ttf` files listed in step 3 below (Spanish uses the same ones); Chinese uses WenQuanYi Zen Hei.
 3. The voice-over (optional, recommended): `voice.py` reads each line with Kokoro-82M (Apache-2.0; English voice
-   `af_heart`, Chinese voice `zf_001` from `Kokoro-82M-v1.1-zh`). Kokoro needs Python 3.10–3.12:
+   `af_heart`, Chinese voice `zf_001` from `Kokoro-82M-v1.1-zh`, Spanish voice `ef_dora` with Latin American
+   pronunciation from espeak-ng `es-419`; the voice says “Scambú” so the name sounds as in English). Kokoro needs Python 3.10–3.12:
    `uv venv -p python3.12 venv12 && . venv12/bin/activate && uv pip install torch kokoro "misaki[en,zh]" soundfile`.
    The models download from huggingface.co (in a cloud session, allow huggingface.co, cdn-lfs.huggingface.co,
    cdn-lfs.hf.co, cdn-lfs-us-1.hf.co and us.aws.cdn.hf.co, and set `HF_HUB_DISABLE_XET=1`).
    - `LINES=lines-en.json ASSETS=… FONTS=… python3 tools/video/tabletop.py en` writes the lines and the length, then stops.
    - `python tools/video/voice.py en lines-en.json voice/` writes `voice/en/NN.wav` and `voice/en/manifest.json`.
-   Do the same for `zh`. Every line is a scene's caption (or its `say=` text); when you change a caption, record again.
-4. `ASSETS=… FONTS=… VOICE=voice python3 tools/video/tabletop.py en` (and `zh`), with the Python that has Pillow and
+   Do the same for `zh` and `es`. Every line is a scene's caption (or its `say=` text); when you change a caption, record again.
+4. `ASSETS=… FONTS=… VOICE=voice python3 tools/video/tabletop.py en` (and `zh`, `es`), with the Python that has Pillow and
    NumPy: each scene lasts at least as long as its line plus a short breath, the music dips under the voice and never
    stops, and you get two 1080p MP4s in `out/<lang>/`: `scamboo-onboarding-<lang>.mp4` (voice-over and music, the
    site's default) and `scamboo-onboarding-<lang>-music.mp4` (music only), plus a poster, `.vtt`/`.srt` captions

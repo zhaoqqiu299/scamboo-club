@@ -391,7 +391,7 @@
     'log.pass.you': 'You did not block.', 'log.mismatch.you': 'Your card could not block it.', 'log.passed.you': 'You could not do anything and passed.',
     'log.collected.you': 'You took {list}.', 'log.returned.you': 'You put back {list}.',
     'first.q.you': 'When did you last get a scam message, call or email?', 'first.goes.you': 'You go first!',
-    'home.pill1': 'First to 10 points wins', 'home.pill2': '2–5 players, or you vs. the computer', 'home.pill3': 'English · 中文',
+    'home.pill1': 'First to 10 points wins', 'home.pill2': '2–5 players, or you vs. the computer', 'home.pill3': 'English · 中文 · Español',
     'home.sticker': 'DON’T GET SCAMMED', 'home.howTitle': 'How it works',
     'home.stepA': 'Read.', 'home.stepAb': 'Study a victim’s weak spot.', 'home.stepB': 'Collect.', 'home.stepBb': 'Work out which tricks would work and collect them.',
     'home.stepC': 'Strike.', 'home.stepCb': 'Pitch your scam out loud and hope nobody defends.', 'home.whoTitle': 'Play your way',
@@ -411,7 +411,7 @@
     'log.pass.you': '你没有阻止。', 'log.mismatch.you': '你的卡挡不住。', 'log.passed.you': '你无事可做，跳过了。',
     'log.collected.you': '你拿了{list}。', 'log.returned.you': '你放回了{list}。',
     'first.q.you': '你最近一次收到诈骗短信、电话或邮件是什么时候？', 'first.goes.you': '你先开始！',
-    'home.pill1': '先到10分获胜', 'home.pill2': '2–5名玩家，或人机对战', 'home.pill3': 'English · 中文',
+    'home.pill1': '先到10分获胜', 'home.pill2': '2–5名玩家，或人机对战', 'home.pill3': 'English · 中文 · Español',
     'home.sticker': '别被骗了', 'home.howTitle': '怎么玩',
     'home.stepA': '看：', 'home.stepAb': '研究受害者的弱点。', 'home.stepB': '收集：', 'home.stepBb': '想清楚哪些骗术管用，并把它们收集起来。',
     'home.stepC': '出手：', 'home.stepCb': '大声说出你的骗局，希望没人能挡住。', 'home.whoTitle': '按你的方式玩',
@@ -424,7 +424,215 @@
     'setup.defaultName': '你'
   });
 
-  var dict = { en: en, zh: zh };
+  // Spanish (español): the same keys as English; anything not yet translated falls back to English.
+  var es = {};
+  Object.assign(es, {
+    'app.name': 'Scamboo!',
+    'app.tagline1': 'Piensa como un estafador.',
+    'app.tagline2': 'Aprende a defenderte.',
+    'app.skip': 'Saltar al contenido principal',
+
+    'nav.home': 'Inicio', 'nav.guide': 'Guía de tácticas', 'nav.rules': 'Cómo se juega', 'nav.comfort': 'Lectura y pantalla',
+    'nav.about': 'Notas de diseño', 'nav.educators': 'Para educadores', 'nav.menu': 'Menú', 'nav.close': 'Cerrar',
+    'nav.back': 'Atrás', 'nav.next': 'Siguiente', 'nav.continue': 'Continuar', 'nav.done': 'Listo', 'nav.start': 'Empezar',
+    'lang.switch': 'Idioma', 'lang.en': 'English', 'lang.zh': '中文', 'lang.es': 'Español',
+
+    'home.lead': 'Un juego de cartas sobre los trucos que usan los estafadores y sobre cómo pararlos.',
+    'home.body': 'Juegas como estafador. Lee el punto débil de cada víctima, recoge los trucos adecuados y cuenta tu estafa en voz alta. Los demás jugadores intentan bloquearte con defensas de la vida real. Al jugar como estafador, aprendes a reconocer los trucos cuando los usan contigo.',
+    'home.play': 'Jugar', 'home.how': 'Cómo se juega', 'home.guide': 'Guía de tácticas de estafa', 'home.comfort': 'Lectura y pantalla', 'home.educators': 'Para educadores y revisores',
+    'home.modes': 'Juega solo contra amables jugadores de la computadora, o pasa un mismo dispositivo entre 2 y 5 personas.',
+    'home.factTitle': 'Por qué es importante',
+    'home.fact1': 'Las personas de 60 años o más denunciaron al FBI pérdidas de 7700 millones de dólares en 2025.',
+    'home.fact1src': 'Centro de Denuncias de Delitos en Internet del FBI (IC3), Internet Crime Report 2025',
+    'home.fact2': 'Las personas de 60 años o más dijeron a la FTC que perdieron más de 3000 millones de dólares por fraudes en 2025. Y la mayoría de los fraudes nunca se denuncian.',
+    'home.fact2src': 'Comisión Federal de Comercio (FTC), Protecting Older Consumers 2025–2026',
+    'home.resume': 'Continuar tu partida',
+
+    'comfort.title': 'Ajústalo a tu gusto',
+    'comfort.lead': 'Elige lo que te ayude. La página cambia al momento, así puedes ver la diferencia. Puedes cambiarlo cuando quieras con el botón “Aa”.',
+    'comfort.bigger': 'Texto más grande', 'comfort.biggerDesc': 'Hace más grandes todas las palabras.',
+    'comfort.contrast': 'Alto contraste', 'comfort.contrastDesc': 'Blanco y negro, con bordes bien marcados.',
+    'comfort.reading': 'Lectura más fácil', 'comfort.readingDesc': 'Una letra más clara, con más espacio entre letras y entre líneas.',
+    'comfort.voice': 'Léemelo en voz alta', 'comfort.voiceDesc': 'El juego dice en voz alta lo que pasa. También puedes pulsar cualquier botón de altavoz.',
+    'comfort.relaxed': 'Ritmo tranquilo', 'comfort.relaxedDesc': 'Los jugadores de la computadora esperan hasta que pulses Continuar.',
+    'comfort.preview': 'Vista previa', 'comfort.sample': 'Voy a estafar a Lagarto Solitario con Halagos e Identidad falsa, porque esta víctima necesita con desesperación amor y atención.',
+    'comfort.more': 'Más opciones', 'comfort.go': 'Así está bien',
+
+    'set.title': 'Lectura y pantalla', 'set.text': 'Tamaño del texto', 'set.theme': 'Colores', 'set.themeSystem': 'Igual que mi dispositivo', 'set.themeLight': 'Claro', 'set.themeDark': 'Oscuro',
+    'set.contrast': 'Alto contraste', 'set.font': 'Tipo de letra', 'set.fontAtkinson': 'Atkinson Hyperlegible (clara, para baja visión)', 'set.fontLexend': 'Lexend (lectura fácil)', 'set.fontDyslexic': 'OpenDyslexic', 'set.fontSystem': 'La letra de mi dispositivo',
+    'set.spacing': 'Más espacio entre letras, palabras y líneas', 'set.voice': 'Leer en voz alta lo que pasa en el juego', 'set.rate': 'Velocidad de la voz', 'set.rateSlow': 'Lenta', 'set.rateNormal': 'Normal',
+    'set.noVoice': 'Este navegador no puede leer en voz alta. El lector de pantalla de tu dispositivo sigue funcionando.',
+    'set.motion': 'Reducir el movimiento', 'set.pace': 'Jugadores de la computadora', 'set.paceStep': 'Esperarme (pulsar Continuar)', 'set.paceSlow': 'Lento', 'set.paceNormal': 'Normal', 'set.paceFast': 'Rápido',
+    'set.coach': 'Mostrar consejos útiles durante el juego', 'set.realLife': 'Explicaciones “En la vida real”', 'set.realFirst': 'La primera vez que aparece cada truco', 'set.realAlways': 'Siempre', 'set.realOff': 'Nunca',
+    'set.defensePrompt': 'Cuando otros intentan una estafa', 'set.defAlways': 'Pedirme siempre que mire mi carta de defensa', 'set.defCan': 'Pedírmelo solo cuando mi carta pueda bloquearla',
+    'set.sound': 'Efectos de sonido', 'set.on': 'Activado', 'set.off': 'Desactivado', 'set.reset': 'Volver a los ajustes normales',
+
+    'setup.title': 'Prepara la partida', 'setup.players': 'Jugadores', 'setup.playersHelp': 'De 2 a 5 jugadores. La computadora juega en los puestos que no tengan una persona.',
+    'setup.you': 'Tú', 'setup.person': 'Persona', 'setup.computer': 'Computadora', 'setup.name': 'Nombre', 'setup.level': 'Nivel de la computadora',
+    'setup.easy': 'Amable', 'setup.normal': 'Normal', 'setup.clever': 'Astuta', 'setup.add': 'Añadir un jugador', 'setup.remove': 'Quitar a {name}',
+    'setup.seat': 'Jugador {n}', 'setup.length': 'Duración de la partida', 'setup.short': 'Partida corta: gana quien llegue primero a 6 puntos (unos 10 minutos)', 'setup.full': 'Partida completa: gana quien llegue primero a 10 puntos (unos 20 minutos)',
+    'setup.check': 'Medir lo que aprendo', 'setup.checkHelp': 'Un cuestionario “Radar antiestafas” de 3 minutos antes y después del juego, para que veas la diferencia.',
+    'setup.start': 'Empezar', 'setup.passPlay': 'Si juega más de una persona, vas a pasar el dispositivo para que cada persona vea sus cartas secretas.',
+    'setup.defaultName': 'Tú', 'setup.personName': 'Jugador {n}',
+
+    'first.title': '¿Quién empieza?', 'first.rule': 'La regla: empieza el jugador que recibió más recientemente un mensaje de estafa.',
+    'first.q': '{name}, ¿cuándo recibiste por última vez un mensaje, una llamada o un correo de estafa?',
+    'first.0': 'Hoy', 'first.1': 'Esta semana', 'first.2': 'Este mes', 'first.3': 'Hace más tiempo', 'first.4': 'No lo recuerdo',
+    'first.bot': '{name} (computadora): {when}', 'first.goes': '¡Empieza {name}!',
+
+    'check.preTitle': 'Radar antiestafas: antes de jugar', 'check.postTitle': 'Radar antiestafas: después de jugar',
+    'check.preLead': '10 preguntas rápidas y 1 sobre cuánta confianza tienes. Son unos 3 minutos.',
+    'check.postLead': 'El mismo tipo de preguntas, con ejemplos nuevos. Después verás qué cambió.',
+    'check.reassure': 'No es un examen sobre ti. No hay preguntas con trampa. Si no lo sabes, elige “No lo sé”.',
+    'check.forPlayer': 'Para {name}', 'check.start': 'Empezar el cuestionario', 'check.skip': 'Saltar el cuestionario',
+    'check.progress': 'Pregunta {n} de {total}', 'check.spot': 'Detéctalo', 'check.name': 'Nombra el truco', 'check.respond': '¿Qué harías?',
+    'check.spotQ': '¿Este mensaje es una estafa o es seguro?', 'check.nameQ': '¿Qué truco usa la parte resaltada?', 'check.respondQ': '¿Qué es lo más seguro que puedes hacer?',
+    'check.scam': 'Estafa', 'check.safe': 'Seguro', 'check.unsure': 'No lo sé',
+    'check.confQ': '¿Cuánta confianza tienes en que sabrías reconocer un mensaje de estafa?',
+    'check.conf1': 'Ninguna confianza', 'check.conf2': 'Un poco de confianza', 'check.conf3': 'Algo de confianza', 'check.conf4': 'Bastante confianza', 'check.conf5': 'Mucha confianza',
+    'check.intentQ': 'La próxima vez que un mensaje te parezca sospechoso, ¿qué vas a hacer? Puedes elegir varias respuestas.',
+    'check.enjoyQ': '¿Cuánto te gustó jugar?', 'check.enjoy1': 'Nada', 'check.enjoy3': 'Estuvo bien', 'check.enjoy5': 'Mucho',
+    'check.reflectQ': 'Con tus propias palabras, ¿qué es algo que aprendiste? (opcional)',
+    'check.thanksPre': '¡Gracias! Tus respuestas están guardadas. Las vamos a comparar después del juego.',
+    'check.finish': 'Ver mis resultados', 'check.channel.sms': 'Mensaje de texto', 'check.channel.call': 'Llamada telefónica', 'check.channel.email': 'Correo electrónico', 'check.channel.social': 'Mensaje en redes sociales', 'check.channel.letter': 'Carta',
+    'check.from': 'De:',
+
+    'tour.title': 'Cómo se juega', 'tour.offer': '¿Es tu primera vez en Scamboo? Mira las reglas en 6 pasos cortos.', 'tour.show': 'Muéstramelas', 'tour.skip': 'Ya sé jugar',
+    'tour.step': 'Paso {n} de {total}',
+    'tour.1t': 'Eres un estafador', 'tour.1b': 'Todos juegan como estafadores. Estafa a víctimas para ganar puntos. Gana el primer jugador que llega a la puntuación objetivo.',
+    'tour.2t': 'Lee a las víctimas', 'tour.2b': 'Siempre hay cinco víctimas en la mesa. Cada carta muestra el punto débil de la víctima, los trucos que la engañan y cuántos puntos vale. “×2” significa que necesitas dos fichas de ese truco.',
+    'tour.3t': 'Recoge fichas de táctica', 'tour.3b': 'En tu turno, haz UNA cosa: toma 3 fichas de tácticas distintas, o toma 2 iguales, o intenta una estafa. Puedes tener hasta 10 fichas.',
+    'tour.4t': 'Tu carta de estafador', 'tour.4b': 'Tu carta de estafador secreta te da 2 trucos gratis, siempre. Nunca necesitas fichas para esos trucos.',
+    'tour.5t': 'Cuenta tu estafa', 'tour.5b': 'Cuando tengas todos los trucos que necesita una víctima, cuenta tu estafa en voz alta: “Voy a estafar a [nombre] con [trucos] porque esta víctima [punto débil].”',
+    'tour.6t': 'Bloquea con defensas reales', 'tour.6b': 'Cada jugador tiene una carta de defensa secreta. Bloquea un truco, igual que en la vida real. Si coincide con algún truco de una estafa, puedes pararla. Después tomas una carta nueva.',
+
+    'deal.title': 'Tus cartas secretas', 'deal.for': '{name}, estas son tus cartas secretas.', 'deal.keep': 'No se las muestres a los demás jugadores.',
+    'deal.scammer': 'Tu carta de estafador', 'deal.scammerHelp': 'Estos 2 trucos son siempre tuyos. Nunca necesitas fichas para ellos.',
+    'deal.defense': 'Tu carta de defensa', 'deal.defenseHelp': 'Úsala para bloquear la estafa de otro jugador que use {tactic}.', 'deal.ok': 'Entendido',
+
+    'hand.title': 'Pasa el dispositivo a {name}', 'hand.body': 'Que los demás jugadores no miren, por favor. {name} va a ver cartas secretas.', 'hand.ready': 'Soy {name}, muéstramelas',
+
+    'game.round': 'Ronda {n}', 'game.goal': 'Gana quien llegue a {n} puntos', 'game.turnOf': 'Turno de {name}', 'game.yourTurn': 'Te toca, {name}',
+    'game.victims': 'Víctimas en la mesa', 'game.deckLeft': 'Quedan {n} cartas en el mazo de víctimas', 'game.supply': 'Banco de fichas de táctica',
+    'game.supplyLeft': 'Quedan {n}', 'game.players': 'Jugadores', 'game.log': 'Lo que pasó', 'game.logEmpty': 'Aquí aparecerá lo que pase en el juego.',
+    'game.mat': 'Tu tablero', 'game.matOf': 'Tablero de {name}', 'game.chips': 'Tus fichas', 'game.chipCount': '{n} de 10 fichas', 'game.noChips': 'Todavía no hay fichas.',
+    'game.score': 'Puntos', 'game.points': '{n} puntos', 'game.points1': '{n} punto', 'game.point': '{n} punto', 'game.victimsWon': 'Víctimas estafadas', 'game.none': 'Ninguna todavía',
+    'game.hiddenScammer': 'La carta de estafador es secreta', 'game.hiddenDefense': 'La carta de defensa es secreta', 'game.you': 'tú', 'game.computer': 'computadora',
+    'game.chooseOne': 'Elige UNA acción:', 'game.collect3': 'Toma 3 fichas distintas', 'game.collect3Help': 'Elige 3 tácticas distintas del banco.',
+    'game.collect2': 'Toma 2 fichas iguales', 'game.collect2Help': 'Toma 2 de la misma táctica (deben quedar al menos 2).',
+    'game.attempt': 'Intenta una estafa', 'game.attemptHelp': 'Elige una víctima para la que tengas los trucos.', 'game.attemptReady': '{n} víctimas están listas para estafar', 'game.attemptReady1': '1 víctima está lista para estafar', 'game.attemptNone': 'Todavía no tienes todos los trucos para ninguna víctima.',
+    'game.pick3': 'Elige 3 tácticas distintas. Elegidas: {n} de {max}.', 'game.pick2': 'Elige 1 táctica para tomar 2 fichas de ella.', 'game.take': 'Tomar estas fichas', 'game.cancel': 'Atrás',
+    'game.pickVictim': 'Elige una víctima para estafar. Las víctimas listas tienen una marca verde.',
+    'game.ready': 'Lista para estafar', 'game.needs': 'Aún necesitas: {list}', 'game.scamThis': 'Estafar a {name}', 'game.vulnerable': 'Se deja engañar por', 'game.worth': 'Vale',
+    'game.plan': 'Planea tu estafa', 'game.planCard': 'de tu carta de estafador (gratis)', 'game.planChip': 'ficha(s) que vas a gastar', 'game.pitchIntro': 'Ahora cuéntala en voz alta:',
+    'game.pitch': 'Contar la estafa', 'game.mustReturn': 'Tienes {total} fichas. El límite es 10. Elige {n} ficha(s) para devolver.', 'game.returnSel': 'Devolver: {n} de {max}', 'game.returnBtn': 'Devolver estas fichas',
+    'game.waiting': '{name} está pensando…', 'game.botStep': 'Continuar', 'game.endNow': 'Terminar la partida ahora', 'game.endConfirm': '¿Terminar la partida ahora? Gana el jugador con más puntos.', 'game.endYes': 'Sí, terminarla', 'game.endNo': 'Seguir jugando',
+    'game.hint': 'Consejo', 'game.hintReady': 'Puedes estafar a {name} ahora mismo. Elige “Intenta una estafa”.',
+    'game.hintNeed': '{name} vale {pts}. Aún necesitas {list}.', 'game.hintCard': 'Tu carta de estafador ya te da {list}.',
+    'game.permanent': 'Siempre tuyos', 'game.revealed': 'Al descubierto: {name}', 'game.secret': 'Secreta',
+    'game.supplyBtn': '{tactic}: quedan {n}. Seleccionar', 'game.selected': 'seleccionada',
+
+    'def.title': '¡Intento de estafa!', 'def.trying': '{name} intenta estafar a {victim} con:', 'def.yourCard': 'Tu carta de defensa secreta',
+    'def.protects': 'Te protege de', 'def.q': '¿Puede tu carta parar esta estafa?', 'def.block': 'Bloquéala con {card}', 'def.let': 'Dejarla pasar',
+    'def.mismatch': 'Tu carta te protege de {tactic}. Esta estafa no usa {tactic}, así que tu carta no puede bloquearla.',
+    'def.missed': '¡Podías haberla bloqueado! Tu carta {card} te protege de {tactic}, y esta estafa usó {tactic}.',
+    'def.say': 'Dilo en voz alta:', 'def.checking': 'Los demás jugadores están mirando sus cartas de defensa…',
+
+    'out.blocked': '¡Estafa bloqueada!', 'out.scammed': '¡Estafa lograda!', 'out.blockedBy': '{blocker} usó {card} para protegerse de {tactic}.',
+    'out.safe': '{victim} está a salvo y va al fondo del mazo de víctimas.', 'out.scored': '{name} estafó a {victim} y ganó {pts}.',
+    'out.youScored': '¡Estafaste a {victim} y ganaste {pts}!', 'out.youBlocked': '¡Bloqueaste la estafa!', 'out.nobody': 'Nadie pudo bloquearla.',
+    'out.chipsBack': 'Las fichas usadas vuelven al banco.', 'out.realLife': 'En la vida real', 'out.realScam': 'Esta carta se basa en: {scam}',
+    'out.tacticTip': 'Qué hacer:', 'out.sounds': 'Suena así:',
+
+    'err.not-owned': 'No tienes esas fichas.',
+
+    'log.start': 'Empieza {name}.', 'log.turn': 'Turno de {name}.', 'log.collected': '{name} recogió {list}.', 'log.returned': '{name} devolvió {list}.',
+    'log.attempt': '¡{name} intenta estafar a {victim}!', 'log.revealed': '¡{name} es {scammer}!', 'log.pass': '{name} no bloqueó.', 'log.mismatch': 'La carta de {name} no pudo bloquearla.',
+    'log.blocked': '{blocker} la bloqueó con {card}. {victim} está a salvo.', 'log.scammed': '{name} estafó a {victim} (+{pts}).', 'log.round': 'Se acabó la ronda {n}.',
+    'log.over': '¡Fin de la partida!', 'log.passed': '{name} no pudo hacer nada y pasó el turno.',
+    'log.newVictim': 'Nueva víctima: {victim}.',
+
+    'pitch.scam': 'Voy a estafar a {victim} con {tactics}, porque esta víctima {because}.',
+    'pitch.defend': 'Voy a usar {card} para protegerme de {tactic}.',
+    'list.and': ' y ', 'list.comma': ', ',
+
+    'over.title': 'Fin de la partida', 'over.wins': '¡Gana {name}!', 'over.tie': '¡Empate: {names}!', 'over.youWin': '¡Ganaste, {name}!',
+    'over.reason.ended': 'La partida terminó antes de tiempo.', 'over.reason.noVictims': 'No quedan víctimas.', 'over.reason.maxRounds': 'Se acabó el tiempo después de muchas rondas.',
+    'over.scores': 'Puntos finales', 'over.yourGame': 'Tu partida en números', 'over.attempts': 'Estafas que intentaste', 'over.successes': 'Estafas que funcionaron', 'over.blocks': 'Estafas que bloqueaste',
+    'over.saved': 'Puntos que no dejaste ganar a tus rivales', 'over.missed': 'Bloqueos que se te escaparon', 'over.toCheck': 'Hacer el cuestionario de después', 'over.again': 'Jugar otra vez', 'over.home': 'Inicio',
+    'over.lesson': 'Los trucos que conociste hoy', 'over.lessonBody': 'Cada truco que usaste o bloqueaste es uno que ahora puedes reconocer en un mensaje real.',
+
+    'res.title': 'Tu Radar antiestafas: antes y después', 'res.for': 'Resultados de {name}', 'res.score': 'Puntuación', 'res.before': 'Antes', 'res.after': 'Después', 'res.change': 'Cambio',
+    'res.outOf': '{n} de {max}', 'res.gain': 'Avance en el aprendizaje', 'res.gainHelp': 'Cuánto aprovechaste de lo que podías mejorar: (después − antes) ÷ (10 − antes).',
+    'res.skills': 'Habilidad por habilidad', 'res.skill.spot': 'Detectar la estafa', 'res.skill.name': 'Nombrar el truco', 'res.skill.respond': 'Elegir una respuesta segura',
+    'res.conf': 'Cuánta confianza sentías', 'res.calib': 'Confianza y aciertos',
+    'res.calib.over': 'Cuidado: tenías más confianza de lo que mostraron tus respuestas. Los estafadores cuentan con que la gente confiada baje la guardia.',
+    'res.calib.under': '¡Sabes más de lo que crees! Tus respuestas fueron mejores que tu confianza.', 'res.calib.ok': 'Tu confianza coincidió bien con tus respuestas.',
+    'res.discern': 'Distinguir estafas de mensajes seguros', 'res.discernBody': 'Estafas detectadas: {hits} de 2 · Mensajes seguros en los que confiaste: {safe} de 2',
+    'res.review': 'Revisar las respuestas de después del juego', 'res.yourAnswer': 'Tu respuesta: {a}', 'res.correct': 'Correcto', 'res.wrong': 'No del todo', 'res.right': 'Mejor respuesta: {a}',
+    'res.intent': 'Tu plan para la próxima vez', 'res.takeaways': 'Tres hábitos que paran la mayoría de las estafas',
+    'res.tk1': 'Ve más despacio. La presión y los plazos son la herramienta del estafador.', 'res.tk2': 'Compruébalo por otro canal. Devuelve la llamada a un número del que ya te fías.', 'res.tk3': 'Nunca compartas códigos, contraseñas ni números de tarjetas regalo.',
+    'res.copy': 'Copiar mis resultados', 'res.copied': 'Copiado. Puedes pegar tus resultados en un correo o en un documento.', 'res.copyFail': 'Aquí no se puede copiar. Los resultados están seleccionados abajo: pulsa Ctrl+C (o ⌘+C) para copiarlos.',
+    'res.download': 'Descargar resultados (CSV)', 'res.print': 'Imprimir certificado', 'res.cert': 'Defensor antiestafas', 'res.certBody': '{name} practicó cómo detectar {n} tácticas de estafa y cómo bloquearlas con defensas de la vida real.',
+    'res.noPre': 'Te saltaste el cuestionario de antes del juego, así que no hay nada que comparar. La próxima vez, deja activado “Medir lo que aprendo”.',
+    'res.next': 'Resultados del siguiente jugador', 'res.saved': 'Los resultados se guardan solo en este dispositivo.',
+
+    'edu.title': 'Para educadores y revisores', 'edu.lead': 'Resultados de las partidas jugadas en este dispositivo. No se envía nada a ningún sitio.',
+    'edu.sessions': 'Sesiones', 'edu.avgBefore': 'Promedio antes', 'edu.avgAfter': 'Promedio después', 'edu.avgGain': 'Avance promedio en el aprendizaje', 'edu.improved': 'Jugadores que mejoraron',
+    'edu.bySkill': 'Puntuación promedio por habilidad, antes y después', 'edu.table': 'Todas las sesiones', 'edu.date': 'Fecha', 'edu.player': 'Jugador', 'edu.form': 'Versiones', 'edu.empty': 'Todavía no hay sesiones completas. Termina una partida con “Medir lo que aprendo” activado y los resultados aparecerán aquí.',
+    'edu.copy': 'Copiar todo como CSV', 'edu.download': 'Descargar CSV', 'edu.clear': 'Borrar todos los resultados guardados', 'edu.clearConfirm': '¿Borrar todos los resultados guardados en este dispositivo? No se puede deshacer.', 'edu.clearYes': 'Borrar', 'edu.clearNo': 'Cancelar', 'edu.cleared': 'Se borraron todos los resultados guardados.',
+    'edu.sample': 'Cargar datos de ejemplo', 'edu.sampleNote': 'Datos de ejemplo (no son jugadores reales)', 'edu.plan': 'Cómo llevar una sesión', 'edu.notes': 'Leer las notas de diseño',
+    'edu.plan1': 'Antes (3 min): los jugadores hacen el cuestionario “Radar antiestafas”. Todavía no se muestran las respuestas correctas.',
+    'edu.plan2': 'Juego (10–20 min): un dispositivo por grupo, o cada persona contra jugadores de la computadora.',
+    'edu.plan3': 'Después (3 min): el cuestionario paralelo y luego los resultados de antes y después.',
+    'edu.plan4': 'Conversación (5 min): “¿Qué truco has visto en la vida real? ¿Qué defensa vas a usar primero?”',
+
+    'guide.title': 'Guía de tácticas de estafa', 'guide.lead': 'Los 10 trucos de Scamboo son los mismos que usan los estafadores de verdad. Aprende a reconocerlos y a usar la defensa que corresponde a cada uno.',
+    'guide.tactics': 'Los 10 trucos', 'guide.scammers': 'Los 6 estafadores', 'guide.victims': 'Las 18 víctimas', 'guide.example': 'Ejemplo', 'guide.sounds': 'Palabras de alerta', 'guide.do': 'Qué hacer', 'guide.defense': 'Carta de defensa',
+    'guide.realWorld': 'En la vida real', 'guide.signature': 'Trucos propios', 'guide.chipArt': 'Ficha del juego de mesa',
+
+    'rules.title': 'Cómo se juega', 'rules.full': 'Todas las reglas', 'rules.digital': 'Qué cambia en la edición digital',
+    'rules.d1': 'La computadora lleva la cuenta de las fichas, las cartas y los puntos, así que no hay errores al contar.',
+    'rules.d2': 'El juego de mesa tiene 5 fichas de cada táctica. Esta edición usa 7 de cada una.',
+    'rules.d3': 'Las personas defienden antes que los jugadores de la computadora. Así una persona nunca pierde la ocasión de practicar cómo bloquear.',
+    'rules.d4': 'Hay una partida corta (6 puntos) para clases y grupos con menos tiempo.',
+    'rules.d5': 'Después de una estafa, una nota “En la vida real” explica cómo aparece ese truco en estafas reales.',
+    'rules.d6': 'En el juego de mesa, las cartas de estafador están boca arriba. Aquí se mantienen en secreto hasta que el jugador usa uno de sus trucos.',
+    'rules.r1': 'Preparación: 5 víctimas boca arriba; cada jugador recibe 1 carta de estafador secreta y 1 carta de defensa secreta.',
+    'rules.r2': 'Empieza el jugador que recibió más recientemente un mensaje de estafa. Se juega en el sentido de las agujas del reloj.',
+    'rules.r3': 'En tu turno, haz UNA acción: toma 3 fichas distintas, toma 2 fichas iguales (solo si quedan al menos 2) o intenta una estafa.',
+    'rules.r4': 'Al final de tu turno puedes tener como máximo 10 fichas. Los trucos de la carta de estafador no cuentan.',
+    'rules.r5': 'Para intentar una estafa necesitas todos los trucos que pide la víctima, con fichas y con tu carta de estafador. Cuéntala en voz alta.',
+    'rules.r6': 'Cualquier otro jugador puede bloquearla con una carta de defensa que coincida con UNO de los trucos usados. Una sola carta válida bloquea toda la estafa.',
+    'rules.r7': 'Bloqueada: la víctima va al fondo del mazo y se pone otra en su lugar; las fichas usadas se devuelven; quien defendió toma una carta de defensa nueva.',
+    'rules.r8': 'Lograda: toma la carta de víctima y sus puntos; las fichas usadas se devuelven; se saca una víctima nueva.',
+    'rules.r10': 'Gana el primer jugador que llegue a la puntuación objetivo.',
+
+    'about.title': 'Notas de diseño',
+    'common.readAloud': 'Leer en voz alta', 'common.stop': 'Dejar de leer', 'common.points': 'puntos', 'common.chips': 'fichas', 'common.close': 'Cerrar', 'common.yes': 'Sí', 'common.no': 'No',
+    'common.exampleData': 'Ejemplo', 'common.loading': 'Cargando…', 'common.or': 'o',
+
+    'card.victim': 'Carta de víctima', 'card.defense': 'Carta de defensa', 'card.scammer': 'Carta de estafador', 'card.score': '{n} pts', 'card.score1': '{n} pto', 'card.worth': 'Vale {n} puntos', 'card.worth1': 'Vale 1 punto',
+    'card.weak': 'Punto débil', 'card.fallsFor': 'Se deja engañar por', 'card.have': 'ya la tienes', 'card.nowPlaying': 'Juega ahora', 'card.victimsCount': '{n} víctimas', 'card.victimsCount1': '1 víctima', 'card.pile': 'Mazo de víctimas', 'card.pileLeft': 'Quedan {n} cartas', 'card.pileLeft1': 'Queda 1 carta', 'card.pileEmpty': 'El mazo está vacío',
+    'game.yourTurnSolo': 'Te toca', 'game.sideLabel': 'Controles del juego', 'game.youCap': 'Tú',
+    'ret.less': 'Una ficha menos de {t}', 'ret.more': 'Una ficha más de {t}',
+    'log.start.you': 'Empiezas tú.', 'log.turn.you': 'Te toca.', 'log.attempt.you': '¡Intentas estafar a {victim}!', 'log.revealed.you': '¡Eres {scammer}!',
+    'log.pass.you': 'No bloqueaste.', 'log.mismatch.you': 'Tu carta no pudo bloquearla.', 'log.passed.you': 'No pudiste hacer nada y pasaste el turno.',
+    'log.collected.you': 'Recogiste {list}.', 'log.returned.you': 'Devolviste {list}.',
+    'first.q.you': '¿Cuándo recibiste por última vez un mensaje, una llamada o un correo de estafa?', 'first.goes.you': '¡Empiezas tú!',
+    'home.pill1': 'Gana quien llegue primero a 10 puntos', 'home.pill2': '2–5 jugadores, o tú contra la computadora', 'home.pill3': 'English · 中文 · Español',
+    'home.sticker': 'QUE NO TE ESTAFEN', 'home.howTitle': 'Cómo funciona',
+    'home.stepA': 'Lee.', 'home.stepAb': 'Estudia el punto débil de una víctima.', 'home.stepB': 'Recoge.', 'home.stepBb': 'Piensa qué trucos funcionarían y recógelos.',
+    'home.stepC': 'Ataca.', 'home.stepCb': 'Cuenta tu estafa en voz alta y espera que nadie la bloquee.', 'home.whoTitle': 'Juega a tu manera',
+    'home.credit': 'Edición digital del juego de mesa Scamboo!, basada en sus reglas oficiales.',
+    'check.highlighted': 'Parte resaltada', 'check.progressLabel': 'Progreso', 'check.thanksTitle': 'Listo por ahora', 'check.postDone': '¡Terminado!',
+    'deal.forYou': 'Estas son tus cartas secretas.', 'over.youWinSolo': '¡Ganaste!',
+    'res.discernWhy': 'Un buen radar antiestafas detecta las estafas sin desconfiar de todo.',
+    'res.notSaved': 'Este navegador no pudo guardar tus resultados. Cópialos para tener un registro.',
+    'edu.notesBody': 'Objetivos de aprendizaje, teoría, diseño de la evaluación, decisiones de accesibilidad y referencias.'
+  });
+
+  var dict = { en: en, zh: zh, es: es };
   var current = 'en';
 
   function fill(s, p) {
@@ -447,13 +655,15 @@
       if (n === 1 && dict[current][key + '1']) return SB.i18n.t(key + '1', p);
       return SB.i18n.t(key, p);
     },
-    /** pick a {en, zh} field */
+    /** pick a {en, zh, es} field (English when the language has none) */
     L: function (obj) {
       if (obj == null) return '';
       if (typeof obj === 'string') return obj;
       return obj[current] != null ? obj[current] : obj.en;
     },
     /** "A and B", "A, B and C" (en) / "A和B", "A、B和C" (zh) */
+    /** the same text in English, Chinese and Spanish, picked for the current language */
+    pick: function (en, zh, es) { return current === 'zh' ? zh : current === 'es' && es != null ? es : en; },
     list: function (items) {
       var and = SB.i18n.t('list.and'), comma = SB.i18n.t('list.comma');
       if (items.length <= 1) return items.join('');

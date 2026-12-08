@@ -9,7 +9,7 @@
   Object.assign(D.en, {
     // the onboarding video guide
     "vid.watch": "Watch the video guide",
-    "vid.len": "about 3 minutes",
+    "vid.len": "about 4 minutes",
     "vid.title": "How to play the Scamboo! board game",
     "vid.kicker": "Video guide",
     "vid.transcript": "What the video says",
@@ -150,7 +150,7 @@
   Object.assign(D.zh, {
     // the onboarding video guide
     "vid.watch": "观看视频指南",
-    "vid.len": "约 3 分钟",
+    "vid.len": "约 4 分半钟",
     "vid.title": "Scamboo! 桌游怎么玩",
     "vid.kicker": "视频指南",
     "vid.transcript": "视频里讲了什么",
@@ -283,7 +283,7 @@
   Object.assign(D.es, {
     // the onboarding video guide
     'vid.watch': 'Ver la videoguía',
-    'vid.len': 'unos 3 minutos',
+    'vid.len': 'unos 4 minutos y medio',
     'vid.title': 'Cómo se juega a Scamboo!, el juego de mesa',
     'vid.kicker': 'Videoguía',
     'vid.transcript': 'Lo que dice el video',

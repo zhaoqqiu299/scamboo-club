@@ -21,8 +21,8 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
   scams them. You play against the regulars (27 victims, each vulnerable to 1–3 tactics, 10 tricks, 15 Defense Cards with three tactics each, a card
   blocks if any of its three is used; 10-chip limit; first to 6 or 10).
   Three short steps before the first turn, a hint for the next move, and real buttons over every chip and card.
-- **Video guide:** how to play the *board game*, following its working rules document (about 3½ minutes; English,
-  Chinese and Spanish), in seven chapters, each opened by a two-second title card: What's in the box (the main board,
+- **Video guide:** how to play the *board game*, following its working rules document (English, Chinese and
+  Spanish; about 4 minutes, 4½ in Chinese and Spanish), in seven chapters, each opened by a two-second title card: What's in the box (the main board,
   Victim Cards, the 50 chips, the 15 Defense Cards with three tactics each, Scammer Cards, the Player Mat and the point
   tracker), Set up, The goal (chips match a victim's weak spots one to one; a rival's Defense Card can block), Your
   turn (who goes first, then clockwise; the five actions, Collect 1 + Reserve included), Attempt a scam (a scam told as

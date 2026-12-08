@@ -30,7 +30,7 @@
     'club.about.s2': 'Collect', 'club.about.s2b': 'Gather the tactic chips that would work on them.',
     'club.about.s3': 'Strike', 'club.about.s3b': 'Pitch the scam and hope nobody defends.',
     'club.about.forTitle': 'Made for', 'club.about.for': 'Families, classrooms, libraries and senior centers. 2–5 players at one device, or one player with the club’s regulars. English, 中文 and Español, with large text, high contrast and read-aloud.',
-    'club.about.facts': 'First to 10 points wins · 18 victims · 10 tricks · 10 defenses · 6 scammers',
+    'club.about.facts': 'First to 10 points wins · 27 victims · 10 tricks · 15 defenses · 6 scammers',
 
     'club.tricks.eyebrow': 'The glass case', 'club.tricks.title': 'The 10 tricks scammers use',
     'club.tricks.lead': 'Every chip in Scamboo is a real persuasion trick. Learn how each one sounds, and the habit that beats it.',
@@ -94,7 +94,7 @@
     'club.about.s2': '收集', 'club.about.s2b': '收集对他们管用的骗术筹码。',
     'club.about.s3': '出手', 'club.about.s3b': '说出骗局，希望没人能挡住。',
     'club.about.forTitle': '适合谁', 'club.about.for': '家庭、课堂、图书馆和老年活动中心。2到5人共用一台设备，或一个人和俱乐部常客一起玩。支持英文、中文和西班牙语，大字号、高对比度和朗读。',
-    'club.about.facts': '先到10分获胜 · 18位受害者 · 10种骗术 · 10张防御卡 · 6位骗子',
+    'club.about.facts': '先到10分获胜 · 27位受害者 · 10种骗术 · 15张防御卡 · 6位骗子',
 
     'club.tricks.eyebrow': '玻璃柜', 'club.tricks.title': '骗子常用的10种骗术',
     'club.tricks.lead': 'Scamboo 里的每个筹码都是一种真实的说服套路。看看它们听起来是什么样，以及能破解它的习惯。',
@@ -158,7 +158,7 @@
     'club.about.s2': 'Recoge', 'club.about.s2b': 'Reúne las fichas de táctica que funcionarían con ella.',
     'club.about.s3': 'Ataca', 'club.about.s3b': 'Cuenta tu estafa y espera que nadie defienda a la víctima.',
     'club.about.forTitle': 'Pensado para', 'club.about.for': 'Familias, aulas, bibliotecas y centros de mayores. De 2 a 5 jugadores en un mismo dispositivo, o un jugador con los habituales del club. En inglés, chino y español, con letra grande, alto contraste y lectura en voz alta.',
-    'club.about.facts': 'Gana quien llega primero a 10 puntos · 18 víctimas · 10 trucos · 10 defensas · 6 estafadores',
+    'club.about.facts': 'Gana quien llega primero a 10 puntos · 27 víctimas · 10 trucos · 15 defensas · 6 estafadores',
 
     'club.tricks.eyebrow': 'La vitrina', 'club.tricks.title': 'Los 10 trucos que usan los estafadores',
     'club.tricks.lead': 'Cada ficha de Scamboo es un truco de persuasión real. Aprende cómo suena cada uno y qué hábito lo vence.',

@@ -82,7 +82,7 @@
     'tour.title': 'How to play', 'tour.offer': 'New to Scamboo? See the rules in 6 short steps.', 'tour.show': 'Show me', 'tour.skip': 'I know how to play',
     'tour.step': 'Step {n} of {total}',
     'tour.1t': 'You are a scammer', 'tour.1b': 'Everyone plays a scammer. Scam victims to win points. The first player to reach the target score wins.',
-    'tour.2t': 'Read the victims', 'tour.2b': 'Five victims are always on the table. Each card shows the victim’s weak spot, the tricks they fall for, and how many points they are worth. “×2” means you need two of that trick.',
+    'tour.2t': 'Read the victims', 'tour.2b': 'Five victims are always on the table. Each card shows the victim’s weak spot, the tricks they fall for, and how many points they are worth. You need one chip of each trick shown.',
     'tour.3t': 'Collect tactic chips', 'tour.3b': 'On your turn, do ONE thing: take 3 different tactic chips, or take 2 of the same, or try a scam. You can hold up to 10 chips.',
     'tour.4t': 'Your Scammer Card', 'tour.4b': 'Your secret Scammer Card gives you 2 tricks for free, every time. You never need chips for those.',
     'tour.5t': 'Pitch your scam', 'tour.5b': 'When you have every trick a victim needs, pitch your scam out loud: “I’m going to scam [name] using [tricks] because this victim [weak spot].”',
@@ -170,7 +170,7 @@
     'edu.plan4': 'Talk (5 min): “Which trick have you seen in real life? Which defense will you use first?”',
 
     'guide.title': 'Scam tactic guide', 'guide.lead': 'The 10 tricks in Scamboo are the same ones real scammers use. Learn to spot them, and the matching defense.',
-    'guide.tactics': 'The 10 tricks', 'guide.scammers': 'The 6 scammers', 'guide.victims': 'The 18 victims', 'guide.example': 'Example', 'guide.sounds': 'Red-flag words', 'guide.do': 'What to do', 'guide.defense': 'Defense Cards that block it',
+    'guide.tactics': 'The 10 tricks', 'guide.scammers': 'The 6 scammers', 'guide.victims': 'The 27 victims', 'guide.example': 'Example', 'guide.sounds': 'Red-flag words', 'guide.do': 'What to do', 'guide.defense': 'Defense Cards that block it',
     'guide.realWorld': 'In real life', 'guide.signature': 'Signature tricks', 'guide.chipArt': 'Board game chip',
 
     'rules.title': 'How to play', 'rules.full': 'All the rules', 'rules.digital': 'What is different in the digital edition',
@@ -269,7 +269,7 @@
     'tour.title': '玩法说明', 'tour.offer': '第一次玩？用6个简单步骤看懂规则。', 'tour.show': '看一看', 'tour.skip': '我会玩',
     'tour.step': '第{n}步，共{total}步',
     'tour.1t': '你是骗子', 'tour.1b': '每个人都扮演骗子。骗到受害者就能得分，先达到目标分数的玩家获胜。',
-    'tour.2t': '看清受害者', 'tour.2b': '桌上始终有5位受害者。每张卡写着受害者的弱点、容易上当的骗术，以及值多少分。“×2”表示这种骗术需要两个。',
+    'tour.2t': '看清受害者', 'tour.2b': '桌上始终有5位受害者。每张卡写着受害者的弱点、容易上当的骗术，以及值多少分。卡上的每种骗术都需要一枚筹码。',
     'tour.3t': '收集骗术筹码', 'tour.3b': '轮到你时只能做一件事：拿3个不同的骗术筹码，或拿2个相同的，或者尝试行骗。你最多可以持有10个筹码。',
     'tour.4t': '你的骗子卡', 'tour.4b': '你的秘密骗子卡每次都免费提供2种骗术，这两种永远不需要筹码。',
     'tour.5t': '说出你的骗局', 'tour.5b': '当你集齐某位受害者需要的所有骗术，就大声说出来：“我要用【骗术】来骗【名字】，因为这个受害者【弱点】。”',
@@ -357,7 +357,7 @@
     'edu.plan4': '讨论（5分钟）：“你在现实中见过哪种骗术？你会先用哪种防骗方法？”',
 
     'guide.title': '骗术图鉴', 'guide.lead': 'Scamboo里的10种骗术，就是真实骗子常用的套路。学会识别它们，以及对应的防骗方法。',
-    'guide.tactics': '10种骗术', 'guide.scammers': '6位骗子', 'guide.victims': '18位受害者', 'guide.example': '例子', 'guide.sounds': '危险说法', 'guide.do': '应对方法', 'guide.defense': '能挡住它的防御卡',
+    'guide.tactics': '10种骗术', 'guide.scammers': '6位骗子', 'guide.victims': '27位受害者', 'guide.example': '例子', 'guide.sounds': '危险说法', 'guide.do': '应对方法', 'guide.defense': '能挡住它的防御卡',
     'guide.realWorld': '现实中', 'guide.signature': '招牌骗术', 'guide.chipArt': '桌游筹码',
 
     'rules.title': '玩法说明', 'rules.full': '完整规则', 'rules.digital': '电子版有哪些不同',
@@ -500,7 +500,7 @@
     'tour.title': 'Cómo se juega', 'tour.offer': '¿Es tu primera vez en Scamboo? Mira las reglas en 6 pasos cortos.', 'tour.show': 'Muéstramelas', 'tour.skip': 'Ya sé jugar',
     'tour.step': 'Paso {n} de {total}',
     'tour.1t': 'Eres un estafador', 'tour.1b': 'Todos juegan como estafadores. Estafa a víctimas para ganar puntos. Gana el primer jugador que llega a la puntuación objetivo.',
-    'tour.2t': 'Lee a las víctimas', 'tour.2b': 'Siempre hay cinco víctimas en la mesa. Cada carta muestra el punto débil de la víctima, los trucos que la engañan y cuántos puntos vale. “×2” significa que necesitas dos fichas de ese truco.',
+    'tour.2t': 'Lee a las víctimas', 'tour.2b': 'Siempre hay cinco víctimas en la mesa. Cada carta muestra el punto débil de la víctima, los trucos que la engañan y cuántos puntos vale. Necesitas una ficha de cada truco que aparece.',
     'tour.3t': 'Recoge fichas de táctica', 'tour.3b': 'En tu turno, haz UNA cosa: toma 3 fichas de tácticas distintas, o toma 2 iguales, o intenta una estafa. Puedes tener hasta 10 fichas.',
     'tour.4t': 'Tu carta de estafador', 'tour.4b': 'Tu carta de estafador secreta te da 2 trucos gratis, siempre. Nunca necesitas fichas para esos trucos.',
     'tour.5t': 'Cuenta tu estafa', 'tour.5b': 'Cuando tengas todos los trucos que necesita una víctima, cuenta tu estafa en voz alta: “Voy a estafar a [nombre] con [trucos] porque esta víctima [punto débil].”',
@@ -588,7 +588,7 @@
     'edu.plan4': 'Conversación (5 min): “¿Qué truco has visto en la vida real? ¿Qué defensa vas a usar primero?”',
 
     'guide.title': 'Guía de tácticas de estafa', 'guide.lead': 'Los 10 trucos de Scamboo son los mismos que usan los estafadores de verdad. Aprende a reconocerlos y a usar la defensa que corresponde a cada uno.',
-    'guide.tactics': 'Los 10 trucos', 'guide.scammers': 'Los 6 estafadores', 'guide.victims': 'Las 18 víctimas', 'guide.example': 'Ejemplo', 'guide.sounds': 'Palabras de alerta', 'guide.do': 'Qué hacer', 'guide.defense': 'Cartas de defensa que lo bloquean',
+    'guide.tactics': 'Los 10 trucos', 'guide.scammers': 'Los 6 estafadores', 'guide.victims': 'Las 27 víctimas', 'guide.example': 'Ejemplo', 'guide.sounds': 'Palabras de alerta', 'guide.do': 'Qué hacer', 'guide.defense': 'Cartas de defensa que lo bloquean',
     'guide.realWorld': 'En la vida real', 'guide.signature': 'Trucos propios', 'guide.chipArt': 'Ficha del juego de mesa',
 
     'rules.title': 'Cómo se juega', 'rules.full': 'Todas las reglas', 'rules.digital': 'Qué cambia en la edición digital',

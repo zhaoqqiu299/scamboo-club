@@ -275,13 +275,8 @@
         var ty = 100 + Math.min(2, q.length) * 26 + 10;
         pill(g, L(v.trait), x, ty, 34, CREAM, INK, 18);
         g.fillStyle = INK; g.textBaseline = 'top'; g.font = '20px ' + H.BODY; wrap(g, L(v.desc), mw).slice(0, 3).forEach(function (ln, i) { g.fillText(ln, x, ty + 46 + i * 25); });
-        caps(g, T('VULNERABLE TO', '容易被这些骗到', 'VULNERABLE A'), 24, 296, 15, '#6e5418');
-        chipRow(g, Object.keys(v.needs).map(function (t) { return [t, v.needs[t]]; }), w / 2, 314, 62, 17, INK, w - 48);
-        fill(g, CREAM, 24, h - 64, w - 48, 44, 16);
-        g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = 'bold 17px ' + H.BODY;
-        var lead = T('Say: ', '说：', 'Di: '), sw = g.measureText(lead).width; g.fillText(lead, 40, h - 42);
-        var say = T('“I’m going to scam ____ using ____ because this victim ____.”', '“我要用 ____ 骗 ____，因为这位受害者 ____。”', '“Voy a estafar a ____ con ____ porque esta víctima ____.”');
-        H.fitText(g, say, w - 90 - sw, 17, '{s}px ' + H.BODY); g.fillText(say, 40 + sw, h - 42);
+        caps(g, T('VULNERABLE TO', '容易被这些骗到', 'VULNERABLE A'), 24, 318, 15, '#6e5418');
+        chipRow(g, Object.keys(v.needs).map(function (t) { return [t, 0]; }), w / 2, 340, 92, 21, INK, w - 48);   // one chip of each, as on the printed card
       }, { text: true });
     }
     function defenseFront(id) {

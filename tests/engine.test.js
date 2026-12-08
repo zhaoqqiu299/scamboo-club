@@ -27,21 +27,28 @@ function checkInvariants(s) {
   // victims are conserved
   const all = s.active.filter(Boolean).concat(s.victimDeck);
   s.players.forEach((p) => all.push(...p.victims));
-  assert.equal(new Set(all).size, 18, 'victims conserved');
-  assert.equal(all.length, 18, 'no duplicated victims');
+  assert.equal(new Set(all).size, 27, 'victims conserved');
+  assert.equal(all.length, 27, 'no duplicated victims');
   // defense cards are conserved
   const defs = s.players.map((p) => p.defense).concat(s.defenseDeck, s.defenseDiscard);
   assert.equal(new Set(defs).size, 15, 'defense cards conserved');
   assert.equal(defs.length, 15);
 }
 
-test('content: 10 tactics, 18 victims, 15 defenses, 6 scammers, all in English, Chinese and Spanish', () => {
+test('content: 10 tactics, 27 victims, 15 defenses, 6 scammers, all in English, Chinese and Spanish', () => {
   assert.equal(D.TACTICS.length, 10);
-  assert.equal(D.VICTIMS.length, 18);
+  assert.equal(D.VICTIMS.length, 27);
   assert.equal(D.DEFENSES.length, 15);
   assert.equal(D.SCAMMERS.length, 6);
   const total = D.VICTIMS.reduce((n, v) => n + v.score, 0);
-  assert.equal(total, 46);
+  assert.equal(total, 52);
+  // every victim is vulnerable to 1-3 different tactics, one chip of each, and is worth a point per tactic
+  D.VICTIMS.forEach((v) => {
+    const ts = Object.keys(v.needs);
+    assert.ok(ts.length >= 1 && ts.length <= 3, v.id);
+    ts.forEach((t) => assert.equal(v.needs[t], 1, v.id + ' ' + t));
+    assert.equal(v.score, ts.length, v.id);
+  });
   // every defense card lists three different tactics; every tactic is on 4 or 5 cards
   D.DEFENSES.forEach((d) => {
     assert.equal(d.blocks.length, 3, d.id);
@@ -63,7 +70,7 @@ test('content: 10 tactics, 18 victims, 15 defenses, 6 scammers, all in English, 
 test('setup follows the rules', () => {
   const s = newGame(4);
   assert.equal(s.active.length, 5);
-  assert.equal(s.victimDeck.length, 13);
+  assert.equal(s.victimDeck.length, 22);
   assert.equal(s.defenseDeck.length, 11);
   assert.equal(s.current, 0, 'most recent scam message goes first');
   s.players.forEach((p) => { assert.ok(D.scammer[p.scammer]); assert.ok(D.defense[p.defense]); assert.equal(E.chipTotal(p.chips), 0); });

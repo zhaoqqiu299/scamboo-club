@@ -68,7 +68,7 @@
       <h2 id="cu-title" class="iw-card__title">${L(v.name)} <span class="coin coin--sm" aria-hidden="true">${v.score}</span><span class="vh">, ${SB.i18n.plural('card.worth', v.score)}</span></h2>
       <p class="quote">“${L(v.quote)}”</p>
       <p><strong>${t('card.weak')}: ${L(v.trait)}.</strong> ${L(v.desc)}</p>
-      <p><strong>${t('card.fallsFor')}:</strong></p><${U.ChipList} ids=${Object.keys(v.needs)} counts=${v.needs} showOne=${true} />
+      <p><strong>${t('card.fallsFor')}:</strong></p><${U.ChipList} ids=${Object.keys(v.needs)} counts=${v.needs} />
       <p class="callout"><strong>${t('g.realLife')}:</strong> ${L(v.real)}</p>
       <div><${U.ReadAloud} text=${SB.cards.victimSpeech(v.id)} /></div>
     <//>`;

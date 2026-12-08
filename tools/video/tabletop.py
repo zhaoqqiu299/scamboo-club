@@ -171,7 +171,8 @@ for k, im in CHIP.items(): SPRITES['chip:' + k] = im
 for k, im in MATS.items(): SPRITES['mat:' + k] = im
 SPRITES['peg'] = peg_sprite()
 VICTIM_IDS = ['slow-snail', 'brainless-buffalo', 'rancid-raccoon', 'maniac-meerkat', 'lonely-lizard', 'paranoid-pigeon', 'amiable-alpaca', 'lush-llama', 'curious-capybara',
-              'generous-giraffe', 'builder-beaver', 'reckless-rhino', 'overthinking-otter', 'diligent-duck', 'friendly-frog', 'nerdy-narwhal', 'snoopy-shark', 'obnoxious-owl']
+              'generous-giraffe', 'builder-beaver', 'reckless-rhino', 'overthinking-otter', 'diligent-duck', 'friendly-frog', 'nerdy-narwhal', 'snoopy-shark', 'obnoxious-owl',
+              'eager-elephant', 'worried-wombat', 'gullible-goat', 'hasty-hamster', 'kind-koala', 'thrifty-toucan', 'anxious-antelope', 'hustling-hippo', 'sweet-seal']
 DEFENSE_IDS = ['fact-check', 'verify-identity', 'slow-down', 'ask-a-friend', 'report-block', 'change-password', 'two-factor', 'block-card', 'refuse-otp', 'fraud-alert', 'call-official', 'sleep-on-it', 'search-it-up', 'too-good', 'no-secrets']
 SCAMMER_IDS = ['yahooze', 'scamboo', 'sagi-sushi', 'officer-whang', 'confidence-man', 'perfect-lover-alex']
 def wsize(img):
@@ -338,10 +339,10 @@ k1, k2, k3 = s.when(tr('Five victims', '5 位受害者', 'cinco víctimas')), s.
 s.mark('rect', (bxy(150, 295), bxy(2203, 612)), k1 - 0.2, k2 + 0.8)
 s.mark('rect', (bxy(440, 920), bxy(1530, 1420)), k2 - 0.2, k3 + 0.6)
 for a, b in [((96, 949), (419, 1370)), ((1540, 1004), (1954, 1319)), ((1981, 949), (2304, 1370))]: s.mark('rect', (bxy(*a), bxy(*b)), k3 - 0.1, E)
-scene('box', tr('Each Victim Card shows how many points it’s worth, and the chips you need to scam that victim. Two Fear icons? That’s two Fear chips.',
-                '每张受害者卡上写着它值几分，还有骗到这位受害者需要哪些筹码。两个“恐吓威胁”图标？那就要两枚恐吓威胁筹码。',
-                'Cada carta de víctima muestra cuántos puntos vale y qué fichas necesitas para estafarla. ¿Dos iconos de Miedo? Entonces son dos fichas de Miedo.'), 6.0, kind='card', card='rancid-raccoon')
-s = SC[-1]; s.kw['marks'] = [('circle', (0.928, 0.095, 0.055), s.when(tr('points', '几分', 'puntos'), -0.2)), ('rect', (0.455, 0.66, 0.70, 0.85), s.when(tr('chips you need', '需要哪些筹码', 'qué fichas'), -0.2))]
+scene('box', tr('There are twenty-seven Victim Cards. Each one shows how many points it’s worth, and the tactics that victim is vulnerable to. You need one chip for each.',
+                '一共有 27 张受害者卡。每张都写着值几分，还有这位受害者容易被哪些骗术骗到：每种骗术要一枚筹码。',
+                'Hay veintisiete cartas de víctima. Cada una muestra cuántos puntos vale y a qué tácticas es vulnerable esa víctima: necesitas una ficha de cada una.'), 6.0, kind='card', card='rancid-raccoon')
+s = SC[-1]; s.kw['marks'] = [('circle', (0.926, 0.098, 0.055), s.when(tr('points', '几分', 'puntos'), -0.2)), ('rect', (0.325, 0.665, 0.67, 0.955), s.when(tr('vulnerable to', '容易被哪些骗术', 'vulnerable'), -0.2))]
 scene('box', tr('There are fifty chips: five each of ten scam tactics, like Urgency, Fear and Flattery.', '一共有 50 枚筹码：十种骗术，每种 5 枚，比如“制造紧迫”“恐吓威胁”和“甜言蜜语”。',
                 'Hay cincuenta fichas: cinco de cada una de las diez tácticas de estafa, como Urgencia, Miedo y Halagos.'), 5.6, kind='render', render='chips', kb=((0.5, 0.57, 1.02), (0.5, 0.56, 1.16)))
 scene('box', tr('Every chip has raised letters, braille and notches, so you can tell them apart just by touch.', '每枚筹码都有凸起的文字、盲文和刻口，用手一摸就能分辨。',
@@ -558,11 +559,11 @@ s.extra.append(('cross', (ex, ey), te + 0.8, E)); s.extra.append(('tag', (ex, ey
 chapter('win')
 s = nxt('win', tr('Keep scamming, and the first player to reach ten points wins, right away!', '继续行骗，最先拿到 10 分的玩家立刻获胜！', 'Sigue estafando: ¡el primer jugador que llega a diez puntos gana en ese mismo momento!'), 6.4,
         cam=[(0, CAM_PLAY), (1.0, CAM_WIN)])
-for k, card in enumerate(['brainless-buffalo', 'builder-beaver']):
-    t0 = 1.0 + k * 1.0; s.add('w%d' % k, Item(card, wx + 60 + k * 60, wy - 400, z=7 + k, scale=0.8), t0); s.move('w%d' % k, t0, t0 + 0.7, arc=0.2, y=wy + 30 + k * 30, x=wx + 30 + k * 30, rot=-4 + k * 5)
-    h = mat_hole('you', [7, 10][k]); s.move('peg:you', t0 + 0.7, t0 + 1.4, arc=0.5, x=h[0], y=h[1])
-s.mark('circle', (mat_hole('you', 10), 46), 3.4, E)
-s.extra.append(('burst', (wx, wy - 330), T['win'], 3.4, E))
+for k, (card, hole) in enumerate([('hustling-hippo', 5), ('sweet-seal', 8), ('builder-beaver', 10)]):   # 2 points so far, then 3 + 3 + 2
+    t0 = 0.9 + k * 0.85; s.add('w%d' % k, Item(card, wx + 60 + k * 50, wy - 400, z=7 + k, scale=0.8), t0); s.move('w%d' % k, t0, t0 + 0.6, arc=0.2, y=wy + 30 + k * 25, x=wx + 30 + k * 25, rot=-4 + k * 4)
+    h = mat_hole('you', hole); s.move('peg:you', t0 + 0.6, t0 + 1.2, arc=0.5, x=h[0], y=h[1])
+s.mark('circle', (mat_hole('you', 10), 46), 3.9, E)
+s.extra.append(('burst', (wx, wy - 330), T['win'], 3.9, E))
 scene('win', None, 5.2, kind='end', say=tr('Now it’s your turn! Get the free Print and Play kit on our website.', '现在轮到你了！去我们的网站下载免费的打印版吧。', '¡Ahora te toca a ti! Consigue gratis el kit Imprime y juega en nuestro sitio web.'))
 
 # ------------------------------------------------------------------ drawing
@@ -769,12 +770,12 @@ def ken_burns(img, a, b, k):
 BG = table_bg(W, H, 11)
 def card_frame(sc_, t):
     img = BG.copy().convert('RGBA'); card = CARD[sc_.kw['card']]
-    k = ease(t / 0.8); target_h = 700 if card.width > card.height else 820
+    k = ease(t / 0.8); target_h = 660 if card.width > card.height else 820   # a Victim Card (landscape) stays clear of a three-line caption
     tall = card.width <= card.height * 1.02        # Defense and Scammer Cards: they sit higher, so a three-line caption never covers their bottom row
     if tall: target_h = 740 if card.width < card.height else 700
     s = target_h / card.height; cw, chh = int(card.width * s * (0.92 + 0.08 * k)), int(card.height * s * (0.92 + 0.08 * k))
     c = card.resize((cw, chh), Image.LANCZOS); x0 = int(W / 2 - cw / 2)
-    y0 = int(H / 2 - chh / 2 - (130 if tall else 70))
+    y0 = int(H / 2 - chh / 2 - (130 if tall else 100))
     m = c.split()[3].point(lambda v: int(v * 0.4)).filter(ImageFilter.GaussianBlur(18)); img.paste((30, 28, 26), (x0 + 12, y0 + 26), m)
     img.alpha_composite(c, (x0, y0))
     d = ImageDraw.Draw(img); pulse = 0.65 + 0.35 * math.sin(t * 5)

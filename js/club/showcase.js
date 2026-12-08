@@ -1,8 +1,8 @@
 /*
  * Scamboo Club — things you can take down and look at closely.
  *
- * - The evidence board: 18 separate polaroids pinned to cork with red string.
- * - The defense shield: a big neon shield on the wall holding the 10 Defense Cards.
+ * - The evidence board: 27 separate polaroids pinned to cork, with red string between victims who fall for the same trick.
+ * - The defense shield: a big neon shield on the wall holding the 15 Defense Cards.
  * - pick(key, rectFn): the item comes off the wall and flies to the camera, so it
  *   lands exactly inside a screen rectangle (the HTML close-up card sits beside
  *   it); the room is dimmed behind it. drop() puts it back.
@@ -51,21 +51,27 @@
       var grp = new THREE.Group();
       var cork = new THREE.Mesh(new THREE.PlaneGeometry(2.36, 1.42), new THREE.MeshStandardMaterial({ map: corkTex, roughness: 0.95 }));
       cork.receiveShadow = true; grp.add(cork);
-      var PW = 0.3, PH = 0.36, pins = [];
+      var COLS = 9, PW = 0.228, PH = PW * 614 / 512, pins = [];
       D.VICTIMS.forEach(function (v, i) {
-        var c = i % 6, r = Math.floor(i / 6);
-        var x = -0.95 + c * 0.38 + (r === 1 ? 0.03 : 0), y = 0.31 - r * 0.42;
+        var c = i % COLS, r = Math.floor(i / COLS);
+        var x = -1.02 + c * 0.255 + (r === 1 ? 0.012 : 0), y = 0.4 - r * 0.43;
         var g2 = new THREE.Group(); g2.position.set(x, y, 0.012); g2.rotation.z = (((i * 37) % 9) - 4) * 0.018;
         var front = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), lit(polaroidTex(v), 0.12)); front.castShadow = true;
         var back = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), paperBack); back.rotation.y = Math.PI;
         g2.add(front, back); grp.add(g2);
         register('victim', v.id, g2, PW, PH);
         var pin = new THREE.Mesh(new THREE.SphereGeometry(0.018, 12, 10), new THREE.MeshStandardMaterial({ color: 0xd4142a, roughness: 0.3, metalness: 0.2 }));
-        pin.position.set(x, y + 0.155, 0.03); grp.add(pin); pins.push(pin.position);
+        pin.position.set(x, y + PH / 2 - 0.025, 0.03); grp.add(pin); pins.push(pin.position);
       });
-      // red string between pins (it stays when a photo is taken down)
-      var strM = new THREE.MeshStandardMaterial({ color: 0xc8102e, roughness: 0.6 });
-      [[0, 1], [1, 8], [2, 3], [3, 10], [4, 11], [5, 4], [6, 7], [7, 14], [8, 9], [9, 16], [10, 17], [12, 13], [13, 7], [15, 16], [2, 9], [11, 17]].forEach(function (pr) {
+      // red string between pins (it stays when a photo is taken down): neighbours who fall for the same trick
+      var strM = new THREE.MeshStandardMaterial({ color: 0xc8102e, roughness: 0.6 }), pairs = [];
+      function shares(a, b) { return Object.keys(D.VICTIMS[a].needs).some(function (t) { return D.VICTIMS[b].needs[t]; }); }
+      D.VICTIMS.forEach(function (v, i) {
+        if (i % COLS < COLS - 1 && i + 1 < D.VICTIMS.length && shares(i, i + 1)) pairs.push([i, i + 1]);
+        if (i + COLS < D.VICTIMS.length && shares(i, i + COLS)) pairs.push([i, i + COLS]);
+        else if (i % COLS < COLS - 1 && i + COLS + 1 < D.VICTIMS.length && shares(i, i + COLS + 1)) pairs.push([i, i + COLS + 1]);
+      });
+      pairs.forEach(function (pr) {
         var a = pins[pr[0]], b = pins[pr[1]], m = a.clone().add(b).multiplyScalar(0.5); m.y -= 0.05; m.z = 0.032;
         var curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(a.x, a.y, 0.032), m, new THREE.Vector3(b.x, b.y, 0.032));
         grp.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.0035, 5, false), strM));

@@ -207,8 +207,8 @@
     <//>`;
   }
   // the kit, sheet by sheet: [thumbnail, label, file, pages, size]
-  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 9, '2.0 MB'], ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
-                   ['victims', 'club.print.i.victims', 'victim-cards', 6, '5.4 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 6, '5.1 MB'],
+  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 9, '2.2 MB'], ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
+                   ['victims', 'club.print.i.victims', 'victim-cards', 8, '7.2 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 6, '5.1 MB'],
                    ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.7 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '0.7 MB']];
   function Print() {
     var a = A();

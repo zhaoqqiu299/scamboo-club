@@ -341,7 +341,7 @@
         <ul class="vc__needs" aria-label=${t('card.fallsFor')}>
           ${Object.keys(v.needs).map(function (k) {
             var have = c && !c.missing[k];
-            return html`<li class=${have ? 'have' : ''}><img src=${chipSrc(k)} alt="" width="200" height="200" />×${v.needs[k]}<span class="vh"> ${L(D.tactic[k].name)}${have ? ', ' + t('card.have') : ''}</span></li>`;
+            return html`<li class=${have ? 'have' : ''}><img src=${chipSrc(k)} alt="" width="200" height="200" />${v.needs[k] > 1 ? '×' + v.needs[k] : ''}<span class="vh"> ${L(D.tactic[k].name)}${have ? ', ' + t('card.have') : ''}</span></li>`;
           })}
         </ul>
         <div class="vc__foot">
@@ -568,7 +568,7 @@
       return html`<${U.Modal} title=${L(v.name)} kicker=${t('card.victim')} kickerIcon="info" id="insp-title" onClose=${a.closeModal}>
         <div class="detail"><img src=${U.asset('victims/' + m.id + '.webp')} alt="" width="150" height="150" />
           <div class="stack-sm"><p class="quote">“${L(v.quote)}”</p><p><strong>${t('card.weak')}: ${L(v.trait)}.</strong> ${L(v.desc)}</p>
-            <p><strong>${t('card.fallsFor')}:</strong></p><${U.ChipList} ids=${Object.keys(v.needs)} counts=${v.needs} showOne=${true} />
+            <p><strong>${t('card.fallsFor')}:</strong></p><${U.ChipList} ids=${Object.keys(v.needs)} counts=${v.needs} />
             ${inPlay ? html`<p class=${'callout' + (E.costFor(g, 0, m.id).affordable ? ' callout--good' : '')}>${needText(g, m.id)}</p>` : null}
             <p><span class="coin" style="display:inline-grid;vertical-align:middle">${v.score}</span> ${plural('card.worth', v.score)}</p>
             <p class="callout"><strong>${t('g.realLife')}:</strong> ${L(v.real)}</p><div><${U.ReadAloud} text=${SB.cards.victimSpeech(m.id)} /></div></div></div>

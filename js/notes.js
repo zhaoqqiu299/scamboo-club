@@ -36,6 +36,7 @@
     title: 'Design notes',
     lead: 'The Scamboo Club turns a scam-awareness board game into an explorable 3D space and an accessible digital game. Visitors wander a neon club where every object explains one idea of the game, meet six scammer characters, and then sit down at the table to play with them. Players take the scammer’s role, collect the psychological tricks real scammers use, and block each other with real-life defenses.',
     sections: [
+      { id: 'team', h: 'The team', blocks: ['Scamboo! was made by (in order of last name):', { list: ['Yuina Iseki', 'Saharat Laksanasut', 'Olu Oyetoke', 'Rachel Zhao'] }] },
       { id: 'problem', h: 'The problem', blocks: [
         'Scams are a growing harm, and older adults lose the most per incident. In 2025, people aged 60 and over reported $7.7 billion in losses to the FBI’s Internet Crime Complaint Center, a 59% rise from 2024. The Federal Trade Commission received reports of more than $3 billion in losses from adults 60+, and estimates the true figure is many times higher because most fraud is never reported.',
         'Most scam-awareness materials are lists of warnings. They tell people what to avoid, but they rarely let people practice noticing manipulation while it is happening. Research on psychological inoculation suggests a more active approach: people resist manipulation better after they have seen, in a weakened and safe form, how the technique works from the inside.'
@@ -139,6 +140,7 @@
     title: '设计说明',
     lead: 'Scamboo 俱乐部把一款防诈骗桌游变成可以探索的3D空间和无障碍的电子游戏。访客在霓虹俱乐部里四处走走，每件物品讲述游戏的一个理念，还能认识六位骗子角色，然后坐到牌桌边和他们一起玩。玩家扮演骗子，收集真实骗子使用的心理套路，再用现实中的防骗方法互相阻止。',
     sections: [
+      { id: 'team', h: '制作团队', blocks: ['Scamboo! 的制作团队（按姓氏首字母排序）：', { list: ['Yuina Iseki', 'Saharat Laksanasut', 'Olu Oyetoke', 'Rachel Zhao'] }] },
       { id: 'problem', h: '要解决的问题', blocks: [
         '诈骗造成的伤害在不断增加，而老年人每次被骗的损失最大。2025年，美国60岁及以上人群向FBI互联网犯罪投诉中心报告的损失达77亿美元，比2024年增长59%。美国联邦贸易委员会收到的60岁以上成年人报告的损失超过30亿美元，并估计实际数字要高出许多倍，因为大多数诈骗从未被报告。',
         '大多数防骗宣传材料是一张张警示清单。它们告诉人们要避开什么，却很少让人练习在被操控的当下察觉套路。“心理免疫”研究提出了更主动的方法：当人们以弱化、安全的形式从内部看过一种操控技巧如何运作之后，就更能抵抗它。'
@@ -242,6 +244,7 @@
     title: 'Notas de diseño',
     lead: 'El Club Scamboo convierte un juego de mesa de prevención de estafas en un espacio 3D explorable y en un juego digital accesible. Los visitantes recorren un club de neón donde cada objeto explica una idea del juego, conocen a seis personajes estafadores y luego se sientan a la mesa para jugar con ellos. Los jugadores asumen el papel del estafador, recogen los trucos psicológicos que usan los estafadores reales y se bloquean entre sí con defensas de la vida real.',
     sections: [
+      { id: 'team', h: 'El equipo', blocks: ['Scamboo! fue creado por (en orden de apellido):', { list: ['Yuina Iseki', 'Saharat Laksanasut', 'Olu Oyetoke', 'Rachel Zhao'] }] },
       { id: 'problem', h: 'El problema', blocks: [
         'Las estafas causan un daño cada vez mayor, y las personas mayores son las que más pierden en cada caso. En 2025, las personas de 60 años o más declararon al Internet Crime Complaint Center del FBI pérdidas por 7700 millones de dólares, un aumento del 59 % respecto a 2024. La Comisión Federal de Comercio (FTC) recibió denuncias de más de 3000 millones de dólares en pérdidas de adultos de 60 años o más, y calcula que la cifra real es muchas veces mayor, porque la mayoría de los fraudes nunca se denuncian.',
         'La mayoría de los materiales sobre estafas son listas de advertencias. Dicen a las personas qué deben evitar, pero rara vez les permiten practicar cómo detectar la manipulación mientras está ocurriendo. La investigación sobre la inoculación psicológica propone un enfoque más activo: las personas resisten mejor la manipulación después de haber visto, de forma atenuada y segura, cómo funciona la técnica desde dentro.'

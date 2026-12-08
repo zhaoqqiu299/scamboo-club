@@ -6,9 +6,10 @@ The onboarding video teaches the tabletop game from its working rules document, 
 It has seven chapters, each opened by a two-second title card (`chapter()` in the script): What's in the box, Set up,
 The goal, Your turn, Attempt a scam, Key rules, How to win.
 
-1. Inputs, in one folder (`ASSETS`): `cards/` (every printed Victim and Scammer Card cropped from the card PDFs at
-   300 dpi, plus `back-victim` and `back-scammer`, then repainted in the new layout with the 3D-printed chips by
-   `tools/cards.py`; the same faces go on the kit's card PDFs with `tools/kit-cards.py`. The 15 Defense Cards and
+1. Inputs, in one folder (`ASSETS`): `cards/` (the 27 Victim Cards and `back-victim` cut out of the official sheet,
+   `assets/print/scamboo-victim-cards.pdf`, by `tools/victim-cards.py`; every Scammer Card cropped from its card PDF
+   at 300 dpi, plus `back-scammer`, then repainted in the new layout with the 3D-printed chips by `tools/cards.py`,
+   the same faces as the kit's scammer PDF from `tools/kit-cards.py`. The 15 Defense Cards and
    `back-defense` come straight from the official sheet, `assets/print/scamboo-defense-cards.pdf`, cut out by
    `tools/defense-cards.py`), `chips/` (the 3D chips rendered top-down from `js/club/chip3d.js`, one PNG per tactic
    id), `board/board-top-view.png` and `renders/` (`01_A2_assembled.png`, `06_chips_all_ten.png`,

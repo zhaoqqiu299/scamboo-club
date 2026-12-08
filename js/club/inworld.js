@@ -161,19 +161,69 @@
     var r = bookRect(); if (!r.narrow) return r;
     var asp = 1 / 0.66, w = r.w, h = w / asp; return { x: r.x, y: r.y + (r.h - h) / 2, w: w, h: h };
   }
-  function RulesBook() {
-    var pics = [U.asset('scammers/scamboo.webp'), U.asset('victims/lonely-lizard.webp'), U.asset('chips/urgency.svg'), U.asset('scammers/officer-whang.webp'), U.asset('defense/verify-identity.webp'), U.asset('chips/money-reward.svg')];
-    return html`<${U.Fragment}>
-      <h2 id="book-title" class="book__h1">${t('club.rules.title')}</h2>
-      <p class="book__lead">${t('iw.rules.lead')}</p>
-      ${[1, 2, 3, 4, 5, 6].map(function (n, i) {
-        return html`<section class="book__step"><img src=${pics[i]} alt="" width="160" height="160" /><div><h3><span class="book__n">${n}</span>${t('tour.' + n + 't')}</h3><p>${t('tour.' + n + 'b')}</p></div></section>`;
-      })}
-      <h3 class="book__h2">${t('rules.bg')}</h3>
-      <p class="book__callout">${t('rules.bgNote')}</p>
-      <ol class="book__rules">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return html`<li>${t('rules.b' + n)}</li>`; })}</ol>
-      <p><a href=${A().kitUrl('rules')} download="Scamboo-rules.pdf">${t('rules.pdf')}</a></p>
-    <//>`;
+  /* ---------------- the rules book: the pages of the printed Rules of Play ----------------
+   * The same pages as the PDF in the kit (tools/rules-book.py), so players only learn one layout.
+   * English first, whatever the site's language; Chinese and Spanish are one tap away. */
+  var RULES = { data: null, wait: null }, rulesLang = 'en';
+  var RULE_LANGS = [['en', 'English', 'en'], ['zh', '中文', 'zh-Hans'], ['es', 'Español', 'es']];
+  function useRulesPages() {
+    var st = useState(RULES.data), d = st[0], set = st[1];
+    useEffect(function () {
+      if (RULES.data) return;
+      if (!RULES.wait) RULES.wait = fetch(U.asset('rules/pages.json')).then(function (r) { return r.json(); }).then(function (j) { RULES.data = j; return j; });
+      var live = true; RULES.wait.then(function (j) { if (live) set(j); }).catch(function () {});
+      return function () { live = false; };
+    }, []);
+    return d;
+  }
+  function useRulesLang() {
+    var st = useState(rulesLang), lang = st[0], set = st[1];
+    return [lang, function (l) { rulesLang = l; set(l); }];
+  }
+  function pageSrc(lang, n, w) { return U.asset('rules/' + lang + '-' + n + '-' + w + '.webp'); }
+  /* one spread: perView pages from index first; a tap on a page zooms in */
+  function RulesSpread(props) {
+    var pages = props.pages || [], tag = RULE_LANGS.filter(function (x) { return x[0] === props.lang; })[0][2], slots = [];
+    for (var i = 0; i < props.perView; i++) slots.push(pages[props.first + i] || null);
+    return html`<div class="rbook__spread" style=${'gap:' + (props.gap || 0) + 'px'}>${slots.map(function (pg, i) {
+      if (!pg) return html`<div class="rpage rpage--blank" aria-hidden="true"></div>`;
+      var fit = '';
+      if (props.box) {   // the largest page that fits the book's page, keeping the paper's shape
+        var bw = (props.box.w - (props.gap || 0) * (props.perView - 1)) / props.perView, bh = props.box.h, ar = pg.w / pg.h;
+        fit = bw / bh > ar ? 'width:' + Math.floor(bh * ar) + 'px;height:' + Math.floor(bh) + 'px' : 'width:' + Math.floor(bw) + 'px;height:' + Math.floor(bw / ar) + 'px';
+      }
+      return html`<figure class="rpage">
+        <button type="button" class="rpage__btn" style=${fit} aria-label=${t('rules.zoom', { n: pg.n })} onClick=${function () { props.onZoom(props.first + i); }}>
+          <img src=${pageSrc(props.lang, pg.n, 800)} srcset=${pageSrc(props.lang, pg.n, 800) + ' 800w, ' + pageSrc(props.lang, pg.n, 1600) + ' 1600w'} sizes=${props.perView > 1 ? '50vw' : '100vw'} alt="" width=${pg.w} height=${pg.h} />
+        </button>
+        <figcaption class="vh" lang=${tag}>${t('iw.page', { n: pg.n, total: pages.length })}. ${pg.text}</figcaption>
+      </figure>`;
+    })}</div>`;
+  }
+  function RulesLangs(props) {
+    return html`<div class="seg-pill rbook__langs" role="group" aria-label=${t('rules.lang')}>${RULE_LANGS.map(function (x) {
+      return html`<button type="button" lang=${x[2]} aria-pressed=${props.lang === x[0] ? 'true' : 'false'} onClick=${function () { props.set(x[0]); }}>${x[1]}</button>`;
+    })}</div>`;
+  }
+  /* a page at full width, to read the small print */
+  function RulesZoom(props) {
+    var pages = props.pages, k = props.at, pg = pages[k], box = useRef(null), closeRef = useRef(null); closeRef.current = props.close;
+    useEffect(function () { if (box.current) { box.current.scrollTop = 0; box.current.focus({ preventScroll: true }); } }, [k, props.lang]);
+    useEffect(function () {   // Escape steps back to the book, and no further
+      function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeRef.current(); } }
+      root.addEventListener('keydown', onKey, true); return function () { root.removeEventListener('keydown', onKey, true); };
+    }, []);
+    return html`<div class="rzoom" role="dialog" aria-modal="true" aria-label=${t('rules.zoomed', { n: pg.n, total: pages.length })}>
+      <div class="rzoom__bar">
+        <button type="button" class="btn" disabled=${k <= 0} onClick=${function () { props.go(k - 1); }}><${U.Icon} name="back" />${t('iw.prevPage')}</button>
+        <span class="tnum" aria-live="polite">${t('iw.page', { n: pg.n, total: pages.length })}</span>
+        <button type="button" class="btn" disabled=${k >= pages.length - 1} onClick=${function () { props.go(k + 1); }}>${t('iw.nextPage')}<${U.Icon} name="next" /></button>
+        <button type="button" class="btn btn--gold" onClick=${props.close}><${U.Icon} name="close" />${t('rules.unzoom')}</button>
+      </div>
+      <div class="rzoom__scroll" ref=${box} tabindex="0" aria-label=${t('rules.zoomed', { n: pg.n, total: pages.length })}>
+        <img src=${pageSrc(props.lang, pg.n, 1600)} alt="" width=${pg.w} height=${pg.h} />
+      </div>
+    </div>`;
   }
   function NotesBook() {
     var doc = SB.notes[SB.i18n.lang()] || SB.notes.en;
@@ -200,8 +250,11 @@
     var tp = useState(1), total = tp[0], setTotal = tp[1];
     var ref = useRef(null), flow = useRef(null), closing = useRef(false);
     useResize();
-    var r = bookRect(), perView = r.narrow ? 1 : 2, pad = r.narrow ? 20 : Math.round(r.w * 0.045), gap = pad * 2;
+    var rules = kind === 'rules', pages = useRulesPages(), rl = useRulesLang(), lang = rl[0];
+    var zm = useState(null), zoom = zm[0], setZoom = zm[1], zoomRef = useRef(null); zoomRef.current = zoom;
+    var r = bookRect(), perView = r.narrow ? 1 : 2, pad = r.narrow ? 20 : Math.round(r.w * (rules ? 0.022 : 0.045)), gap = pad * 2;
     var viewW = r.w - pad * 2, colW = (viewW - gap * (perView - 1)) / perView, innerH = Math.floor(r.h - pad * 2 - (r.narrow ? 0 : 6));
+    var list = rules && pages ? pages[lang] : null;
     useEffect(function () {
       if (club()) club().openBook(kind, book3dRect, function () { setOpen(true); });
       else setOpen(true);
@@ -209,6 +262,7 @@
       return function () { clearTimeout(safety); if (!closing.current && club()) club().closeBook(kind); };
     }, []);
     useLayoutEffect(function () {
+      if (rules) { var m = list ? Math.max(1, Math.ceil(list.length / perView)) : 1; if (m !== total) setTotal(m); if (spread > m - 1) setSpread(m - 1); return; }
       var f = flow.current; if (!f || !open) return;
       var cols = Math.max(1, Math.round((f.scrollWidth + gap) / (colW + gap)));
       var n = Math.max(1, Math.ceil(cols / perView)); if (n !== total) setTotal(n);
@@ -220,23 +274,29 @@
       if (club()) club().closeBook(kind, mine); else mine();
     }
     function go(d) { setSpread(function (s) { return Math.max(0, Math.min(total - 1, s + d)); }); if (SB.sound) SB.sound.sfx('tick'); }
-    useDialog(ref, close, { ArrowLeft: function () { go(-1); }, ArrowRight: function () { go(1); } });
+    useDialog(ref, function () { if (zoomRef.current != null) setZoom(null); else close(); }, { ArrowLeft: function () { if (zoomRef.current == null) go(-1); }, ArrowRight: function () { if (zoomRef.current == null) go(1); } });
+    function setLang(l) { rl[1](l); setSpread(0); setZoom(null); }
     var shift = spread * (viewW + gap);
-    var label = perView === 2 ? t('iw.pages', { a: spread * 2 + 1, b: Math.min(spread * 2 + 2, total * 2), total: total * 2 }) : t('iw.page', { n: spread + 1, total: total });
+    var nPages = list ? list.length : total * perView, pa = spread * perView + 1, pb = Math.min(spread * perView + perView, nPages);
+    var label = perView === 2 && pb > pa ? t('iw.pages', { a: pa, b: pb, total: nPages }) : t('iw.page', { n: pa, total: rules ? nPages : total });
     return html`<div class="book-root" ref=${ref} role="dialog" aria-modal="true" aria-labelledby="book-title">
       <div class=${'book' + (open ? ' book--open' : '') + (r.narrow ? ' book--narrow' : '')} style=${px(r)}>
         <div class="book__view" style=${'left:' + pad + 'px;top:' + pad + 'px;right:' + pad + 'px;bottom:' + pad + 'px'}>
-          <div class="book__flow" ref=${flow} tabindex="0" style=${'height:' + innerH + 'px;column-count:' + perView + ';column-gap:' + gap + 'px;transform:translateX(' + (-shift) + 'px)'}>
-            ${kind === 'rules' ? html`<${RulesBook} />` : html`<${NotesBook} />`}
-          </div>
+          ${rules ? html`<div class="rbook"><h2 id="book-title" class="vh">${t('club.rules.title')}</h2>
+              ${list ? html`<${RulesSpread} pages=${list} lang=${lang} first=${spread * perView} perView=${perView} gap=${gap} box=${{ w: viewW, h: innerH }} onZoom=${setZoom} />` : html`<p class="rbook__wait">${t('rules.loading')}</p>`}</div>`
+            : html`<div class="book__flow" ref=${flow} tabindex="0" style=${'height:' + innerH + 'px;column-count:' + perView + ';column-gap:' + gap + 'px;transform:translateX(' + (-shift) + 'px)'}>
+            <${NotesBook} />
+          </div>`}
         </div>
       </div>
       <nav class="book-nav" aria-label=${t('iw.bookNav')} style=${'top:' + Math.round(r.y + r.h + 12) + 'px'}>
         <button type="button" class="btn" disabled=${spread <= 0} onClick=${function () { go(-1); }}><${U.Icon} name="back" />${t('iw.prevPage')}</button>
         <span class="tnum book-nav__n" aria-live="polite">${label}</span>
         <button type="button" class="btn" disabled=${spread >= total - 1} onClick=${function () { go(1); }}>${t('iw.nextPage')}<${U.Icon} name="next" /></button>
+        ${rules ? html`<${RulesLangs} lang=${lang} set=${setLang} /><a class="btn" href=${a.kitUrl('rules')} download="Scamboo-rules.pdf"><${U.Icon} name="download" />PDF</a>` : null}
         <button type="button" class="btn btn--gold" onClick=${close}><${U.Icon} name="book" />${t('iw.closeBook')}</button>
       </nav>
+      ${rules && list && zoom != null ? html`<${RulesZoom} pages=${list} lang=${lang} at=${zoom} go=${setZoom} close=${function () { setZoom(null); }} />` : null}
     </div>`;
   }
 
@@ -279,5 +339,29 @@
     return null;
   }
 
-  SB.inworld = { kinds: ['victims', 'defenses', 'tricks', 'why', 'rules', 'notes'], InWorld: InWorld };
+  /* the same book on the plain page (no 3D): a spread of two pages, or one on a narrow screen */
+  function RulesViewer() {
+    var a = A(), pages = useRulesPages(), rl = useRulesLang(), lang = rl[0];
+    var sp = useState(0), spread = sp[0], setSpread = sp[1], zm = useState(null), zoom = zm[0], setZoom = zm[1];
+    useResize();
+    var perView = root.innerWidth >= 900 ? 2 : 1, list = pages ? pages[lang] : null, total = list ? Math.ceil(list.length / perView) : 1;
+    var at = Math.min(spread, total - 1);
+    var n = list ? list.length : 1, pa = at * perView + 1, pb = Math.min(at * perView + perView, n);
+    var label = pb > pa ? t('iw.pages', { a: pa, b: pb, total: n }) : t('iw.page', { n: pa, total: n });
+    return html`<div class="stack">
+      <${RulesLangs} lang=${lang} set=${function (l) { rl[1](l); setSpread(0); }} />
+      <div class=${'rbook rbook--plain' + (perView === 2 ? ' rbook--two' : '')}>
+        ${list ? html`<${RulesSpread} pages=${list} lang=${lang} first=${at * perView} perView=${perView} gap=${perView === 2 ? 28 : 0} onZoom=${setZoom} />` : html`<p class="rbook__wait">${t('rules.loading')}</p>`}
+      </div>
+      <nav class="row rbook__nav" aria-label=${t('iw.bookNav')}>
+        <button type="button" class="btn" disabled=${at <= 0} onClick=${function () { setSpread(at - 1); }}><${U.Icon} name="back" />${t('iw.prevPage')}</button>
+        <span class="tnum" aria-live="polite">${label}</span>
+        <button type="button" class="btn" disabled=${at >= total - 1} onClick=${function () { setSpread(at + 1); }}>${t('iw.nextPage')}<${U.Icon} name="next" /></button>
+      </nav>
+      <p class="muted" style="font-size:var(--t-sm)">${t('rules.tapZoom')}</p>
+      ${list && zoom != null ? html`<${RulesZoom} pages=${list} lang=${lang} at=${zoom} go=${setZoom} close=${function () { setZoom(null); }} />` : null}
+    </div>`;
+  }
+
+  SB.inworld = { kinds: ['victims', 'defenses', 'tricks', 'why', 'rules', 'notes'], InWorld: InWorld, RulesViewer: RulesViewer };
 })(window);

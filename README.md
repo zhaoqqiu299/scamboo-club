@@ -18,7 +18,7 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
   raised ring, icon, braille and name. Cards are their printed sizes and layouts in every language, and every player has
   a Player Mat in the 3D-printed style (Scammer Profile and Defense Card slots, ten chip wells, and a point track
   0–10 whose white peg moves when they score). Chips fly to whoever takes them and victim cards slide to whoever
-  scams them. You play against the regulars (18 victims, 10 tricks, 15 Defense Cards with three tactics each, a card
+  scams them. You play against the regulars (27 victims, each vulnerable to 1–3 tactics, 10 tricks, 15 Defense Cards with three tactics each, a card
   blocks if any of its three is used; 10-chip limit; first to 6 or 10).
   Three short steps before the first turn, a hint for the next move, and real buttons over every chip and card.
 - **Video guide:** how to play the *board game*, following its working rules document (about 3½ minutes; English,
@@ -31,11 +31,14 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
   voice-over (an open-source speech model, Kokoro) over light music, and captions in the picture; one button switches
   to the music-only cut at the same moment, and the dialog has a transcript. `tools/video/tabletop.py` and
   `tools/video/voice.py` make it (see `tools/video/README.md`). The club's own table plays a shorter version of the
-  rules for learning the tricks; the rulebook in the room says so and lists the board game's full rules.
+  rules for learning the tricks. How to play opens the printed Rules of Play as a book: the same pages as the PDF in the
+  kit, so players learn one layout (English first; 中文 and Español one tap away; tap a page to read it larger).
+  `tools/rules-book.py` turns the PDF into those pages.
 - **Print & Play:** a stand in the room, a button that is always on screen and the end of every game lead to the
-  free kit (`assets/print/scamboo-print-and-play.pdf`, 29 pages): the Rules of Play in English, Chinese and Spanish (`tools/kit-rules.js`, with the pictures from the rules document in `tools/rules-art/`), the Board Mat (one
-  large page or three tiles), Victim and Scammer Cards (the card faces in the new layout with the 3D-printed chips,
-  `tools/cards.py` and `tools/kit-cards.py`), the 15 Defense Cards (the official sheet, three tactics on each card;
+  free kit (`assets/print/scamboo-print-and-play.pdf`, 31 pages): the Rules of Play in English, Chinese and Spanish (`tools/kit-rules.js`, with the pictures from the rules document in `tools/rules-art/`), the Board Mat (one
+  large page or three tiles), the 27 Victim Cards (the official sheet; `tools/victim-cards.py` cuts out their faces for
+  the video and the rules, and each victim's picture for the site), the Scammer Cards (the card faces in the new layout
+  with the 3D-printed chips, `tools/cards.py` and `tools/kit-cards.py`), the 15 Defense Cards (the official sheet, three tactics on each card;
   `tools/defense-cards.py` cuts its faces out for the video and the rules), and 50 paper chips, 5 of each tactic, with the 3D-printed chips'
   artwork (`tools/kit-chips.js`).
   Each part is also its own PDF. The section also shows the 3D-printed edition (tactile chips, braille, notched wells).
@@ -50,14 +53,14 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
 |---|---|
 | Neon sign | (decoration) |
 | Glass case of chips | The 10 tricks (take a chip out to look closer) |
-| Evidence board | The victims (18 polaroids: take one off the board) |
+| Evidence board | The victims (27 polaroids, strung together where they share a weak spot: take one off the board) |
 | Shield on the back wall | The defenses (take a card off the shield) |
 | The six standees | The regulars |
 | Scam News TV | Why it matters (a short narrated report with captions) |
 | Red rotary phone | Answer a scam call (a different regular calls each time) |
-| Rulebook on the shelf | How to play (the book flies out and opens) |
+| Rulebook on the shelf | How to play (the printed rules fly out as a book, English first) |
 | Print & Play stand (by the left wall) | Download the print-at-home kit |
-| Notebook on the desk | Designer’s notes (opens as a book) |
+| Notebook on the desk | Designer’s notes (opens as a book; starts with the team) |
 | Game table | Take a seat, then play on the table |
 
 ## Run it

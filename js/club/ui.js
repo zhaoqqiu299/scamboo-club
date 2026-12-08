@@ -154,15 +154,10 @@
       <p class="muted" style="font-size:var(--t-sm)">${t('club.call.tricks')}:</p><${U.ChipList} ids=${D.TACTIC_IDS.filter(function (k) { return used[k]; })} size="sm" />
     <//>`;
   }
-  function RulesBody() {
-    var steps = [1, 2, 3, 4, 5, 6];
+  function RulesBody() {   // the printed Rules of Play, as a book (English first)
     return html`<div class="stack">
-      <ol class="steps3">${steps.map(function (n) { return html`<li><b>${t('tour.' + n + 't')}</b><br /><span style="font-size:var(--t-sm)">${t('tour.' + n + 'b')}</span></li>`; })}</ol>
-      <h3 style="font-family:var(--font-display);font-weight:400;font-size:var(--t-lg);color:var(--gold)">${t('rules.bg')}</h3>
-      <p class="callout">${t('rules.bgNote')}</p>
-      <ol class="stack-sm">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return html`<li>${t('rules.b' + n)}</li>`; })}</ol>
+      <${SB.inworld.RulesViewer} />
       <div class="row"><${WatchGuide} /><a class="btn btn--ghost" href=${A().kitUrl('rules')} download="Scamboo-rules.pdf"><${U.Icon} name="download" />${t('rules.pdf')}</a></div>
-      <div><${U.ReadAloud} text=${steps.map(function (n) { return t('tour.' + n + 't') + '. ' + t('tour.' + n + 'b'); }).join(' ')} /></div>
     </div>`;
   }
   function Notes() {

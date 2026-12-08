@@ -136,7 +136,7 @@
     'club.print.p3.b4': 'The table in this club is the same board with the same chips, so what you learn here works on the real one.',
     'club.print.p3.altBoard': 'The 3D-printed board, assembled: a dark board with a blue frame, five victim card wells across the top and the ten chip wells, the victim pile and the defense deck below.',
     'club.print.p3.altChips': 'The ten 3D-printed tactic chips in their colours, each with a raised icon, braille and its name.',
-    'club.print.p3.altBraille': 'Close-up of the Social Proof chip: raised braille dots, raised letters and notches around the edge.',
+    'club.print.p3.altBraille': 'Close-up of the Social Proof chip: raised braille dots, raised letters and notches around the edge.', 'club.print.p3.b5': 'Every player has a Player Mat: slots for the Scammer Card and the Defense Cards, ten chip wells, and a point track from 0 to 10 with a white peg that moves up as you score.', 'club.print.p3.altMat': 'The 3D-printed Player Mat from above: a dark mat with a blue frame, a Scammer Profile slot and a Defense Card slot at the top, ten round chip wells, and a row of holes numbered 0 to 10 along the bottom.', 'club.print.p3.altTracker': 'The point tracker: a small white peg with a round cap that fits the holes of the point track.',
 
     // reading voice
     'set.voicePick': 'Reading voice', 'set.voiceAuto': 'Most natural voice on this device', 'set.voiceTry': 'Try this voice',
@@ -268,7 +268,7 @@
     'club.print.p3.b4': '俱乐部里的牌桌用的就是这块游戏板和这些筹码，在这里学会的，在真的桌游上也一样用得上。',
     'club.print.p3.altBoard': '拼好的 3D 打印游戏板：深色板面、蓝色边框，上面一排是五个受害者卡槽，下面是十个筹码槽、受害者牌堆和防御牌堆。',
     'club.print.p3.altChips': '十枚 3D 打印的骗术筹码，各有颜色，上面有凸起的图标、盲文和名称。',
-    'club.print.p3.altBraille': '“从众心理”筹码的特写：凸起的盲文点、凸起的文字和边缘的刻口。',
+    'club.print.p3.altBraille': '“从众心理”筹码的特写：凸起的盲文点、凸起的文字和边缘的刻口。', 'club.print.p3.b5': '每位玩家都有一块玩家垫：骗子牌和防御牌各有卡槽，十个筹码圆槽，下面一排是 0 到 10 的计分轨，得分时白色的小插钉往前移。', 'club.print.p3.altMat': '3D 打印的玩家垫俯视图：深色垫子、蓝色边框，上方是骗子牌槽和防御牌槽，中间十个圆形筹码槽，下面一排是标着 0 到 10 的小孔。', 'club.print.p3.altTracker': '计分标记：一个带圆帽的白色小插钉，正好插进计分轨的小孔。',
 
     'set.voicePick': '朗读声音', 'set.voiceAuto': '本设备上最自然的声音', 'set.voiceTry': '试听',
     'set.voiceSample': '你好！我可以为你朗读卡牌和骗子的台词。',
@@ -406,7 +406,7 @@
     'club.print.p3.b4': 'La mesa de este club usa el mismo tablero con las mismas fichas, así que lo que aprendes aquí te sirve en el de verdad.',
     'club.print.p3.altBoard': 'El tablero impreso en 3D, montado: un tablero oscuro con marco azul, cinco huecos para cartas de víctima en la parte de arriba y, debajo, los diez huecos para fichas, el mazo de víctimas y el mazo de defensas.',
     'club.print.p3.altChips': 'Las diez fichas de táctica impresas en 3D, cada una de su color, con un icono en relieve, braille y su nombre.',
-    'club.print.p3.altBraille': 'Primer plano de la ficha de Prueba social: puntos de braille en relieve, letras en relieve y muescas en el borde.',
+    'club.print.p3.altBraille': 'Primer plano de la ficha de Prueba social: puntos de braille en relieve, letras en relieve y muescas en el borde.', 'club.print.p3.b5': 'Cada jugador tiene un tablero de jugador: huecos para la carta de estafador y las cartas de defensa, diez huecos para fichas y una pista de puntos del 0 al 10 con una clavija blanca que avanza cuando sumas puntos.', 'club.print.p3.altMat': 'El tablero de jugador impreso en 3D visto desde arriba: un tablero oscuro con marco azul, un hueco para la carta de estafador y otro para las cartas de defensa arriba, diez huecos redondos para fichas y una fila de agujeros numerados del 0 al 10 abajo.', 'club.print.p3.altTracker': 'El marcador de puntos: una pequeña clavija blanca con una cabeza redonda que encaja en los agujeros de la pista de puntos.',
 
     // reading voice
     'set.voicePick': 'Voz de lectura', 'set.voiceAuto': 'La voz más natural de este dispositivo', 'set.voiceTry': 'Probar esta voz',

@@ -608,7 +608,7 @@ details.more > summary { cursor: pointer; font-weight: 700; min-height: 2rem; di
 .iw { position: fixed; inset: 0; z-index: 22; pointer-events: none; }
 .iw > * { pointer-events: auto; }
 .iw-hits, .iw-hits li { list-style: none; margin: 0; padding: 0; }
-.hit--room { border-radius: 8px; }
+.hit--room { border-radius: 8px; min-width: 24px; min-height: 24px; }   /* WCAG 2.5.8: a small object far away still gets a 24 px target */
 .hit--room:hover, .hit--room:focus-visible { border-color: var(--gold); background: rgba(255,207,58,.08); box-shadow: 0 0 22px rgba(255,207,58,.65); }
 .iw-head { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px);
   display: flex; gap: .9rem; align-items: center; padding: .55rem .6rem .55rem 1.1rem; background: rgba(14, 8, 28, .88); border: 1px solid var(--line-2); border-radius: 20px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
@@ -683,4 +683,7 @@ img[src*="img/scammers/"] { background: linear-gradient(#3a4866, #263248); }
 /* v6: the 3D-printed edition in the Print & Play section */
 .p3d { margin: 0; border-radius: var(--r); overflow: hidden; border: 2px solid var(--line-2); background: #cfcdc9; }
 .p3d img { display: block; width: 100%; height: auto; }
-.p3d-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem; }
+.p3d-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.p3d-pair .p3d { display: flex; align-items: center; background: #c5c4c0; }
+.p3d-pair .p3d--light { background: #f7f7f7; }
+@media (max-width: 34rem) { .p3d-pair { grid-template-columns: 1fr; } }

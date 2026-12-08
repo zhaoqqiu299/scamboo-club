@@ -229,10 +229,14 @@
       <h3 class="h-gold">${t('club.print.p3.title')}</h3>
       <p>${t('club.print.p3.lead')}</p>
       <figure class="p3d"><img src=${U.asset('print3d/board.webp')} alt=${t('club.print.p3.altBoard')} width="960" height="473" loading="lazy" /></figure>
-      <ul class="stack-sm"><li>${t('club.print.p3.b1')}</li><li>${t('club.print.p3.b2')}</li><li>${t('club.print.p3.b3')}</li><li>${t('club.print.p3.b4')}</li></ul>
+      <ul class="stack-sm"><li>${t('club.print.p3.b1')}</li><li>${t('club.print.p3.b2')}</li><li>${t('club.print.p3.b3')}</li><li>${t('club.print.p3.b4')}</li><li>${t('club.print.p3.b5')}</li></ul>
       <div class="p3d-pair">
         <figure class="p3d"><img src=${U.asset('print3d/chips.webp')} alt=${t('club.print.p3.altChips')} width="960" height="440" loading="lazy" /></figure>
         <figure class="p3d"><img src=${U.asset('print3d/braille.webp')} alt=${t('club.print.p3.altBraille')} width="960" height="593" loading="lazy" /></figure>
+      </div>
+      <div class="p3d-pair">
+        <figure class="p3d p3d--light"><img src=${U.asset('print3d/mat.webp')} alt=${t('club.print.p3.altMat')} width="960" height="863" loading="lazy" /></figure>
+        <figure class="p3d p3d--light"><img src=${U.asset('print3d/tracker.webp')} alt=${t('club.print.p3.altTracker')} width="600" height="748" loading="lazy" /></figure>
       </div>
       <div class="row"><button type="button" class="btn" onClick=${function () { a.openSection('play'); }}><${U.Icon} name="play" />${t('club.print.tryFirst')}</button>
         <${U.ReadAloud} text=${t('club.print.title') + '. ' + t('club.print.lead') + ' ' + t('club.print.h1') + ' ' + t('club.print.h2') + ' ' + t('club.print.h3')} /></div>

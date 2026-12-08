@@ -205,6 +205,12 @@
   var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 9, '2.2 MB'], ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
                    ['victims', 'club.print.i.victims', 'victim-cards', 8, '7.2 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 6, '5.1 MB'],
                    ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.7 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '0.7 MB']];
+  // one picture of the 3D-printed edition, with its caption (club.print.p3.cap<k>) and description (club.print.p3.alt<k>)
+  function P3(p) {
+    return html`<figure class=${'p3d' + (p.light ? ' p3d--light' : '') + (p.dark ? ' p3d--dark' : '')}>
+      <span class="p3d__pic"><img src=${U.asset('print3d/' + p.src + '.webp')} alt=${t('club.print.p3.alt' + p.k)} width=${p.w} height=${p.h} loading="lazy" /></span>
+      <figcaption>${t('club.print.p3.cap' + p.k)}</figcaption></figure>`;
+  }
   function Print() {
     var a = A();
     return html`<${U.Fragment}>
@@ -223,16 +229,20 @@
       <p class="callout">${t('club.print.share')}</p>
       <h3 class="h-gold">${t('club.print.p3.title')}</h3>
       <p>${t('club.print.p3.lead')}</p>
-      <figure class="p3d"><img src=${U.asset('print3d/board.webp')} alt=${t('club.print.p3.altBoard')} width="960" height="473" loading="lazy" /></figure>
+      <${P3} src="board" w="960" h="473" k="Board" />
       <ul class="stack-sm"><li>${t('club.print.p3.b1')}</li><li>${t('club.print.p3.b2')}</li><li>${t('club.print.p3.b3')}</li><li>${t('club.print.p3.b4')}</li><li>${t('club.print.p3.b5')}</li></ul>
-      <div class="p3d-pair">
-        <figure class="p3d"><img src=${U.asset('print3d/chips.webp')} alt=${t('club.print.p3.altChips')} width="960" height="440" loading="lazy" /></figure>
-        <figure class="p3d"><img src=${U.asset('print3d/braille.webp')} alt=${t('club.print.p3.altBraille')} width="960" height="593" loading="lazy" /></figure>
-      </div>
-      <div class="p3d-pair">
-        <figure class="p3d p3d--light"><img src=${U.asset('print3d/mat.webp')} alt=${t('club.print.p3.altMat')} width="960" height="863" loading="lazy" /></figure>
-        <figure class="p3d p3d--light"><img src=${U.asset('print3d/tracker.webp')} alt=${t('club.print.p3.altTracker')} width="600" height="748" loading="lazy" /></figure>
-      </div>
+      <h4 class="p3d-h">${t('club.print.p3.hBoard')}</h4>
+      <${P3} src="top" w="960" h="660" k="Top" dark />
+      <div class="p3d-pair"><${P3} src="tiles" w="960" h="432" k="Tiles" /><${P3} src="joint" w="960" h="593" k="Joint" /></div>
+      <h4 class="p3d-h">${t('club.print.p3.hChips')}</h4>
+      <${P3} src="chips" w="960" h="440" k="Chips" />
+      <div class="p3d-pair"><${P3} src="wells" w="960" h="593" k="Wells" /><${P3} src="braille" w="960" h="593" k="Braille" /></div>
+      <figure class="p3d p3d--faces"><ul class="p3d-faces">${D.TACTICS.map(function (tac) {
+        return html`<li><img src=${chipSrc(tac.id)} alt="" width="72" height="72" loading="lazy" /><span>${L(tac.name)}</span></li>`; })}</ul>
+        <figcaption>${t('club.print.p3.capFaces')}</figcaption></figure>
+      <h4 class="p3d-h">${t('club.print.p3.hMat')}</h4>
+      <div class="p3d-pair"><${P3} src="mat" w="960" h="863" k="Mat" light /><${P3} src="tracker" w="600" h="748" k="Tracker" light /></div>
+      <${P3} src="mat-peg" w="960" h="331" k="MatPeg" light />
       <div class="row"><button type="button" class="btn" onClick=${function () { a.openSection('play'); }}><${U.Icon} name="play" />${t('club.print.tryFirst')}</button>
         <${U.ReadAloud} text=${t('club.print.title') + '. ' + t('club.print.lead') + ' ' + t('club.print.h1') + ' ' + t('club.print.h2') + ' ' + t('club.print.h3')} /></div>
     <//>`;

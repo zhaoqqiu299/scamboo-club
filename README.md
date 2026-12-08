@@ -41,7 +41,10 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
   with the 3D-printed chips, `tools/cards.py` and `tools/kit-cards.py`), the 15 Defense Cards (the official sheet, three tactics on each card;
   `tools/defense-cards.py` cuts its faces out for the video and the rules), and 50 paper chips, 5 of each tactic, with the 3D-printed chips'
   artwork (`tools/kit-chips.js`).
-  Each part is also its own PDF. The section also shows the 3D-printed edition (tactile chips, braille, notched wells).
+  Each part is also its own PDF. The section also shows the 3D-printed edition, every render from the team's 3D-print
+  files with a caption (`assets/img/print3d/`): the board put together and from above, its six print tiles and the
+  jigsaw joint between them, the ten chips, chips stacked in their wells, braille close up, the top of every chip, and
+  the Player Mat with its point track and peg.
 - **Access:** a menu reaches everything without the 3D room, a simple version opens automatically when a device
   cannot show 3D, a list view of the game table (the default on phones), text up to 200%, high contrast, reading fonts
   (Atkinson Hyperlegible, Lexend, OpenDyslexic), “wait for me” pacing, reduced motion, and read-aloud that picks the

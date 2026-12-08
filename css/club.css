@@ -705,9 +705,15 @@ img[src*="img/victims"] { background: linear-gradient(#efd38f, #e4c172); }
 img[src*="img/defense/"] { background: linear-gradient(#a8c7b6, #8fb3a0); object-fit: contain; }
 img[src*="img/scammers/"] { background: linear-gradient(#3a4866, #263248); }
 /* v6: the 3D-printed edition in the Print & Play section */
-.p3d { margin: 0; border-radius: var(--r); overflow: hidden; border: 2px solid var(--line-2); background: #cfcdc9; }
+.p3d { margin: 0; flex-shrink: 0; border-radius: var(--r); overflow: hidden; border: 2px solid var(--line-2); background: var(--glass-2); display: flex; flex-direction: column; }
+.p3d__pic { flex: 1; display: flex; align-items: center; background: #c5c4c0; }
+.p3d--light .p3d__pic { background: #f7f7f7; }
+.p3d--dark .p3d__pic { background: #2d2d2d; }
 .p3d img { display: block; width: 100%; height: auto; }
-.p3d-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-.p3d-pair .p3d { display: flex; align-items: center; background: #c5c4c0; }
-.p3d-pair .p3d--light { background: #f7f7f7; }
+.p3d figcaption { padding: .5rem .75rem .6rem; font-size: var(--t-sm); line-height: 1.45; color: var(--ink); border-top: 1px solid var(--line); }
+.p3d-h { font-family: var(--font-display); font-weight: 400; font-size: var(--t-md); color: var(--ink); margin-top: .4rem; }
+.p3d-pair { flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.p3d-faces { list-style: none; margin: 0; padding: .8rem .6rem .4rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7rem .4rem; }
+.p3d-faces li { margin: 0; display: flex; flex-direction: column; align-items: center; gap: .3rem; text-align: center; font-size: var(--t-sm); line-height: 1.25; color: var(--ink); }
+.p3d-faces img { width: min(100%, 4.5rem); height: auto; }
 @media (max-width: 34rem) { .p3d-pair { grid-template-columns: 1fr; } }

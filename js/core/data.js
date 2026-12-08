@@ -106,49 +106,69 @@
   ];
 
   /* ------------------------------------------------------------------ */
-  /* The 10 defense cards — each counters exactly one tactic              */
+  /* The 15 defense cards — each blocks ONE OF the three tactics on it    */
   /* ------------------------------------------------------------------ */
   var DEFENSES = [
-    { id: 'fact-check', img: 'fact-check', counters: 'socialProof',
+    { id: 'fact-check', img: 'fact-check', blocks: ['socialProof', 'authority', 'scarcity'],
       name: { en: 'Fact Check', zh: '查证事实', es: "Comprueba los datos" },
       tip: { en: 'Check before you trust.', zh: '先查证，再相信。', es: "Comprueba antes de confiar." },
-      desc: { en: 'Check whether reviews and endorsements are genuine.', zh: '核实评价和推荐是不是真的。', es: "Comprueba si las reseñas y las recomendaciones son reales." } },
-    { id: 'verify-identity', img: 'verify-identity', counters: 'falseIdentity',
+      desc: { en: 'Look for proof that reviews, claims and endorsements are real.', zh: '找找证据，确认评价、说法和推荐都是真的。', es: "Busca pruebas de que las reseñas, las afirmaciones y las recomendaciones son reales." } },
+    { id: 'verify-identity', img: 'verify-identity', blocks: ['falseIdentity', 'authority', 'flattery'],
       name: { en: 'Verify Identity', zh: '核实身份', es: "Verifica la identidad" },
       tip: { en: 'Make sure they’re real.', zh: '确认对方是真的。', es: "Asegúrate de que es quien dice ser." },
       desc: { en: 'Confirm who someone is through another channel.', zh: '通过其他渠道确认对方的身份。', es: "Confirma quién es alguien por otro canal." } },
-    { id: 'slow-down', img: 'slow-down', counters: 'urgency',
+    { id: 'slow-down', img: 'slow-down', blocks: ['urgency', 'fear', 'scarcity'],
       name: { en: 'Slow Down & Think', zh: '停一停想一想', es: "Para y piensa" },
       tip: { en: 'Pause before you act.', zh: '先停下，再行动。', es: "Haz una pausa antes de actuar." },
       desc: { en: 'Scammers rely on rush and pressure.', zh: '骗子靠的就是催促和压力。', es: "Los estafadores cuentan con las prisas y la presión." } },
-    { id: 'ask-a-friend', img: 'ask-a-friend', counters: 'reciprocity',
+    { id: 'ask-a-friend', img: 'ask-a-friend', blocks: ['reciprocity', 'secrecy', 'flattery'],
       name: { en: 'Ask a Friend', zh: '问问亲友', es: "Consulta a un amigo" },
       tip: { en: 'Get a second opinion.', zh: '听听别人的意见。', es: "Pide una segunda opinión." },
       desc: { en: 'A friend can remind you: a gift does not mean you owe a favor.', zh: '亲友会提醒你：收了礼物不代表欠人情。', es: "Un amigo puede recordarte que un regalo no significa que debas un favor." } },
-    { id: 'report-block', img: 'report-block', counters: 'flattery',
+    { id: 'report-block', img: 'report-block', blocks: ['flattery', 'falseIdentity', 'socialProof'],
       name: { en: 'Report & Block', zh: '举报拉黑', es: "Denuncia y bloquea" },
       tip: { en: 'Cut off the scam.', zh: '切断骗局。', es: "Corta la estafa." },
-      desc: { en: 'Block strangers who use compliments to manipulate you.', zh: '拉黑用甜言蜜语操控你的陌生人。', es: "Bloquea a los desconocidos que usan halagos para manipularte." } },
-    { id: 'change-password', img: 'change-password', counters: 'secrecy',
+      desc: { en: 'Block strangers who use compliments or fake profiles to manipulate you.', zh: '拉黑用甜言蜜语或假身份操控你的陌生人。', es: "Bloquea a los desconocidos que usan halagos o perfiles falsos para manipularte." } },
+    { id: 'change-password', img: 'change-password', blocks: ['secrecy', 'urgency', 'falseIdentity'],
       name: { en: 'Change Password', zh: '修改密码', es: "Cambia la contraseña" },
       tip: { en: 'Lock it back up.', zh: '重新锁好账户。', es: "Vuelve a cerrar con llave." },
       desc: { en: 'Asked to keep a login request secret? Change any password you exposed.', zh: '有人让你对登录请求保密？立刻修改可能泄露的密码。', es: "¿Te pidieron guardar en secreto una solicitud de acceso? Cambia cualquier contraseña que hayas expuesto." } },
-    { id: 'two-factor', img: 'two-factor', counters: 'authority',
+    { id: 'two-factor', img: 'two-factor', blocks: ['authority', 'urgency', 'secrecy'],
       name: { en: 'Two-Factor Authentication', zh: '双重验证', es: "Verificación en dos pasos" },
       tip: { en: 'Add a second lock.', zh: '多加一把锁。', es: "Añade una segunda cerradura." },
       desc: { en: 'An official-sounding request is no reason to approve a login.', zh: '听起来再“官方”的请求，也不是批准登录的理由。', es: "Que una petición suene oficial no es motivo para aprobar un inicio de sesión." } },
-    { id: 'block-card', img: 'block-card', counters: 'moneyReward',
+    { id: 'block-card', img: 'block-card', blocks: ['moneyReward', 'reciprocity', 'fear'],
       name: { en: 'Block Credit Card', zh: '冻结银行卡', es: "Bloquea la tarjeta" },
       tip: { en: 'Freeze the money trail.', zh: '冻结资金流向。', es: "Congela el rastro del dinero." },
       desc: { en: 'Freeze your card if a promised prize led to suspicious charges.', zh: '如果“中奖”之后出现可疑扣款，立即冻结银行卡。', es: "Bloquea tu tarjeta si un premio prometido trajo cargos sospechosos." } },
-    { id: 'refuse-otp', img: 'refuse-otp', counters: 'fear',
+    { id: 'refuse-otp', img: 'refuse-otp', blocks: ['fear', 'moneyReward', 'reciprocity'],
       name: { en: 'Refuse to Share OTP Code', zh: '拒绝透露验证码', es: "No compartas el código" },
       tip: { en: 'Your code is yours alone.', zh: '验证码只属于你自己。', es: "Tu código es solo tuyo." },
       desc: { en: 'Even when threatened, never share your one-time code.', zh: '即使被威胁，也绝不说出一次性验证码。', es: "Aunque te amenacen, nunca compartas tu código de un solo uso." } },
-    { id: 'fraud-alert', img: 'fraud-alert', counters: 'scarcity',
+    { id: 'fraud-alert', img: 'fraud-alert', blocks: ['scarcity', 'moneyReward', 'socialProof'],
       name: { en: 'Fraud Caution Alert', zh: '防诈警报', es: "Alerta de fraude" },
       tip: { en: 'Treat it as a red flag.', zh: '把它当作危险信号。', es: "Tómalo como una señal de alerta." },
-      desc: { en: 'Treat claims of limited stock or exclusive access as signals to check.', zh: '把“限量”“独家”之类的说法当作需要核实的信号。', es: "Toma lo de “existencias limitadas” o “acceso exclusivo” como señales para comprobar." } }
+      desc: { en: 'Treat claims of limited stock or exclusive access as signals to check.', zh: '把“限量”“独家”之类的说法当作需要核实的信号。', es: "Toma lo de “existencias limitadas” o “acceso exclusivo” como señales para comprobar." } },
+    { id: 'call-official', img: 'call-official', blocks: ['authority', 'falseIdentity', 'urgency'],
+      name: { en: 'Call the Official Number', zh: '打官方电话', es: "Llama al número oficial" },
+      tip: { en: 'Go to the source.', zh: '直接找源头。', es: "Ve a la fuente." },
+      desc: { en: 'Hang up and call the number on the real website or card.', zh: '先挂断，再拨打官网或银行卡上的号码。', es: "Cuelga y llama al número de la web o la tarjeta de verdad." } },
+    { id: 'sleep-on-it', img: 'sleep-on-it', blocks: ['urgency', 'scarcity', 'fear'],
+      name: { en: 'Sleep On It', zh: '睡一觉再说', es: "Consúltalo con la almohada" },
+      tip: { en: 'Real deals can wait.', zh: '真的好事等得起。', es: "Las ofertas de verdad pueden esperar." },
+      desc: { en: 'Wait a day. If it’s real, it will still be there tomorrow.', zh: '等一天。如果是真的，明天它还在。', es: "Espera un día. Si es real, mañana seguirá ahí." } },
+    { id: 'search-it-up', img: 'search-it-up', blocks: ['scarcity', 'socialProof', 'moneyReward'],
+      name: { en: 'Search It Up', zh: '上网查一查', es: "Búscalo en internet" },
+      tip: { en: 'Look before you leap.', zh: '先查清楚，再出手。', es: "Mira antes de saltar." },
+      desc: { en: 'Search the offer and read independent reviews first.', zh: '先搜一搜这个优惠，看看第三方的评价。', es: "Busca la oferta y lee primero reseñas independientes." } },
+    { id: 'too-good', img: 'too-good', blocks: ['flattery', 'reciprocity', 'falseIdentity'],
+      name: { en: 'Too Good to Be True', zh: '好得不像真的', es: "Demasiado bueno para ser verdad" },
+      tip: { en: 'Trust your doubts.', zh: '相信你的怀疑。', es: "Confía en tus dudas." },
+      desc: { en: 'Unexpected praise or gifts often come with a hidden ask.', zh: '突如其来的夸奖或礼物，背后往往藏着要求。', es: "Los halagos o regalos inesperados suelen traer una petición escondida." } },
+    { id: 'no-secrets', img: 'no-secrets', blocks: ['secrecy', 'flattery', 'authority'],
+      name: { en: 'No Secrets', zh: '不保密', es: "Sin secretos" },
+      tip: { en: 'Tell someone you trust.', zh: '告诉你信任的人。', es: "Cuéntaselo a alguien de confianza." },
+      desc: { en: 'Anyone who says “keep this between us” is a red flag.', zh: '谁说“这事只有你知我知”，谁就是危险信号。', es: "Quien te dice “que quede entre nosotros” es una señal de alerta." } }
   ];
 
   /* ------------------------------------------------------------------ */
@@ -341,9 +361,14 @@
     scammer: indexBy(SCAMMERS),
     victim: indexBy(VICTIMS),
     TACTIC_IDS: TACTICS.map(function (t) { return t.id; }),
-    /** Defense card that counters a given tactic */
-    defenseFor: function (tacticId) {
-      for (var i = 0; i < DEFENSES.length; i++) if (DEFENSES[i].counters === tacticId) return DEFENSES[i];
+    /** The defense cards that can block a given tactic (each card lists three) */
+    defensesFor: function (tacticId) {
+      return DEFENSES.filter(function (d) { return d.blocks.indexOf(tacticId) >= 0; });
+    },
+    /** The tactic a defense card blocks in a scam that uses `tactics` (first match on the card), or null */
+    blockOf: function (defenseId, tactics) {
+      var b = indexBy(DEFENSES)[defenseId].blocks;
+      for (var i = 0; i < b.length; i++) if (tactics.indexOf(b[i]) >= 0) return b[i];
       return null;
     }
   };

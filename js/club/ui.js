@@ -18,36 +18,22 @@
   };
 
   var NAV = [
-    ['about', 'text'], ['tricks', 'target'], ['victims', 'user'], ['defenses', 'shield'], ['regulars', 'mask'],
-    ['why', 'info'], ['call', 'call'], ['rules', 'book'], ['print', 'print'], ['notes', 'letter']
+    ['why', 'info'], ['tricks', 'target'], ['victims', 'user'], ['defenses', 'shield'], ['regulars', 'mask'],
+    ['call', 'call'], ['rules', 'book'], ['print', 'print'], ['notes', 'letter']
   ];
 
   /* ---------------- section bodies ---------------- */
-  function About() {
-    var a = A();
-    return html`<${U.Fragment}>
-      <p class="lead">${t('club.about.p1')}</p>
-      <p>${t('club.about.p2')}</p>
-      <h3 style="font-family:var(--font-display);font-weight:400;font-size:var(--t-lg);color:var(--gold)">${t('club.about.howTitle')}</h3>
-      <ol class="steps3"><li><b>${t('club.about.s1')}</b><br />${t('club.about.s1b')}</li><li><b>${t('club.about.s2')}</b><br />${t('club.about.s2b')}</li><li><b>${t('club.about.s3')}</b><br />${t('club.about.s3b')}</li></ol>
-      <p class="facts">${t('club.about.facts').split(' · ').map(function (f) { return html`<span class="tag">${f}</span>`; })}</p>
-      <h3 style="font-family:var(--font-display);font-weight:400;font-size:var(--t-lg);color:var(--gold)">${t('club.about.forTitle')}</h3>
-      <p>${t('club.about.for')}</p>
-      <div class="row"><button type="button" class="btn btn--gold btn--lg" onClick=${function () { a.openSection('play'); }}><${U.Icon} name="play" />${t('club.nav.play')}</button>
-        <${U.ReadAloud} text=${t('club.about.title') + ' ' + t('club.about.p1') + ' ' + t('club.about.p2')} /></div>
-    <//>`;
-  }
   function Tricks() {
     return html`<${U.Fragment}>
       <p class="lead">${t('club.tricks.lead')}</p>
       <div class="stack-sm">${D.TACTICS.map(function (tac) {
-        var def = D.defense[tac.defense];
+        var defs = D.defensesFor(tac.id);
         return html`<article class="item" aria-labelledby=${'tr-' + tac.id}>
           <div class="item__top"><img class="item__chip" src=${chipSrc(tac.id)} alt="" width="200" height="200" /><div><h3 id=${'tr-' + tac.id}>${L(tac.name)}</h3><p class="muted" style="font-size:var(--t-sm)">${L(tac.short)}</p></div></div>
           <p class="item__ex">${L(tac.example)}</p>
           <ul class="words" aria-label=${t('guide.sounds')}>${L(tac.phrases).map(function (w) { return html`<li>${w}</li>`; })}</ul>
           <p><strong>${t('guide.do')}:</strong> ${L(tac.todo)}</p>
-          <p class="muted" style="font-size:var(--t-sm)"><${U.Icon} name="shield" cls="inline-ico" /> ${t('guide.defense')}: ${L(def.name)}</p>
+          <p class="muted" style="font-size:var(--t-sm)"><${U.Icon} name="shield" cls="inline-ico" /> ${t('guide.defense')}: ${defs.map(function (d) { return L(d.name); }).join(' · ')}</p>
           <div><${U.ReadAloud} text=${L(tac.name) + '. ' + L(tac.short) + ' ' + L(tac.example) + ' ' + L(tac.todo)} what=${L(tac.name)} compact=${true} /></div>
         </article>`;
       })}</div>
@@ -74,7 +60,7 @@
         return html`<article class="item" aria-labelledby=${'de-' + d.id}>
           <img src=${U.asset('defense/' + d.img + '.webp')} alt="" width="250" height="220" loading="lazy" style="border-radius:12px;aspect-ratio:25/22;object-fit:cover" />
           <h3 id=${'de-' + d.id}>${L(d.name)}</h3><p style="font-size:var(--t-sm)"><strong>${L(d.tip)}</strong> ${L(d.desc)}</p>
-          <p class="muted" style="font-size:var(--t-sm)">${t('def.protects')}:</p><${U.Chip} id=${d.counters} />
+          <p class="muted" style="font-size:var(--t-sm)">${t('def.protects')}:</p><${U.ChipList} ids=${d.blocks} size="sm" />
         </article>`;
       })}</div>
     <//>`;
@@ -221,8 +207,8 @@
     <//>`;
   }
   // the kit, sheet by sheet: [thumbnail, label, file, pages, size]
-  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 9, '1.9 MB'], ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
-                   ['victims', 'club.print.i.victims', 'victim-cards', 6, '5.4 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 4, '3.3 MB'],
+  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 9, '2.0 MB'], ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
+                   ['victims', 'club.print.i.victims', 'victim-cards', 6, '5.4 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 6, '5.1 MB'],
                    ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.7 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '0.7 MB']];
   function Print() {
     var a = A();
@@ -253,7 +239,7 @@
     <//>`;
   }
 
-  var BODIES = { about: About, tricks: Tricks, victims: Victims, defenses: Defenses, regulars: Regulars, why: Why, call: Call, rules: RulesBody, notes: Notes, print: Print, play: Play };
+  var BODIES = { tricks: Tricks, victims: Victims, defenses: Defenses, regulars: Regulars, why: Why, call: Call, rules: RulesBody, notes: Notes, print: Print, play: Play };
   function titleFor(sec) {
     if (sec.id === 'npc') return { eyebrow: t('club.npc.eyebrow'), title: L(D.scammer[sec.npc].name) };
     if (sec.id === 'notes') return { eyebrow: t('club.notes.eyebrow'), title: (SB.notes[SB.i18n.lang()] || SB.notes.en).title };
@@ -348,7 +334,7 @@
     </div>`;
   }
   function Plain() {
-    var a = A(), sec = a.state.section || { id: 'about' };
+    var a = A(), sec = a.state.section || { id: 'why' };
     if (!a.state.section) a.state.section = sec;
     return html`<div class="plain"><div class="plain__inner">
       <div class="stack-sm"><p class="eyebrow">${t('club.enter.kicker')}</p><h1 style="font-size:var(--t-2xl)">${t('club.plain.title')}</h1><p class="lead">${t('club.plain.lead')}</p><div><${WatchGuide} cls="btn--cyan" /></div></div>

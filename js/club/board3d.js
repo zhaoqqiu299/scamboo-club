@@ -12,7 +12,9 @@
  * well floors and braille beside every well. Top row: Victim 1–5. Bottom row: Defense Discard, the ten
  * chip wells (A–Z), the Victim Pile and the Defense Deck. The chips are the 3D-printed chips (chip3d.js).
  * Cards are their printed sizes: Victim 88 × 63 mm, Defense 57 × 89 mm, Scammer 70 × 70 mm. Each player
- * has a tray in the same style for their Scammer Card, Defense Card and chips.
+ * has the 3D-printed Player Mat in the same style: a Scammer Profile slot and a Defense Card slot (the card
+ * lies sideways in it), each with a finger notch at the side and a braille label, ten round chip wells in
+ * two rows, and a point track along the near edge: holes 0–10 for the white point tracker peg.
  */
 (function (root) {
   'use strict';
@@ -57,11 +59,16 @@
   var LAYOUTS = { 1: ['N'], 2: ['NW', 'NE'], 3: ['W', 'N', 'E'], 4: ['W', 'NW', 'NE', 'E'] };
   SB.club3d.TABLE = { A: A, B: B, TOP: TOP, SEATS: SEATS, LAYOUTS: LAYOUTS };
 
-  /* a player's tray, in tray pixels (same scale as the board) */
-  var TRAY = { w: 1808, h: 590, scammer: { kind: 'card', x: 50, y: 70, w: 310, h: 310 }, defense: { kind: 'card', x: 1500, y: 60, w: 258, h: 380 } };
-  var TRAY_CHIPS = {};
-  CHIP_ORDER.forEach(function (t, i) { TRAY_CHIPS[t] = { kind: 'chip', tac: t, cx: 504.5 + (i % 5) * 213, cy: i < 5 ? 150 : 390, R: 94.5 }; });
-  var YOU_S = 0.8, BOT_S = 0.45;
+  /* a player's mat, in mat pixels (same scale as the board; measured from the Player Mat's top view): the plate
+     is TRAY.w × TRAY.h, the blue frame runs round it */
+  var TRAY = { w: 906, h: 803, frame: 43,
+    scammer: { kind: 'slot', x: 48.5, y: 19.8, w: 313.7, h: 314.3, notch: 'left', ncy: 177.2, nr: 34.5, label: ['SCAMMER', 'PROFILE'], braille: 'scammer' },
+    defense: { kind: 'slot', x: 378.7, y: 30, w: 392.2, h: 294.5, notch: 'right', ncy: 177.2, nr: 34, label: ['DEFENSE', 'CARD'], braille: 'defense' } };
+  var TRAY_CHIPS = {};   // ten round wells in two rows (they touch, like the printed mat's)
+  CHIP_ORDER.forEach(function (t, i) { TRAY_CHIPS[t] = { kind: 'disc', union: true, tac: t, cx: 102.7 + (i % 5) * 175.3, cy: i < 5 ? 441.9 : 614, ro: 94 }; });
+  var TRACK = { y: 768.3, x0: 58.7, dx: 78.87, r: 8 };   // the point track: hole n is at x0 + n·dx
+  function trackX(n) { return TRACK.x0 + Math.max(0, Math.min(10, n)) * TRACK.dx; }
+  var YOU_S = 0.7, BOT_S = 0.45;
 
   /* braille (grade 1): letters, the number sign and digits */
   var BR = { a: '1', b: '12', c: '14', d: '145', e: '15', f: '124', g: '1245', h: '125', i: '24', j: '245', k: '13', l: '123', m: '134', n: '1345', o: '135', p: '1234',
@@ -102,7 +109,17 @@
       arc(w.cx, w.cy, R, 180 - tr, 360 + tr, 64, p); arc(w.cx, w.cy + d, r, fr, 180 - fr, 26, p);
       return p;
     }
-    function outlineOf(w, inset) { return w.kind === 'chip' ? chipOutline(w, inset) : cardOutline(w, inset); }
+    function slotOutline(w, inset) {   // a card slot with a round finger notch half out of one side
+      var x = w.x + inset, y = w.y + inset, ww = w.w - 2 * inset, hh = w.h - 2 * inset, r = Math.max(4, 18 - inset), nr = w.nr - inset;
+      var dy = Math.sqrt(Math.max(1, nr * nr - inset * inset)), th = Math.atan2(dy, inset) * 180 / Math.PI, p = [];
+      arc(x + r, y + r, r, 180, 270, 6, p); arc(x + ww - r, y + r, r, 270, 360, 6, p);
+      if (w.notch === 'right') arc(w.x + w.w, w.ncy, nr, -(180 - th), 180 - th, 28, p);
+      arc(x + ww - r, y + hh - r, r, 0, 90, 6, p); arc(x + r, y + hh - r, r, 90, 180, 6, p);
+      if (w.notch === 'left') arc(w.x, w.ncy, nr, th, 360 - th, 28, p);
+      return p;
+    }
+    function discOutline(w, inset) { return arc(w.cx, w.cy, (w.ro || w.r) - inset, 0, 360, 64, []).slice(0, -1); }
+    function outlineOf(w, inset) { return w.kind === 'chip' ? chipOutline(w, inset) : w.kind === 'slot' ? slotOutline(w, inset) : w.kind === 'disc' ? discOutline(w, inset) : w.kind === 'hole' ? arc(w.cx, w.cy, w.r, 0, 360, 14, []).slice(0, -1) : cardOutline(w, inset); }
     function roundRectPts(x, y, w, h, r) { var p = []; arc(x + r, y + r, r, 180, 270, 6, p); arc(x + w - r, y + r, r, 270, 360, 6, p); arc(x + w - r, y + h - r, r, 0, 90, 6, p); arc(x + r, y + h - r, r, 90, 180, 6, p); return p; }
     function pathOn(g, pts) { g.beginPath(); pts.forEach(function (q, i) { if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.closePath(); }
 
@@ -118,9 +135,16 @@
         g.globalAlpha = 1;
         g.save(); g.translate(-o.ox, -o.oy);
         o.wells.forEach(function (w) {
+          if (w.union) return;
+          if (w.kind === 'hole') { g.fillStyle = '#0d0d0f'; pathOn(g, outlineOf(w, 0)); g.fill(); return; }
           g.fillStyle = '#29292c'; pathOn(g, outlineOf(w, 9)); g.fill();                       // the well floor
           g.strokeStyle = '#c4c4c6'; g.lineWidth = 4; pathOn(g, outlineOf(w, 2)); g.stroke();  // the light outline
         });
+        // wells that touch share one outline round the outside of the group
+        var un = o.wells.filter(function (w) { return w.union; });
+        g.strokeStyle = '#c4c4c6'; g.lineWidth = 4; un.forEach(function (w) { pathOn(g, outlineOf(w, 2)); g.stroke(); });
+        g.fillStyle = '#303033'; un.forEach(function (w) { pathOn(g, outlineOf(w, 4.5)); g.fill(); });
+        g.fillStyle = '#29292c'; un.forEach(function (w) { pathOn(g, outlineOf(w, 9)); g.fill(); });
         if (o.draw) o.draw(g);
         g.restore();
       }, { text: true });
@@ -131,11 +155,11 @@
       function geoUp(geo, y0) { geo.rotateX(-Math.PI / 2); geo.scale(MPP, 1, MPP); geo.translate(0, y0, 0); geo.computeVertexNormals(); return geo; }
       function extrude(shapes, depth) { return new THREE.ExtrudeGeometry(shapes, { depth: depth, bevelEnabled: false, curveSegments: 1 }); }
       var P = o.plate, outer = shapeOf(roundRectPts(P.x, P.y, P.w, P.h, 10));
-      o.wells.forEach(function (w) { outer.holes.push(new THREE.Path(outlineOf(w, 9).map(v2))); });
+      o.wells.forEach(function (w) { outer.holes.push(new THREE.Path(outlineOf(w, w.kind === 'hole' ? 0 : 9).map(v2))); });
       var plate = new THREE.Mesh(geoUp(extrude(outer, TOPZ - FLOOR), FLOOR), [top, plateSide]); plate.castShadow = true; plate.receiveShadow = true; grp.add(plate);
       // the floor under every well, and a raised floor in the card wells (they are shallow)
       var floor = new THREE.Mesh(geoUp(extrude(shapeOf(roundRectPts(P.x, P.y, P.w, P.h, 10)), FLOOR), 0), [top, plateSide]); floor.receiveShadow = true; grp.add(floor);
-      var cardHoles = o.wells.filter(function (w) { return w.kind === 'card'; }).map(function (w) { return shapeOf(outlineOf(w, 9)); });
+      var cardHoles = o.wells.filter(function (w) { return w.kind === 'card' || w.kind === 'slot'; }).map(function (w) { return shapeOf(outlineOf(w, 9)); });
       if (cardHoles.length) { var ins = new THREE.Mesh(geoUp(extrude(cardHoles, CARD_FLOOR - FLOOR), FLOOR), [top, plateSide]); ins.receiveShadow = true; grp.add(ins); }
       // the chamfered frame: from the plate's top edge down and out to the felt
       var fw = o.frameW || 60, ring = roundRectPts(P.x, P.y, P.w, P.h, 10), n = ring.length, pos = [], idx = [];
@@ -224,7 +248,7 @@
     }
     function chipRow(g, list, cx, y, s, label, ink, maxW) {   // [[tactic, count], …] centred on cx; names under the chips
       g.save(); g.font = 'bold ' + label + 'px ' + H.BODY;
-      var items = list.map(function (it) { return { t: it[0], nm: L(D.tactic[it[0]].name) + ' ×' + it[1] }; });
+      var items = list.map(function (it) { return { t: it[0], nm: L(D.tactic[it[0]].name) + (it[1] ? ' ×' + it[1] : '') }; });
       function measure() { items.forEach(function (it) { it.w = Math.max(s, g.measureText(it.nm).width); }); return items.reduce(function (a, b) { return a + b.w; }, 0) + s * 0.35 * (items.length - 1); }
       var total = measure();
       if (total > maxW) { var k = maxW / total; s *= k; label *= k; g.font = 'bold ' + label + 'px ' + H.BODY; total = measure(); }
@@ -274,11 +298,8 @@
         pill(g, L(d.tip), w / 2, 352, 34, CREAM, INK, 17, true);
         g.fillStyle = INK; g.font = '19px ' + H.BODY; g.textAlign = 'center'; g.textBaseline = 'top';
         wrap(g, L(d.desc), w - 60).slice(0, 3).forEach(function (ln, i) { g.fillText(ln, w / 2, 402 + i * 24); });
-        caps(g, T('PROTECTS AGAINST', '防住', 'PROTEGE CONTRA'), w / 2, 494, 13, '#1f3a2e', 'center');
-        chipRow(g, [[d.counters, 1]], w / 2, 510, 70, 17, INK, w - 44);
-        fill(g, CREAM, 22, h - 82, w - 44, 60, 16);
-        g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = 'bold 15px ' + H.BODY;
-        wrap(g, T('Say: “I am going to ____ to protect against ____.”', '说：“我要 ____ 来防住 ____。”', 'Di: “Voy a ____ para protegerme de ____.”'), w - 76).slice(0, 2).forEach(function (ln, i) { g.fillText(ln, 38, h - 62 + i * 21); });
+        caps(g, T('BLOCKS ONE OF', '可防住其中一种', 'BLOQUEA UNO DE'), w / 2, 536, 14, '#1f3a2e', 'center');
+        chipRow(g, d.blocks.map(function (t) { return [t, 0]; }), w / 2, 558, 96, 17, INK, w - 36);
       }, { text: true });
     }
     function scammerFront(id) {
@@ -367,7 +388,7 @@
     function seatFrame(key) {
       var S = SEATS[key], p = S.pos, len = Math.hypot(p[0], p[1]);
       var rot = Math.atan2(p[0] / len, p[1] / len);
-      var o = key === 'S' ? [0, 1.02] : S.mat;
+      var o = key === 'S' ? [0, 1.11] : S.mat;
       return { key: key, rot: rot, origin: new THREE.Vector3(o[0], TOP, o[1]), s: key === 'S' ? YOU_S : BOT_S };
     }
     function local(seat, x, z) {     // tray-local metres (x right, z toward the seat) → table-local
@@ -375,19 +396,41 @@
       return new THREE.Vector3(seat.origin.x + x * c + z * s, TOP, seat.origin.z - x * s + z * c);
     }
     function tp(seat, X, Y, h) { var v = local(seat, (X - TRAY.w / 2) * MPP, (Y - TRAY.h / 2) * MPP); v.y = TOP + (h == null ? TOPZ : h) * seat.s; return v; }
+    var trackHoles = []; for (var n = 0; n <= 10; n++) trackHoles.push({ kind: 'hole', cx: trackX(n), cy: TRACK.y, r: TRACK.r });
+    var trayDots = [];
+    [TRAY.scammer, TRAY.defense].forEach(function (w) { trayDots = trayDots.concat(brailleDots(w.braille, w.x + w.w / 2, w.y + w.h * 0.86)); });
     function trayOf(color) {
-      var wells = [TRAY.scammer, TRAY.defense].concat(CHIP_ORDER.map(function (t) { return TRAY_CHIPS[t]; }));
-      return printedPlate({
-        w: TRAY.w + 2, h: TRAY.h + 2, ox: -1, oy: -1, cx: TRAY.w / 2, cy: TRAY.h / 2, plate: { x: 0, y: 0, w: TRAY.w, h: TRAY.h }, wells: wells, frame: color, frameW: 46,
+      var wells = [TRAY.scammer, TRAY.defense].concat(CHIP_ORDER.map(function (t) { return TRAY_CHIPS[t]; })).concat(trackHoles);
+      var t = printedPlate({
+        w: TRAY.w + 2, h: TRAY.h + 2, ox: -1, oy: -1, cx: TRAY.w / 2, cy: TRAY.h / 2, plate: { x: 0, y: 0, w: TRAY.w, h: TRAY.h }, wells: wells, frame: color, frameW: TRAY.frame,
         draw: function (g) {
-          wellLabel(g, ['SCAMMER', 'CARD'], TRAY.scammer.x + TRAY.scammer.w / 2, TRAY.scammer.y + TRAY.scammer.h / 2 - 8, 26);
-          wellLabel(g, ['DEFENSE', 'CARD'], TRAY.defense.x + TRAY.defense.w / 2, TRAY.defense.y + TRAY.defense.h / 2 - 8, 26);
-          CHIP_ORDER.forEach(function (t) { chipLabel(g, TRAY_CHIPS[t], 19); });
+          [TRAY.scammer, TRAY.defense].forEach(function (w) { wellLabel(g, w.label, w.x + w.w / 2, w.y + w.h * 0.5, 25); });
+          // the point track: a ring round 0, 5 and 10, and the numbers
+          g.strokeStyle = '#1a1a1c'; g.lineWidth = 3;
+          [0, 5, 10].forEach(function (n) { g.beginPath(); g.arc(trackX(n), TRACK.y, TRACK.r + 6, 0, Math.PI * 2); g.stroke(); });
+          g.fillStyle = '#c4c4c6'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 24px ' + H.DISPLAY;
+          for (var n = 0; n <= 10; n++) g.fillText(String(n), trackX(n) + (n === 10 ? 36 : 31), TRACK.y + 1);
         }
       });
+      // raised braille under the two slot labels
+      var dg = new THREE.SphereGeometry(3 * MPP, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2); dg.scale(1, 0.62, 1);
+      var dm = new THREE.InstancedMesh(dg, new THREE.MeshStandardMaterial({ color: 0x38383b, roughness: 0.5 }), trayDots.length), mx = new THREE.Matrix4();
+      trayDots.forEach(function (d, i) { mx.makeTranslation((d[0] - TRAY.w / 2) * MPP, CARD_FLOOR, (d[1] - TRAY.h / 2) * MPP); dm.setMatrixAt(i, mx); });
+      t.add(dm);
+      return t;
     }
+    /* the point tracker: a white peg, a cap on a stem that fits the track's holes (mat pixels, at scale 1) */
+    var pegMat = new THREE.MeshStandardMaterial({ color: 0xf6f6f3, roughness: 0.42, metalness: 0, emissive: 0xffffff, emissiveIntensity: 0.08 });
+    function makePeg() {
+      var g = new THREE.Group();
+      var cap = new THREE.Mesh(new THREE.CylinderGeometry(19 * MPP, 19 * MPP, 13 * MPP, 28), pegMat); cap.position.y = 7.5 * MPP; cap.castShadow = true;
+      var stem = new THREE.Mesh(new THREE.CylinderGeometry(6.5 * MPP, 6 * MPP, 26 * MPP, 16), pegMat); stem.position.y = -12 * MPP;
+      g.add(cap); g.add(stem); return g;
+    }
+    var pegs = [];
     function layout(players, keys) {
       trayMeshes.forEach(function (m) { group.remove(m); m.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); }); trayMeshes = [];
+      pegs.forEach(function (m) { group.remove(m); }); pegs = [];
       seats = players.map(function (p, i) {
         var key = i === 0 ? 'S' : keys[i - 1];
         var f = seatFrame(key);
@@ -396,14 +439,17 @@
         var t = trayOf(new THREE.Color(f.color).getHex());
         t.scale.setScalar(f.s); t.rotation.y = f.rot; t.position.set(f.origin.x, TOP, f.origin.z);
         group.add(t); trayMeshes.push(t); f.tray = t;
+        f.peg = makePeg(); f.peg.scale.setScalar(f.s); f.peg.position.copy(pegPos(f, 0)); f.peg.rotation.y = f.rot; group.add(f.peg); pegs.push(f.peg);
         return f;
       });
       placeAnchorsObjects();
     }
     function trayChipPos(seat, t) { var w = TRAY_CHIPS[t]; return tp(seat, w.cx, w.cy, FLOOR); }
-    function trayScammerPos(seat) { return tp(seat, TRAY.scammer.x + TRAY.scammer.w / 2, TRAY.scammer.y + (TRAY.scammer.h - 14) / 2 + 4, CARD_FLOOR); }
-    function trayDefensePos(seat) { return tp(seat, TRAY.defense.x + TRAY.defense.w / 2, TRAY.defense.y + (TRAY.defense.h - 14) / 2 + 4, CARD_FLOOR); }
-    function wonPos(seat) { return tp(seat, TRAY.w + 250, TRAY.h / 2, 0); }
+    function trayScammerPos(seat) { return tp(seat, TRAY.scammer.x + TRAY.scammer.w / 2, TRAY.scammer.y + TRAY.scammer.h / 2, CARD_FLOOR); }
+    function trayDefensePos(seat) { return tp(seat, TRAY.defense.x + TRAY.defense.w / 2, TRAY.defense.y + TRAY.defense.h / 2, CARD_FLOOR); }
+    var DEF_TURN = Math.PI / 2;   // a Defense Card lies sideways in its slot
+    function pegPos(seat, n) { return tp(seat, trackX(n), TRACK.y, TOPZ); }
+    function wonPos(seat) { return tp(seat, TRAY.w + TRAY.frame + 210, TRAY.h * 0.42, 0); }
 
     /* ---------------- tweens ---------------- */
     var moving = [];
@@ -475,7 +521,7 @@
         var m = defenses[did], pid = held[did], di = discards.indexOf(did);
         if (pid != null && seats[pid]) {
           var st = seats[pid], pos = trayDefensePos(st); pos.y += CT / 2 + 0.001;
-          moveTo(m, pos, st.rot, pid === you ? 0 : 1, st.s, { snap: snap, dur: 900, arc: 0.3 });
+          moveTo(m, pos, st.rot + DEF_TURN, pid === you ? 0 : 1, st.s, { snap: snap, dur: 900, arc: 0.3 });
         } else if (di >= 0) {
           var p4 = bp(discardC[0], discardC[1], CARD_FLOOR); p4.y = cardY(p4.y, di);
           moveTo(m, p4, ((di * 29) % 5 - 2) * 0.03, 0, 1, { snap: snap, dur: 900, arc: 0.3 });
@@ -484,6 +530,12 @@
           var p3 = bp(deckC[0], deckC[1], CARD_FLOOR); p3.y = cardY(p3.y, Math.max(0, deckList.length - 1 - k));
           moveTo(m, p3, 0, 1, 1, { snap: snap, dur: 900, arc: 0.3 });
         }
+      });
+
+      // the point trackers: each peg sits in the hole for its player's points
+      g.players.forEach(function (p, pid) {
+        var st = seats[pid]; if (!st || !st.peg) return;
+        moveTo(st.peg, pegPos(st, p.score || 0), st.rot, 0, st.s, { snap: snap, dur: 900, arc: 0.12, delay: 700 });
       });
 
       // chips: keep each chip where it is unless the counts changed
@@ -538,8 +590,8 @@
       ['myScammer', 'myDefense', 'myChips'].forEach(function (k) { if (anchors[k]) { group.remove(anchors[k]); delete anchors[k]; } });
       var me = seats[0]; if (!me) return;
       var a1 = trayScammerPos(me); a1.y += 0.01; anchor('myScammer', a1, SW * me.s, SH * me.s, me.rot);
-      var a2 = trayDefensePos(me); a2.y += 0.01; anchor('myDefense', a2, DW * me.s, DH * me.s, me.rot);
-      anchor('myChips', tp(me, 930, 285, TOPZ), 1080 * MPP * me.s, 520 * MPP * me.s, me.rot);
+      var a2 = trayDefensePos(me); a2.y += 0.01; anchor('myDefense', a2, DH * me.s, DW * me.s, me.rot);
+      anchor('myChips', tp(me, TRAY.w / 2, 528, TOPZ), 900 * MPP * me.s, 370 * MPP * me.s, me.rot);
     }
     var v3 = new THREE.Vector3();
     function rectOf(id, camera, W, Hh) {
@@ -595,7 +647,7 @@
         [[PLATE.x, PLATE.y], [PLATE.x + PLATE.w, PLATE.y], [PLATE.x + PLATE.w, PLATE.y + PLATE.h], [PLATE.x, PLATE.y + PLATE.h]].forEach(function (c) { pts.push(bp(c[0], c[1], 0)); });
         seats.forEach(function (st) {
           var extra = st.kind === 'you' ? 420 : 380;
-          [[-40, 0], [TRAY.w + extra, 0], [TRAY.w + extra, TRAY.h + 20], [-40, TRAY.h + 20]].forEach(function (c) { pts.push(tp(st, c[0], c[1], 0)); });
+          [[-TRAY.frame, -TRAY.frame], [TRAY.w + extra, -TRAY.frame], [TRAY.w + extra, TRAY.h + TRAY.frame], [-TRAY.frame, TRAY.h + TRAY.frame]].forEach(function (c) { pts.push(tp(st, c[0], c[1], 0)); });
         });
         return pts;
       },

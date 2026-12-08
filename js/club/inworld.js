@@ -40,7 +40,7 @@
   /* ---------------- what each gallery holds ---------------- */
   var KINDS = {
     victims: { list: function () { return D.VICTIMS; }, name: function (x) { return L(x.name); }, aspect: 0.3 / 0.36, eyebrow: 'club.victims.eyebrow', title: 'club.victims.title', hint: 'iw.hint.victims' },
-    defenses: { list: function () { return D.DEFENSES; }, name: function (x) { return L(x.name); }, aspect: 0.25 / 0.59, eyebrow: 'club.defenses.eyebrow', title: 'club.defenses.title', hint: 'iw.hint.defenses' },
+    defenses: { list: function () { return D.DEFENSES; }, name: function (x) { return L(x.name); }, aspect: 256 / 560, eyebrow: 'club.defenses.eyebrow', title: 'club.defenses.title', hint: 'iw.hint.defenses' },
     tricks: { list: function () { return D.TACTICS; }, name: function (x) { return L(x.name); }, aspect: 1, eyebrow: 'club.tricks.eyebrow', title: 'club.tricks.title', hint: 'iw.hint.tricks' }
   };
   function keyOf(kind, x) { return (kind === 'victims' ? 'victim:' : kind === 'defenses' ? 'defense:' : 'trick:') + x.id; }
@@ -80,13 +80,12 @@
       <h2 id="cu-title" class="iw-card__title">${L(d.name)}</h2>
       <p class="lead">${L(d.tip)}</p>
       <p>${L(d.desc)}</p>
-      <p><strong>${t('def.protects')}:</strong></p><${U.Chip} id=${d.counters} size="lg" />
-      <p class="muted">${L(D.tactic[d.counters].short)}</p>
+      <p><strong>${t('def.protects')}:</strong></p><${U.ChipList} ids=${d.blocks} size="lg" />
       <div><${U.ReadAloud} text=${L(d.name) + '. ' + L(d.tip) + ' ' + L(d.desc)} /></div>
     <//>`;
   }
   function TrickBody(props) {
-    var tac = props.item, def = D.defense[tac.defense];
+    var tac = props.item, defs = D.defensesFor(tac.id);
     return html`<${U.Fragment}>
       <p class="eyebrow">${t('iw.trick')}</p>
       <h2 id="cu-title" class="iw-card__title">${L(tac.name)}</h2>
@@ -95,7 +94,7 @@
       <p><strong>${t('guide.sounds')}:</strong></p>
       <ul class="words">${L(tac.phrases).map(function (w) { return html`<li>${w}</li>`; })}</ul>
       <p><strong>${t('guide.do')}:</strong> ${L(tac.todo)}</p>
-      <p class="muted"><${U.Icon} name="shield" cls="inline-ico" /> ${t('guide.defense')}: ${L(def.name)}</p>
+      <p class="muted"><${U.Icon} name="shield" cls="inline-ico" /> ${t('guide.defense')}: ${defs.map(function (d) { return L(d.name); }).join(' · ')}</p>
       <div><${U.ReadAloud} text=${L(tac.name) + '. ' + L(tac.short) + ' ' + L(tac.example) + ' ' + L(tac.todo)} /></div>
     <//>`;
   }

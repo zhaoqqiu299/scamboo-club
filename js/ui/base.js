@@ -83,6 +83,11 @@
     </span>`;
   }
 
+  /** "False Identity, Authority or Flattery" (quoted in Chinese) — the tactics a Defense Card blocks */
+  function blockNames(defId) {
+    var zh = SB.i18n.lang() === 'zh';
+    return SB.i18n.listOr(SB.data.defense[defId].blocks.map(function (t) { var n = L(SB.data.tactic[t].name); return zh ? '“' + n + '”' : n; }));
+  }
   function ChipList(props) {
     var ids = props.ids || [];
     var counts = props.counts || {};
@@ -205,7 +210,7 @@
   SB.ui = {
     html: html, h: h, render: P.render, Fragment: P.Fragment,
     useState: useState, useEffect: useEffect, useRef: useRef, useLayoutEffect: useLayoutEffect, useMemo: HK.useMemo, useCallback: HK.useCallback,
-    Icon: Icon, TacticIcon: TacticIcon, Chip: Chip, ChipList: ChipList, ReadAloud: ReadAloud, Modal: Modal, Switch: Switch, Seg: Seg,
+    Icon: Icon, TacticIcon: TacticIcon, Chip: Chip, ChipList: ChipList, blockNames: blockNames, ReadAloud: ReadAloud, Modal: Modal, Switch: Switch, Seg: Seg,
     VictimImg: VictimImg, ScammerImg: ScammerImg, DefenseImg: DefenseImg, Logo: Logo, LOGO_MASK: LOGO_MASK, LOGO_EYES: LOGO_EYES, asset: asset
   };
 })(window);

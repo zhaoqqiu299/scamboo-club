@@ -75,7 +75,7 @@
 
     /* ---------------- the defense shield ---------------- */
     function defenseTex(d) {
-      return H.canvasTex(256, 604, function (g, w, h) {
+      return H.canvasTex(256, 560, function (g, w, h) {
         // the printed Defense Card: sage, a cream kicker, the picture on a lighter panel
         g.fillStyle = '#7da390'; H.roundRect(g, 0, 0, w, h, 22); g.fill();
         g.fillStyle = '#8fb3a0'; H.roundRect(g, 6, 6, w - 12, h - 12, 18); g.fill();
@@ -88,9 +88,8 @@
         g.fillStyle = '#a3c2b1'; H.roundRect(g, 14, 168, w - 28, (w - 28) * 0.9, 16); g.fill();
         var im = imgs['d:' + d.id]; if (im) { var r = Math.min((w - 36) / im.width, ((w - 28) * 0.9 - 8) / im.height); g.drawImage(im, w / 2 - im.width * r / 2, 172, im.width * r, im.height * r); }
         g.fillStyle = '#1f3a2e';
-        g.font = 'bold 24px ' + H.BODY; g.fillText(T('Protects against', '防住', 'Protege contra'), w / 2, 432);
-        chipIcon(g, d.counters, w / 2 - 46, 452, 92);
-        H.fitText(g, L(D.tactic[d.counters].name), w - 24, 28, 'bold {s}px ' + H.BODY); g.fillText(L(D.tactic[d.counters].name), w / 2, 572);
+        var bl = T('Blocks one of', '可防住其中一种', 'Bloquea uno de'); H.fitText(g, bl, w - 24, 24, 'bold {s}px ' + H.BODY); g.fillText(bl, w / 2, 410);
+        d.blocks.forEach(function (t, k) { chipIcon(g, t, 12 + k * 80, 436, 72); });   // the three tactics on the card
       }, { text: true });
     }
     var cardBack = new THREE.MeshStandardMaterial({ color: 0x7da390, roughness: 0.6 });
@@ -110,16 +109,16 @@
       }, { text: true });
       var title = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.25), new THREE.MeshBasicMaterial({ map: titleTex, transparent: true, toneMapped: false, color: new THREE.Color(1.3, 1.3, 1.3) }));
       title.position.set(0, 0.98, 0.05); grp.add(title);
-      var CW = 0.25, CH = 0.59;
+      var CW = 0.21, CH = 0.46, ROWS = [6, 5, 4], RY = [0.56, 0.02, -0.52];   // 15 cards: rows of 6, 5 and 4 follow the shield's taper
       D.DEFENSES.forEach(function (d, i) {
-        var top = i < 5, j = top ? i : i - 5;
-        var x = top ? -0.72 + j * 0.36 : -0.6 + j * 0.3, y = top ? 0.44 : -0.3;
+        var r = 0, j = i; while (j >= ROWS[r]) { j -= ROWS[r]; r++; }
+        var x = (j - (ROWS[r] - 1) / 2) * 0.29, y = RY[r];
         var g2 = new THREE.Group(); g2.position.set(x, y, 0.06); g2.rotation.z = (((i * 29) % 7) - 3) * 0.012;
         var front = new THREE.Mesh(new THREE.PlaneGeometry(CW, CH), lit(defenseTex(d), 0.18)); front.castShadow = true;
         var back = new THREE.Mesh(new THREE.PlaneGeometry(CW, CH), cardBack); back.rotation.y = Math.PI;
         g2.add(front, back); grp.add(g2);
         register('defense', d.id, g2, CW, CH);
-        var mag = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.02, 14), H.glowMat('#34e7ff', 1.6)); mag.rotation.x = Math.PI / 2; mag.position.set(x, y + CH / 2 - 0.03, 0.075); grp.add(mag);
+        var mag = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.02, 14), H.glowMat('#34e7ff', 1.6)); mag.rotation.x = Math.PI / 2; mag.position.set(x, y + CH / 2 + 0.01, 0.075); grp.add(mag);
       });
       return grp;
     }

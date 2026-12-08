@@ -86,7 +86,7 @@
     'tour.3t': 'Collect tactic chips', 'tour.3b': 'On your turn, do ONE thing: take 3 different tactic chips, or take 2 of the same, or try a scam. You can hold up to 10 chips.',
     'tour.4t': 'Your Scammer Card', 'tour.4b': 'Your secret Scammer Card gives you 2 tricks for free, every time. You never need chips for those.',
     'tour.5t': 'Pitch your scam', 'tour.5b': 'When you have every trick a victim needs, pitch your scam out loud: “I’m going to scam [name] using [tricks] because this victim [weak spot].”',
-    'tour.6t': 'Block with real defenses', 'tour.6b': 'Each player has one secret Defense Card. It blocks one trick, the way it works in real life. If it matches any trick in a scam, you can stop it. Then you draw a new card.',
+    'tour.6t': 'Block with real defenses', 'tour.6b': 'Each player has one secret Defense Card. It lists three tricks, like real-life habits that protect you. If any of them is used in a scam, you can stop it. Then you draw a new card.',
 
     'deal.title': 'Your secret cards', 'deal.for': '{name}, these are your secret cards.', 'deal.keep': 'Keep them secret from the other players.',
     'deal.scammer': 'Your Scammer Card', 'deal.scammerHelp': 'These 2 tricks are always yours. You never need chips for them.',
@@ -115,9 +115,9 @@
     'game.supplyBtn': '{tactic}: {n} left. Select', 'game.selected': 'selected',
 
     'def.title': 'Scam attempt!', 'def.trying': '{name} is trying to scam {victim} using:', 'def.yourCard': 'Your secret Defense Card',
-    'def.protects': 'Protects against', 'def.q': 'Can your card stop this scam?', 'def.block': 'Block it with {card}', 'def.let': 'Let it go',
-    'def.mismatch': 'Your card protects against {tactic}. This scam doesn’t use {tactic}, so your card can’t block it.',
-    'def.missed': 'You could have blocked this! Your {card} card protects against {tactic}, and this scam used {tactic}.',
+    'def.protects': 'Blocks one of', 'def.q': 'Can your card stop this scam?', 'def.block': 'Block it with {card}', 'def.let': 'Let it go',
+    'def.mismatch': 'Your card blocks {tactic}. This scam uses none of them, so your card can’t block it.',
+    'def.missed': 'You could have blocked this! Your {card} card lists {tactic}, and this scam used {tactic}.',
     'def.say': 'Say it out loud:', 'def.checking': 'Other players are checking their Defense Cards…',
 
     'out.blocked': 'Scam blocked!', 'out.scammed': 'Scammed!', 'out.blockedBy': '{blocker} used {card} to protect against {tactic}.',
@@ -136,7 +136,7 @@
 
     'pitch.scam': 'I’m going to scam {victim} using {tactics}, because this victim {because}.',
     'pitch.defend': 'I am going to {card} to protect against {tactic}.',
-    'list.and': ' and ', 'list.comma': ', ',
+    'list.and': ' and ', 'list.or': ' or ', 'list.comma': ', ',
 
     'over.title': 'Game over', 'over.wins': '{name} wins!', 'over.tie': 'It’s a tie: {names}!', 'over.youWin': 'You win, {name}!',
     'over.reason.ended': 'The game was ended early.', 'over.reason.noVictims': 'There are no victims left.', 'over.reason.maxRounds': 'Time is up after many rounds.',
@@ -170,7 +170,7 @@
     'edu.plan4': 'Talk (5 min): “Which trick have you seen in real life? Which defense will you use first?”',
 
     'guide.title': 'Scam tactic guide', 'guide.lead': 'The 10 tricks in Scamboo are the same ones real scammers use. Learn to spot them, and the matching defense.',
-    'guide.tactics': 'The 10 tricks', 'guide.scammers': 'The 6 scammers', 'guide.victims': 'The 18 victims', 'guide.example': 'Example', 'guide.sounds': 'Red-flag words', 'guide.do': 'What to do', 'guide.defense': 'Defense card',
+    'guide.tactics': 'The 10 tricks', 'guide.scammers': 'The 6 scammers', 'guide.victims': 'The 18 victims', 'guide.example': 'Example', 'guide.sounds': 'Red-flag words', 'guide.do': 'What to do', 'guide.defense': 'Defense Cards that block it',
     'guide.realWorld': 'In real life', 'guide.signature': 'Signature tricks', 'guide.chipArt': 'Board game chip',
 
     'rules.title': 'How to play', 'rules.full': 'All the rules', 'rules.digital': 'What is different in the digital edition',
@@ -273,11 +273,11 @@
     'tour.3t': '收集骗术筹码', 'tour.3b': '轮到你时只能做一件事：拿3个不同的骗术筹码，或拿2个相同的，或者尝试行骗。你最多可以持有10个筹码。',
     'tour.4t': '你的骗子卡', 'tour.4b': '你的秘密骗子卡每次都免费提供2种骗术，这两种永远不需要筹码。',
     'tour.5t': '说出你的骗局', 'tour.5b': '当你集齐某位受害者需要的所有骗术，就大声说出来：“我要用【骗术】来骗【名字】，因为这个受害者【弱点】。”',
-    'tour.6t': '用真实的防骗方法阻止', 'tour.6b': '每位玩家有一张秘密防御卡，能挡住一种骗术，就像现实中一样。只要它对应骗局里的任意一种骗术，你就能阻止这次行骗，然后再抽一张新卡。',
+    'tour.6t': '用真实的防骗方法阻止', 'tour.6b': '每位玩家有一张秘密防御卡，卡上列着三种骗术，就像现实中保护你的好习惯。只要骗局用到其中任意一种，你就能阻止这次行骗，然后再抽一张新卡。',
 
     'deal.title': '你的秘密卡牌', 'deal.for': '{name}，这是你的秘密卡牌。', 'deal.keep': '不要让其他玩家看到。',
     'deal.scammer': '你的骗子卡', 'deal.scammerHelp': '这2种骗术永远属于你，不需要筹码。',
-    'deal.defense': '你的防御卡', 'deal.defenseHelp': '当别人的骗局用到“{tactic}”时，用它来阻止。', 'deal.ok': '知道了',
+    'deal.defense': '你的防御卡', 'deal.defenseHelp': '当别人的骗局用到{tactic}时，用它来阻止。', 'deal.ok': '知道了',
 
     'hand.title': '请把设备交给{name}', 'hand.body': '其他玩家请先别看，{name}要查看秘密卡牌。', 'hand.ready': '我是{name}，请显示',
 
@@ -302,9 +302,9 @@
     'game.supplyBtn': '{tactic}：剩{n}个。选择', 'game.selected': '已选',
 
     'def.title': '有人在行骗！', 'def.trying': '{name}正在用以下骗术骗{victim}：', 'def.yourCard': '你的秘密防御卡',
-    'def.protects': '可以防御', 'def.q': '你的卡能阻止这次行骗吗？', 'def.block': '用“{card}”阻止', 'def.let': '放过这次',
-    'def.mismatch': '你的卡防御的是“{tactic}”。这次骗局没有用“{tactic}”，所以挡不住。',
-    'def.missed': '你本来可以挡住的！你的“{card}”卡能防御“{tactic}”，而这次骗局正好用了“{tactic}”。',
+    'def.protects': '可防住其中一种', 'def.q': '你的卡能阻止这次行骗吗？', 'def.block': '用“{card}”阻止', 'def.let': '放过这次',
+    'def.mismatch': '你的卡能防御{tactic}。这次骗局一种都没用，所以挡不住。',
+    'def.missed': '你本来可以挡住的！你的“{card}”卡上有“{tactic}”，而这次骗局正好用了“{tactic}”。',
     'def.say': '大声说出来：', 'def.checking': '其他玩家正在查看自己的防御卡……',
 
     'out.blocked': '骗局被挡住了！', 'out.scammed': '骗成了！', 'out.blockedBy': '{blocker}用“{card}”防御了“{tactic}”。',
@@ -323,7 +323,7 @@
 
     'pitch.scam': '我要用{tactics}来骗{victim}，因为这个受害者{because}。',
     'pitch.defend': '我要用“{card}”来防御“{tactic}”。',
-    'list.and': '和', 'list.comma': '、',
+    'list.and': '和', 'list.or': '或', 'list.comma': '、',
 
     'over.title': '游戏结束', 'over.wins': '{name}获胜！', 'over.tie': '平局：{names}！', 'over.youWin': '恭喜你赢了，{name}！',
     'over.reason.ended': '游戏被提前结束。', 'over.reason.noVictims': '受害者已经全部被骗走了。', 'over.reason.maxRounds': '已经进行了很多轮，时间到。',
@@ -357,7 +357,7 @@
     'edu.plan4': '讨论（5分钟）：“你在现实中见过哪种骗术？你会先用哪种防骗方法？”',
 
     'guide.title': '骗术图鉴', 'guide.lead': 'Scamboo里的10种骗术，就是真实骗子常用的套路。学会识别它们，以及对应的防骗方法。',
-    'guide.tactics': '10种骗术', 'guide.scammers': '6位骗子', 'guide.victims': '18位受害者', 'guide.example': '例子', 'guide.sounds': '危险说法', 'guide.do': '应对方法', 'guide.defense': '防御卡',
+    'guide.tactics': '10种骗术', 'guide.scammers': '6位骗子', 'guide.victims': '18位受害者', 'guide.example': '例子', 'guide.sounds': '危险说法', 'guide.do': '应对方法', 'guide.defense': '能挡住它的防御卡',
     'guide.realWorld': '现实中', 'guide.signature': '招牌骗术', 'guide.chipArt': '桌游筹码',
 
     'rules.title': '玩法说明', 'rules.full': '完整规则', 'rules.digital': '电子版有哪些不同',
@@ -504,7 +504,7 @@
     'tour.3t': 'Recoge fichas de táctica', 'tour.3b': 'En tu turno, haz UNA cosa: toma 3 fichas de tácticas distintas, o toma 2 iguales, o intenta una estafa. Puedes tener hasta 10 fichas.',
     'tour.4t': 'Tu carta de estafador', 'tour.4b': 'Tu carta de estafador secreta te da 2 trucos gratis, siempre. Nunca necesitas fichas para esos trucos.',
     'tour.5t': 'Cuenta tu estafa', 'tour.5b': 'Cuando tengas todos los trucos que necesita una víctima, cuenta tu estafa en voz alta: “Voy a estafar a [nombre] con [trucos] porque esta víctima [punto débil].”',
-    'tour.6t': 'Bloquea con defensas reales', 'tour.6b': 'Cada jugador tiene una carta de defensa secreta. Bloquea un truco, igual que en la vida real. Si coincide con algún truco de una estafa, puedes pararla. Después tomas una carta nueva.',
+    'tour.6t': 'Bloquea con defensas reales', 'tour.6b': 'Cada jugador tiene una carta de defensa secreta. Muestra tres trucos, como los buenos hábitos que te protegen en la vida real. Si una estafa usa cualquiera de ellos, puedes pararla. Después tomas una carta nueva.',
 
     'deal.title': 'Tus cartas secretas', 'deal.for': '{name}, estas son tus cartas secretas.', 'deal.keep': 'No se las muestres a los demás jugadores.',
     'deal.scammer': 'Tu carta de estafador', 'deal.scammerHelp': 'Estos 2 trucos son siempre tuyos. Nunca necesitas fichas para ellos.',
@@ -533,9 +533,9 @@
     'game.supplyBtn': '{tactic}: quedan {n}. Seleccionar', 'game.selected': 'seleccionada',
 
     'def.title': '¡Intento de estafa!', 'def.trying': '{name} intenta estafar a {victim} con:', 'def.yourCard': 'Tu carta de defensa secreta',
-    'def.protects': 'Te protege de', 'def.q': '¿Puede tu carta parar esta estafa?', 'def.block': 'Bloquéala con {card}', 'def.let': 'Dejarla pasar',
-    'def.mismatch': 'Tu carta te protege de {tactic}. Esta estafa no usa {tactic}, así que tu carta no puede bloquearla.',
-    'def.missed': '¡Podías haberla bloqueado! Tu carta {card} te protege de {tactic}, y esta estafa usó {tactic}.',
+    'def.protects': 'Bloquea uno de', 'def.q': '¿Puede tu carta parar esta estafa?', 'def.block': 'Bloquéala con {card}', 'def.let': 'Dejarla pasar',
+    'def.mismatch': 'Tu carta bloquea {tactic}. Esta estafa no usa ninguna de ellas, así que tu carta no puede bloquearla.',
+    'def.missed': '¡Podías haberla bloqueado! Tu carta {card} incluye {tactic}, y esta estafa usó {tactic}.',
     'def.say': 'Dilo en voz alta:', 'def.checking': 'Los demás jugadores están mirando sus cartas de defensa…',
 
     'out.blocked': '¡Estafa bloqueada!', 'out.scammed': '¡Estafa lograda!', 'out.blockedBy': '{blocker} usó {card} para protegerse de {tactic}.',
@@ -554,7 +554,7 @@
 
     'pitch.scam': 'Voy a estafar a {victim} con {tactics}, porque esta víctima {because}.',
     'pitch.defend': 'Voy a usar {card} para protegerme de {tactic}.',
-    'list.and': ' y ', 'list.comma': ', ',
+    'list.and': ' y ', 'list.or': ' o ', 'list.comma': ', ',
 
     'over.title': 'Fin de la partida', 'over.wins': '¡Gana {name}!', 'over.tie': '¡Empate: {names}!', 'over.youWin': '¡Ganaste, {name}!',
     'over.reason.ended': 'La partida terminó antes de tiempo.', 'over.reason.noVictims': 'No quedan víctimas.', 'over.reason.maxRounds': 'Se acabó el tiempo después de muchas rondas.',
@@ -588,7 +588,7 @@
     'edu.plan4': 'Conversación (5 min): “¿Qué truco has visto en la vida real? ¿Qué defensa vas a usar primero?”',
 
     'guide.title': 'Guía de tácticas de estafa', 'guide.lead': 'Los 10 trucos de Scamboo son los mismos que usan los estafadores de verdad. Aprende a reconocerlos y a usar la defensa que corresponde a cada uno.',
-    'guide.tactics': 'Los 10 trucos', 'guide.scammers': 'Los 6 estafadores', 'guide.victims': 'Las 18 víctimas', 'guide.example': 'Ejemplo', 'guide.sounds': 'Palabras de alerta', 'guide.do': 'Qué hacer', 'guide.defense': 'Carta de defensa',
+    'guide.tactics': 'Los 10 trucos', 'guide.scammers': 'Los 6 estafadores', 'guide.victims': 'Las 18 víctimas', 'guide.example': 'Ejemplo', 'guide.sounds': 'Palabras de alerta', 'guide.do': 'Qué hacer', 'guide.defense': 'Cartas de defensa que lo bloquean',
     'guide.realWorld': 'En la vida real', 'guide.signature': 'Trucos propios', 'guide.chipArt': 'Ficha del juego de mesa',
 
     'rules.title': 'Cómo se juega', 'rules.full': 'Todas las reglas', 'rules.digital': 'Qué cambia en la edición digital',
@@ -664,8 +664,9 @@
     /** "A and B", "A, B and C" (en) / "A和B", "A、B和C" (zh) */
     /** the same text in English, Chinese and Spanish, picked for the current language */
     pick: function (en, zh, es) { return current === 'zh' ? zh : current === 'es' && es != null ? es : en; },
-    list: function (items) {
-      var and = SB.i18n.t('list.and'), comma = SB.i18n.t('list.comma');
+    listOr: function (items) { return SB.i18n.list(items, 'list.or'); },
+    list: function (items, joinKey) {
+      var and = SB.i18n.t(joinKey || 'list.and'), comma = SB.i18n.t('list.comma');
       if (items.length <= 1) return items.join('');
       if (items.length === 2) return items[0] + and + items[1];
       return items.slice(0, -1).join(comma) + (current === 'en' ? ',' : '') + and + items[items.length - 1];

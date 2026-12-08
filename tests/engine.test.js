@@ -31,21 +31,27 @@ function checkInvariants(s) {
   assert.equal(all.length, 18, 'no duplicated victims');
   // defense cards are conserved
   const defs = s.players.map((p) => p.defense).concat(s.defenseDeck, s.defenseDiscard);
-  assert.equal(new Set(defs).size, 10, 'defense cards conserved');
-  assert.equal(defs.length, 10);
+  assert.equal(new Set(defs).size, 15, 'defense cards conserved');
+  assert.equal(defs.length, 15);
 }
 
-test('content: 10 tactics, 18 victims, 10 defenses, 6 scammers, all in English, Chinese and Spanish', () => {
+test('content: 10 tactics, 18 victims, 15 defenses, 6 scammers, all in English, Chinese and Spanish', () => {
   assert.equal(D.TACTICS.length, 10);
   assert.equal(D.VICTIMS.length, 18);
-  assert.equal(D.DEFENSES.length, 10);
+  assert.equal(D.DEFENSES.length, 15);
   assert.equal(D.SCAMMERS.length, 6);
   const total = D.VICTIMS.reduce((n, v) => n + v.score, 0);
   assert.equal(total, 46);
-  // every tactic is countered by exactly one defense card
+  // every defense card lists three different tactics; every tactic is on 4 or 5 cards
+  D.DEFENSES.forEach((d) => {
+    assert.equal(d.blocks.length, 3, d.id);
+    assert.equal(new Set(d.blocks).size, 3, d.id);
+    d.blocks.forEach((t) => assert.ok(D.tactic[t], d.id + ' ' + t));
+  });
   D.TACTIC_IDS.forEach((t) => {
-    assert.equal(D.DEFENSES.filter((d) => d.counters === t).length, 1, t);
-    assert.equal(D.defenseFor(t).id, D.tactic[t].defense, 'tactic.defense matches card for ' + t);
+    const n = D.defensesFor(t).length;
+    assert.ok(n >= 4 && n <= 5, t + ' on ' + n + ' cards');
+    assert.ok(D.defense[D.tactic[t].defense].blocks.includes(t), 'tactic.defense card blocks ' + t);
   });
   const textFields = (o, keys) => keys.forEach((k) => { assert.ok(o[k].en, o.id + '.' + k + '.en'); assert.ok(o[k].zh, o.id + '.' + k + '.zh'); assert.ok(o[k].es, o.id + '.' + k + '.es'); });
   D.VICTIMS.forEach((v) => { textFields(v, ['name', 'quote', 'trait', 'desc', 'because', 'real']); Object.keys(v.needs).forEach((t) => assert.ok(D.tactic[t], t)); });
@@ -58,7 +64,7 @@ test('setup follows the rules', () => {
   const s = newGame(4);
   assert.equal(s.active.length, 5);
   assert.equal(s.victimDeck.length, 13);
-  assert.equal(s.defenseDeck.length, 6);
+  assert.equal(s.defenseDeck.length, 11);
   assert.equal(s.current, 0, 'most recent scam message goes first');
   s.players.forEach((p) => { assert.ok(D.scammer[p.scammer]); assert.ok(D.defense[p.defense]); assert.equal(E.chipTotal(p.chips), 0); });
   assert.equal(new Set(s.players.map((p) => p.scammer)).size, 4, 'scammer cards are unique');
@@ -162,6 +168,20 @@ test('blocked scam: victim to bottom, refill, chips returned, defender draws new
   assert.equal(s.current, 1, 'attacker turn is over');
   assert.equal(s.players[0].scammerRevealed, true, 'scammer card revealed once its tactic is used');
   checkInvariants(s);
+});
+
+test('a defender may name which of the card’s matching tactics they block', () => {
+  let s = newGame(2);
+  s = rig(s, 0, 'sagi-sushi', { 1: 'verify-identity' }, 'lonely-lizard');
+  s.players[0].chips.flattery = 1; s.supply.flattery -= 1;
+  s = E.apply(s, { type: 'attempt', player: 0, slot: 0 }).state;
+  // Verify Identity lists False Identity, Authority and Flattery: two of them are in this scam
+  const r = E.apply(s, { type: 'defend', player: 1, block: true, tactic: 'flattery' });
+  assert.equal(r.events.find((e) => e.type === 'blocked').tactic, 'flattery');
+  // naming a tactic the card does not list falls back to the first match
+  const r2 = E.apply(s, { type: 'defend', player: 1, block: true, tactic: 'fear' });
+  assert.equal(r2.events.find((e) => e.type === 'blocked').tactic, 'falseIdentity');
+  checkInvariants(r.state);
 });
 
 test('successful scam scores the victim; wrong defense card cannot block', () => {

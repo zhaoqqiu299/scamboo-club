@@ -6,3 +6,4 @@ public/
 tools/video/shots/
 tools/video/out/
 tools/video/fonts/
+__pycache__/

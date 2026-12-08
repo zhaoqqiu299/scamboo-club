@@ -3,12 +3,17 @@
 ## How to play the board game (`tabletop.py`, the one on the site)
 
 The onboarding video teaches the tabletop game from its working rules document, acted out with the real parts.
+It has seven chapters, each opened by a two-second title card (`chapter()` in the script): What's in the box, Set up,
+The goal, Your turn, Attempt a scam, Key rules, How to win.
 
-1. Inputs, in one folder (`ASSETS`): `cards/` (every printed card cropped from the card PDFs at 300 dpi, plus
-   `back-victim`, `back-defense`, `back-scammer`, then repainted in the new layout with the 3D-printed chips by
-   `tools/cards.py`; the same faces go on the kit's card PDFs with `tools/kit-cards.py`), `chips/` (the 3D chips rendered top-down from `js/club/chip3d.js`,
-   one PNG per tactic id), `board/board-top-view.png` and `renders/` (`01_A2_assembled.png`, `06_chips_all_ten.png`,
-   `07_chip_macro_braille_notches.png`) from the 3D-printed set.
+1. Inputs, in one folder (`ASSETS`): `cards/` (every printed Victim and Scammer Card cropped from the card PDFs at
+   300 dpi, plus `back-victim` and `back-scammer`, then repainted in the new layout with the 3D-printed chips by
+   `tools/cards.py`; the same faces go on the kit's card PDFs with `tools/kit-cards.py`. The 15 Defense Cards and
+   `back-defense` come straight from the official sheet, `assets/print/scamboo-defense-cards.pdf`, cut out by
+   `tools/defense-cards.py`), `chips/` (the 3D chips rendered top-down from `js/club/chip3d.js`, one PNG per tactic
+   id), `board/board-top-view.png` and `renders/` (`01_A2_assembled.png`, `06_chips_all_ten.png`,
+   `07_chip_macro_braille_notches.png`, and the Player Mat and point tracker photos `08_player_mat_top.jpg`,
+   `09_player_mat_tracker.jpg`, `10_point_tracker.jpg`) from the 3D-printed set.
 2. Fonts (`FONTS`): the `.ttf` files listed in step 3 below (Spanish uses the same ones); Chinese uses WenQuanYi Zen Hei.
 3. The voice-over (optional, recommended): `voice.py` reads each line with Kokoro-82M (Apache-2.0; English voice
    `af_heart`, Chinese voice `zf_001` from `Kokoro-82M-v1.1-zh`, Spanish voice `ef_dora` with Latin American

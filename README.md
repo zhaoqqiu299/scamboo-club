@@ -16,23 +16,27 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
   outlines, labels and braille (Victim 1–5; Defense Discard, the ten chip wells A–Z, Victim Pile, Defense Deck), and the
   3D-printed chips built from their own outlines (`js/club/chipdata.js`, made by `tools/chips.py`): notched edges and
   raised ring, icon, braille and name. Cards are their printed sizes and layouts in every language, and every player has
-  a tray in the same style. Chips fly to whoever takes them and victim cards slide to whoever
-  scams them. You play against the regulars (18 victims, 10 tricks, 10 defenses, 10-chip limit; first to 6 or 10).
+  a Player Mat in the 3D-printed style (Scammer Profile and Defense Card slots, ten chip wells, and a point track
+  0–10 whose white peg moves when they score). Chips fly to whoever takes them and victim cards slide to whoever
+  scams them. You play against the regulars (18 victims, 10 tricks, 15 Defense Cards with three tactics each, a card
+  blocks if any of its three is used; 10-chip limit; first to 6 or 10).
   Three short steps before the first turn, a hint for the next move, and real buttons over every chip and card.
-- **Video guide:** how to play the *board game*, following its working rules document (about 3 minutes; English,
-  Chinese and Spanish). It opens with the idea in two shots: the chips you collect match a victim's weak spots one to one, and
-  one tactic on a rival's Defense Card blocks the scam. Then the cards and chips, set-up, the five actions (each on an
-  empty Player Mat), a scam told as a story, defending, pushing through, a blocked scam, draw two keep one, the
-  10-chip limit, empty piles and how to win. It is acted out with the real parts: the 3D-printed board, mats and
+- **Video guide:** how to play the *board game*, following its working rules document (about 3½ minutes; English,
+  Chinese and Spanish), in seven chapters, each opened by a two-second title card: What's in the box (the main board,
+  Victim Cards, the 50 chips, the 15 Defense Cards with three tactics each, Scammer Cards, the Player Mat and the point
+  tracker), Set up, The goal (chips match a victim's weak spots one to one; a rival's Defense Card can block), Your
+  turn (who goes first, then clockwise; the five actions, Collect 1 + Reserve included), Attempt a scam (a scam told as
+  a story, defending, pushing through, a blocked scam, the peg moving up the point track), Key rules and How to win. It is acted out with the real parts: the 3D-printed board, mats and
   chips and the printed cards (in the new layout, with the 3D-printed chips drawn on them). It has a recorded
   voice-over (an open-source speech model, Kokoro) over light music, and captions in the picture; one button switches
   to the music-only cut at the same moment, and the dialog has a transcript. `tools/video/tabletop.py` and
   `tools/video/voice.py` make it (see `tools/video/README.md`). The club's own table plays a shorter version of the
   rules for learning the tricks; the rulebook in the room says so and lists the board game's full rules.
 - **Print & Play:** a stand in the room, a button that is always on screen and the end of every game lead to the
-  free kit (`assets/print/scamboo-print-and-play.pdf`, 27 pages): the Rules of Play in English, Chinese and Spanish (`tools/kit-rules.js`, with the pictures from the rules document in `tools/rules-art/`), the Board Mat (one
-  large page or three tiles), Victim, Defense and Scammer Cards (the card faces in the new layout with the 3D-printed
-  chips, `tools/cards.py` and `tools/kit-cards.py`), and 50 paper chips, 5 of each tactic, with the 3D-printed chips'
+  free kit (`assets/print/scamboo-print-and-play.pdf`, 29 pages): the Rules of Play in English, Chinese and Spanish (`tools/kit-rules.js`, with the pictures from the rules document in `tools/rules-art/`), the Board Mat (one
+  large page or three tiles), Victim and Scammer Cards (the card faces in the new layout with the 3D-printed chips,
+  `tools/cards.py` and `tools/kit-cards.py`), the 15 Defense Cards (the official sheet, three tactics on each card;
+  `tools/defense-cards.py` cuts its faces out for the video and the rules), and 50 paper chips, 5 of each tactic, with the 3D-printed chips'
   artwork (`tools/kit-chips.js`).
   Each part is also its own PDF. The section also shows the 3D-printed edition (tactile chips, braille, notched wells).
 - **Access:** a menu reaches everything without the 3D room, a simple version opens automatically when a device
@@ -44,7 +48,7 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
 
 | Object in the room | Section |
 |---|---|
-| Neon sign | About the game |
+| Neon sign | (decoration) |
 | Glass case of chips | The 10 tricks (take a chip out to look closer) |
 | Evidence board | The victims (18 polaroids: take one off the board) |
 | Shield on the back wall | The defenses (take a card off the shield) |

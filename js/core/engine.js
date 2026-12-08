@@ -157,11 +157,11 @@
     return out;
   }
 
-  /** Which tactic (if any) this player's defense card can block in the pending attempt. */
+  /** Which tactic (if any) this player's defense card can block in the pending attempt (first match). */
   function blockableTactic(state, pid) {
     if (!state.pending) return null;
-    var d = D.defense[player(state, pid).defense];
-    return state.pending.tactics.indexOf(d.counters) >= 0 ? d.counters : null;
+    // Each Defense Card lists three tactics; it can block if ANY of them is used in this scam.
+    return D.blockOf(player(state, pid).defense, state.pending.tactics);
   }
 
   function currentDefender(state) {
@@ -228,7 +228,7 @@
     return state.active.every(function (v) { return !v; }) && !state.victimDeck.length;
   }
 
-  function resolveAttempt(state, events, blockerId) {
+  function resolveAttempt(state, events, blockerId, named) {
     var p = state.pending;
     var att = player(state, p.attacker);
     // Chips used are returned to the supply in both outcomes.
@@ -237,7 +237,7 @@
     if (blockerId != null) {
       var def = player(state, blockerId);
       var defCard = def.defense;
-      var tactic = D.defense[defCard].counters;
+      var tactic = named || D.blockOf(defCard, p.tactics);
       def.stats.blocksMade += 1;
       def.stats.pointsSaved += D.victim[p.victim].score;
       def.stats.tacticsBlocked[tactic] = (def.stats.tacticsBlocked[tactic] || 0) + 1;
@@ -353,7 +353,12 @@
       var can = blockableTactic(state, who);
       if (can) d.stats.blockChances += 1;
       if (a.block) {
-        if (can) return resolveAttempt(state, events, who);
+        // The defender may name which matching tactic they block; otherwise the first match is used.
+        if (can) {
+          var named = a.tactic && D.defense[d.defense].blocks.indexOf(a.tactic) >= 0 &&
+                      state.pending.tactics.indexOf(a.tactic) >= 0 ? a.tactic : can;
+          return resolveAttempt(state, events, who, named);
+        }
         d.stats.mismatchBlocks += 1;
         events.push({ type: 'blockMismatch', player: who, defense: d.defense });
       } else {

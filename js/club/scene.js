@@ -301,12 +301,12 @@ scene.add(lampLight, lampLight.target);
 const pinkLight = new THREE.PointLight(0xff3ea5, 9, 7, 1.8); pinkLight.position.set(0.3, 2.4, -3.8); scene.add(pinkLight);
 const cyanLight = new THREE.PointLight(0x34e7ff, 2.2, 5, 1.8); cyanLight.position.set(3.4, 1.6, -3.9); scene.add(cyanLight);
 
-/* neon sign → about */
+/* neon sign (decoration) */
 const sign = new THREE.Group();
 sign.add(at(box(3.7, 1.25, 0.06, mat(0x120a1a, { roughness: 0.5 }), 0.03), 0, 0, 0));
 const signFace = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.125), new THREE.MeshBasicMaterial({ map: signTex, transparent: true, toneMapped: false, color: new THREE.Color(1.55, 1.55, 1.55) }));
 signFace.position.z = 0.04; sign.add(signFace);
-at(sign, 0.25, 2.3, -ROOM + 0.05); scene.add(hot(sign, 'about', 'club.obj.about'));
+at(sign, 0.25, 2.3, -ROOM + 0.05); scene.add(sign);
 
 /* the defense shield → defenses (built in showcase.js once the helpers exist) */
 const shieldSpot = new THREE.Group(); at(shieldSpot, 3.2, 1.55, -ROOM + 0.12); scene.add(hot(shieldSpot, 'defenses', 'club.obj.defenses'));
@@ -638,7 +638,6 @@ function rectOfMesh(o, w, h) {
 }
 function sectionView(id) {
   switch (id) {
-    case 'about': return view(0.25, 2.0, -ROOM, 0.12, 1, 6.2, 0.2, 0.22);
     case 'defenses': return view(3.35, 1.3, -ROOM, -0.12, 1, 4.2, 0.3, 0.24);
     case 'why': return view(-3.15, 1.0, -ROOM + 0.4, 0.15, 1, 3.4, 0.4, 0.25);
     case 'victims': return view(-ROOM, 1.75, -2.3, 1, 0.12, 4.2, 0.15, 0.22);
@@ -734,7 +733,7 @@ function ringPath(from, key) {
   return path;
 }
 const SEAT_FIT = { pitchWide: 0.92, pitchTall: 1.2, chestY: 0.95, fov: 42 };
-function hudInsets() { return { top: 72, bottom: Math.round(Math.min(205, Math.max(150, innerHeight * 0.21))) }; }
+function hudInsets() { return { top: 72, bottom: Math.round(Math.min(250, Math.max(160, innerHeight * 0.26))) }; }   // the turn panel at the bottom
 function fitSeatView() {
   const ins = hudInsets(), W = innerWidth, Hh = innerHeight;
   camera.fov = SEAT_FIT.fov;
@@ -890,7 +889,7 @@ function npcById(id) { return npcs.find(function (x) { return x.id === id; }); }
 let lastSync = null;
 SB.club = {
   ready: false, failed: false, panelOpen: false, onPick: null,
-  sections: ['about', 'tricks', 'victims', 'defenses', 'why', 'call', 'rules', 'notes', 'print', 'play'],
+  sections: ['tricks', 'victims', 'defenses', 'why', 'call', 'rules', 'notes', 'print', 'play'],
   focus: function (id, npcId) {
     paused = false;
     if (id === 'npc') {

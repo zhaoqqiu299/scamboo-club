@@ -25,7 +25,11 @@
     return out;
   }
   function pitchParams(vid) { var v = D.victim[vid]; return { victim: L(v.name), tactics: A().tacticNames(Object.keys(v.needs)), because: L(v.because) }; }
-  function defendParams(did) { var d = D.defense[did]; return { card: L(d.name), tactic: L(D.tactic[d.counters].name) }; }
+  function defendParams(did, tac) {   // tac: the tactic blocked (defaults to the card's first match in the pending scam)
+    var d = D.defense[did], g = A().state.game;
+    if (!tac && g && g.pending) tac = D.blockOf(did, g.pending.tactics);
+    return { card: L(d.name), tactic: L(D.tactic[tac || d.blocks[0]].name) };
+  }
 
   function Avatar(props) {
     var p = props.player, npc = p && p.npc;
@@ -184,7 +188,7 @@
           <div class="mini" style="--c:#ff3ea5"><img src=${U.asset('scammers/' + sc.img + '.webp')} alt="" width="262" height="262" />
             <span><span class="eyebrow">${t('deal.scammer')}</span><br /><span class="mini__name">${L(sc.name)}</span><br /><span class="mini__sub">${t('g3.free', { list: a.tacticNames(sc.tactics) })}</span></span></div>
           <div class="mini mini--def"><img src=${U.asset('defense/' + d.img + '.webp')} alt="" width="250" height="220" />
-            <span><span class="eyebrow" style="color:var(--cyan-ink)">${t('deal.defense')}</span><br /><span class="mini__name">${L(d.name)}</span><br /><span class="mini__sub">${t('g3.blocks', { name: L(D.tactic[d.counters].name) })}</span></span></div>
+            <span><span class="eyebrow" style="color:var(--cyan-ink)">${t('deal.defense')}</span><br /><span class="mini__name">${L(d.name)}</span><br /><span class="mini__sub">${t('g3.blocks', { name: U.blockNames(d.id) })}</span></span></div>
         </div>
         <p class="intro__goal"><${U.Icon} name="trophy" />${t('g3.goal', { n: g.targetScore })}</p>
         <div class="row" style="justify-content:center">
@@ -208,7 +212,7 @@
       return L(v.name) + ', ' + pts(v.score) + '. ' + t('card.fallsFor') + ': ' + SB.i18n.list(Object.keys(v.needs).map(function (x) { return (v.needs[x] > 1 ? v.needs[x] + ' ' : '') + L(D.tactic[x].name); })) + '. ' + needText(g, vid) + (my && E.costFor(g, 0, vid).affordable ? ' ' + t('g3.tapScam', { name: L(v.name) }) : '');
     }
     if (id === 'myScammer') { var s = D.scammer[g.players[0].scammer]; return t('deal.scammer') + ': ' + L(s.name) + '. ' + t('g3.free', { list: a.tacticNames(s.tactics) }); }
-    if (id === 'myDefense') { var d = D.defense[g.players[0].defense]; return t('deal.defense') + ': ' + L(d.name) + '. ' + t('g3.blocks', { name: L(D.tactic[d.counters].name) }); }
+    if (id === 'myDefense') { var d = D.defense[g.players[0].defense]; return t('deal.defense') + ': ' + L(d.name) + '. ' + t('g3.blocks', { name: U.blockNames(d.id) }); }
     if (id === 'deck') return t('g3.deck', { n: g.victimDeck.length });
     return id;
   }
@@ -427,7 +431,7 @@
         <button type="button" class="dock mini mini--def" style="cursor:pointer;text-align:left;color:inherit" onClick=${function () { a.set({ modal: { type: 'inspect', kind: 'defense', id: me.defense } }); }}>
           <img src=${U.asset('defense/' + D.defense[me.defense].img + '.webp')} alt="" width="250" height="220" />
           <span><span class="eyebrow" style="color:var(--cyan-ink)">${t('deal.defense')} · ${t('g.secretCard')}</span><br /><span class="mini__name">${L(D.defense[me.defense].name)}</span><br />
-            <span class="mini__sub">${t('def.protects')}:</span> <${U.Chip} id=${D.defense[me.defense].counters} size="sm" /></span>
+            <span class="mini__sub">${t('def.protects')}:</span> <${U.ChipList} ids=${D.defense[me.defense].blocks} size="sm" /></span>
         </button>
       </section>
       <aside class="g-side" aria-label=${t('game.sideLabel')}>
@@ -512,13 +516,13 @@
       </div>
       <div class="row"><${U.ChipList} ids=${pend.tactics} counts=${v.needs} size="lg" /><${U.ReadAloud} text=${t('pitch.scam', pp)} /></div>
       <div class="item mini mini--def"><img src=${U.asset('defense/' + d.img + '.webp')} alt="" width="250" height="220" />
-        <div><span class="eyebrow" style="color:var(--cyan-ink)">${t('def.yourCard')}</span><br /><span class="mini__name">${L(d.name)}</span><br /><span class="mini__sub">${t('def.protects')}:</span> <${U.Chip} id=${d.counters} /></div></div>
+        <div><span class="eyebrow" style="color:var(--cyan-ink)">${t('def.yourCard')}</span><br /><span class="mini__name">${L(d.name)}</span><br /><span class="mini__sub">${t('def.protects')}:</span> <${U.ChipList} ids=${d.blocks} size="sm" /></div></div>
       ${m.step === 'ask' ? html`<p><strong>${t('def.q')}</strong></p><div class="row">
           <button type="button" class="btn btn--cyan btn--lg" data-autofocus onClick=${function () { a.defenseChoice(true); }}><${U.Icon} name="shield" />${t('def.block', { card: L(d.name) })}</button>
           <button type="button" class="btn btn--lg" onClick=${function () { a.defenseChoice(false); }}>${t('def.let')}</button></div>` : null}
       ${m.step === 'say' ? html`<p><strong>${t('def.say')}</strong></p><p class="pitch pitch--def">${rich('pitch.defend', defendParams(me.defense))}</p>
           <div class="row"><${U.ReadAloud} text=${a.defendText(me.defense)} /><button type="button" class="btn btn--gold btn--lg" data-autofocus onClick=${a.defenseConfirm}><${U.Icon} name="check" />${t('nav.continue')}</button></div>` : null}
-      ${m.step === 'mismatch' ? html`<p class="callout callout--bad" role="alert">${t('def.mismatch', { tactic: L(D.tactic[d.counters].name) })}</p><div><button type="button" class="btn btn--gold btn--lg" data-autofocus onClick=${a.defenseConfirm}>${t('nav.continue')}</button></div>` : null}
+      ${m.step === 'mismatch' ? html`<p class="callout callout--bad" role="alert">${t('def.mismatch', { tactic: U.blockNames(d.id) })}</p><div><button type="button" class="btn btn--gold btn--lg" data-autofocus onClick=${a.defenseConfirm}>${t('nav.continue')}</button></div>` : null}
       ${m.step === 'missed' ? html`<p class="callout" role="alert">${t('def.missed', { card: L(d.name), tactic: L(D.tactic[can].name) })}</p><div class="row">
           <button type="button" class="btn btn--cyan btn--lg" data-autofocus onClick=${function () { a.state.modal.step = 'ask'; a.defenseChoice(true); }}><${U.Icon} name="shield" />${t('def.block', { card: L(d.name) })}</button>
           <button type="button" class="btn btn--lg" onClick=${a.defenseConfirm}>${t('def.let')}</button></div>` : null}
@@ -546,7 +550,7 @@
       <div class="out-hero"><img src=${U.asset('victims/' + ev.victim + '.webp')} alt="" width="150" height="150" />
         <div class="stack-sm" style="min-width:0;flex:1"><span class=${'stamp ' + (blocked ? 'stamp--blocked' : 'stamp--scammed')} aria-hidden="true">${blocked ? t('g.blockedStamp') : t('g.scammedStamp')}</span>
           <p><strong>${line}</strong></p><p class="muted">${blocked ? t('out.safe', { victim: L(v.name) }) : t('out.nobody')} ${t('out.chipsBack')}</p></div></div>
-      ${blocked ? html`<p class="pitch pitch--def">${rich('pitch.defend', defendParams(ev.defense))}</p>` : null}
+      ${blocked ? html`<p class="pitch pitch--def">${rich('pitch.defend', defendParams(ev.defense, ev.tactic))}</p>` : null}
       <${RealLife} victim=${ev.victim} tactics=${m.fresh} />
       <div class="row"><button type="button" class="btn btn--gold btn--lg" data-autofocus onClick=${a.closeModal}>${t('nav.continue')}</button><${U.ReadAloud} text=${title + '. ' + line + ' ' + t('out.realScam', { scam: L(v.real) })} /></div>
     <//>`;
@@ -581,7 +585,7 @@
     var d = D.defense[m.id];
     return html`<${U.Modal} title=${L(d.name)} kicker=${t('card.defense')} kickerIcon="shield" id="insp-title" onClose=${a.closeModal}>
       <div class="detail"><img src=${U.asset('defense/' + d.img + '.webp')} alt="" width="250" height="220" style="border-color:#8fb3a0" />
-        <div class="stack-sm"><p><strong>${L(d.tip)}</strong> ${L(d.desc)}</p><p>${t('def.protects')}:</p><${U.Chip} id=${d.counters} size="lg" /></div></div>
+        <div class="stack-sm"><p><strong>${L(d.tip)}</strong> ${L(d.desc)}</p><p>${t('def.protects')}:</p><${U.ChipList} ids=${d.blocks} /></div></div>
     <//>`;
   }
   function HowToModal() {

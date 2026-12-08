@@ -9,7 +9,7 @@
   var SB = root.SB, E = SB.engine, B = SB.bots, S = SB.services, D = SB.data;
   var t = SB.i18n.t, L = SB.i18n.L;
 
-  var SECTIONS = ['about', 'tricks', 'victims', 'defenses', 'regulars', 'why', 'call', 'rules', 'notes', 'print', 'play'];
+  var SECTIONS = ['tricks', 'victims', 'defenses', 'regulars', 'why', 'call', 'rules', 'notes', 'print', 'play'];
   var NPC_COLORS = { 'yahooze': '#f2c14e', 'scamboo': '#f0874f', 'sagi-sushi': '#4cc3b8', 'officer-whang': '#7aa7ec', 'confidence-man': '#e07a6a', 'perfect-lover-alex': '#ef8fb0' };
   var YOU = 0;
 
@@ -128,9 +128,10 @@
     var v = D.victim[victimId];
     return t('pitch.scam', { victim: L(v.name), tactics: tacticNames(Object.keys(v.needs)), because: L(v.because) });
   }
-  function defendText(defenseId) {
-    var d = D.defense[defenseId];
-    return t('pitch.defend', { card: L(d.name), tactic: L(D.tactic[d.counters].name) });
+  function defendText(defenseId, tactic) {   // tactic: the one blocked (defaults to the card's first match in the pending scam)
+    var d = D.defense[defenseId], g = state.game;
+    if (!tactic && g && g.pending) tactic = D.blockOf(defenseId, g.pending.tactics);
+    return t('pitch.defend', { card: L(d.name), tactic: L(D.tactic[tactic || d.blocks[0]].name) });
   }
   function toast(msg) {
     state.toast = msg; emit(); clearTimeout(toastTimer);
@@ -282,11 +283,11 @@
         case 'pass': if (g.players[ev.player].type === 'bot') addLog(ev.player, 'info', say('log.pass', ev.player)); break;
         case 'blockMismatch': addLog(ev.player, 'info', say('log.mismatch', ev.player)); break;
         case 'blocked': {
-          var bt = isSoloYou(ev.blocker) ? t('out.youBlocked') + ' ' + defendText(ev.defense) : t('log.blocked', { blocker: name(ev.blocker), card: L(D.defense[ev.defense].name), victim: L(D.victim[ev.victim].name) });
-          var saidB = npcOf(ev.blocker) ? voice(ev.blocker, defendText(ev.defense)) : false;
+          var bt = isSoloYou(ev.blocker) ? t('out.youBlocked') + ' ' + defendText(ev.defense, ev.tactic) : t('log.blocked', { blocker: name(ev.blocker), card: L(D.defense[ev.defense].name), victim: L(D.victim[ev.victim].name) });
+          var saidB = npcOf(ev.blocker) ? voice(ev.blocker, defendText(ev.defense, ev.tactic)) : false;
           addLog(ev.blocker, 'def', bt); S.announce(bt, { assertive: true, speak: !saidB }); SB.sound && SB.sound.sfx('block');
           if (ev.newVictim) addLog(null, 'info', t('log.newVictim', { victim: L(D.victim[ev.newVictim].name) }));
-          if (c3) { var bn = npcOf(ev.blocker), an = npcOf(ev.attacker); if (bn) { c3.say(bn, defendText(ev.defense), 4200); c3.react(bn, 'nod'); } if (an) c3.react(an, 'shake'); }
+          if (c3) { var bn = npcOf(ev.blocker), an = npcOf(ev.attacker); if (bn) { c3.say(bn, defendText(ev.defense, ev.tactic), 4200); c3.react(bn, 'nod'); } if (an) c3.react(an, 'shake'); }
           maybeOutcome(ev); break;
         }
         case 'scammed': {

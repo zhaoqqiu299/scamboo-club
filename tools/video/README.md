@@ -7,13 +7,14 @@ It has seven chapters, each opened by a two-second title card (`chapter()` in th
 The goal, Your turn, Attempt a scam, Key rules, How to win.
 
 1. Inputs, in one folder (`ASSETS`): `cards/` (the 27 Victim Cards and `back-victim` cut out of the official sheet,
-   `assets/print/scamboo-victim-cards.pdf`, by `tools/victim-cards.py`; every Scammer Card cropped from its card PDF
-   at 300 dpi, plus `back-scammer`, then repainted in the new layout with the 3D-printed chips by `tools/cards.py`,
-   the same faces as the kit's scammer PDF from `tools/kit-cards.py`. The 15 Defense Cards and
+   `assets/print/scamboo-victim-cards.pdf`, by `tools/victim-cards.py`; the six Scammer Cards and `back-scammer` cut
+   out of the team's sheet, `assets/print/scamboo-scammer-cards.pdf`, by `tools/scammer-cards.py`. The 15 Defense Cards and
    `back-defense` come straight from the official sheet, `assets/print/scamboo-defense-cards.pdf`, cut out by
-   `tools/defense-cards.py`), `chips/` (the 3D chips rendered top-down from `js/club/chip3d.js`, one PNG per tactic
-   id), `board/board-top-view.png` and `renders/` (`01_A2_assembled.png`, `06_chips_all_ten.png`,
-   `07_chip_macro_braille_notches.png`, and the Player Mat and point tracker photos `08_player_mat_top.jpg`,
+   `tools/defense-cards.py`. Run `pdftoppm -r 300 -png <sheet> <pages>/p` first for each), `chips/` (the 3D chips
+   rendered top-down from `js/club/chip3d.js`, one PNG per tactic id), `board/board-top-view.png` and `renders/`
+   (`01_A2_assembled.png`, `06_chips_all_ten.png`, `07_chip_macro_braille_notches.png`, with the Fear, Flattery and
+   Social Proof chips repainted in the printed colours by `tools/recolour-renders.py`, `--board` for the first one;
+   and the Player Mat and point tracker photos `08_player_mat_top.jpg`,
    `09_player_mat_tracker.jpg`, `10_point_tracker.jpg`, and the underside of the six board tiles with their F1–F3 and
    B1–B3 labels, `11_board_underside.jpg`) from the 3D-printed set.
 2. Fonts (`FONTS`): the `.ttf` files listed in step 3 below (Spanish uses the same ones); Chinese uses WenQuanYi Zen Hei.

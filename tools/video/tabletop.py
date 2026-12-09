@@ -734,7 +734,9 @@ def curve_arrow(d, a, b, k, col, lift, width=9):
         (ax, ay), (bx2, by2) = pts[-3], pts[-1]; L = math.hypot(bx2 - ax, by2 - ay) or 1; ux, uy = (bx2 - ax) / L, (by2 - ay) / L
         d.polygon([(bx2 + ux * 26, by2 + uy * 26), (bx2 - uy * 18, by2 + ux * 18), (bx2 + uy * 18, by2 - ux * 18)], fill=col + (255,))
 
-TAC_COL = {'falseIdentity': (142, 142, 147), 'flattery': (204, 121, 167)}   # the chips' own colours
+TAC_COL = {'falseIdentity': (142, 142, 147), 'flattery': (247, 230, 222)}   # the printed chips' colours (Scamboo_chip_colours.pdf)
+TAC_RIM = {'falseIdentity': (0, 0, 0), 'flattery': (0, 0, 0)}               # and their rims, which outline the light ones
+def light(c): return sum(c) > 600
 def tint(c, a=0.36): return tuple(int(CREAM[i] * (1 - a) + c[i] * a) for i in range(3))
 def line_width(d, ln, f): return d.textlength(''.join(p for p, _ in ln).rstrip(), font=f)
 def rich_lines(d, text, spans, f, maxw):
@@ -769,7 +771,7 @@ def draw_rich(img, lines, f, cx, y0, lh, lit):
             if st in lit:
                 xa, xb = xs[j] - 7, xs[k] + d.textlength(ln[k][0].rstrip(), font=f) + 7
                 d.rounded_rectangle((xa, y - lh / 2 + 2, xb, y + lh / 2 - 2), 12, fill=tint(TAC_COL[st]))
-                d.line((xa + 6, y + lh / 2 - 6, xb - 6, y + lh / 2 - 6), fill=TAC_COL[st], width=6)
+                d.line((xa + 6, y + lh / 2 - 6, xb - 6, y + lh / 2 - 6), fill=TAC_RIM[st] if light(TAC_COL[st]) else TAC_COL[st], width=6)
             j = k + 1
         for (p, _), xx in zip(ln, xs): d.text((xx, y), p, font=f, fill=NAVY, anchor='lm')
 
@@ -874,6 +876,7 @@ def world_frame(sc_, t):
             ws = [dd.textlength(name, font=F_TICK) + 104 for _, name in shown]; x = bx0 + bw / 2 - (sum(ws) + 24 * (len(ws) - 1)) / 2; y = by0 + bh - leg / 2 - 12
             for (tac, name), w_ in zip(shown, ws):
                 col = TAC_COL[tac]; rounded_box(over, (x, y - 32, x + w_, y + 32), 32, col + (255,), shadow=False)
+                if light(col): dd.rounded_rectangle((x, y - 32, x + w_, y + 32), 32, outline=TAC_RIM[tac] + (255,), width=4)
                 put(over, CHIP[tac], x + 34, y, 56, shadow=0)
                 dd.text((x + 66 + (w_ - 76) / 2, y), name, font=F_TICK, fill=CREAM if sum(col) < 450 else NAVY, anchor='mm'); x += w_ + 24
     return over.convert('RGB')

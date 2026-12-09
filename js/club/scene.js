@@ -477,7 +477,7 @@ const boxTex = canvasTex(512, 512, function (g, w, h) {
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#f5efe6'; fitText(g, 'Scamboo!', w - 80, 110, '800 {s}px ' + DISPLAY); g.fillText('Scamboo!', w / 2, 200);
   g.fillStyle = 'rgba(245,239,230,.8)'; fitText(g, tx('Think like a scammer. Learn to defend.', '像骗子一样思考，学会保护自己', 'Piensa como un estafador. Aprende a defenderte.'), w - 90, 28, '{s}px ' + BODY);
   g.fillText(tx('Think like a scammer. Learn to defend.', '像骗子一样思考，学会保护自己', 'Piensa como un estafador. Aprende a defenderte.'), w / 2, 268);
-  ['#D9722E', '#3F6FB0', '#8C5A3A', '#C0392B', '#2E8B85', '#D9779A', '#4E9A55', '#6E4BA0', '#8E2F45', '#E0B341'].forEach(function (c, i) {
+  D.TACTICS.map(function (tc) { return tc.color; }).forEach(function (c, i) {   // the printed chips' colours
     const x = 76 + (i % 5) * 90, y = 340 + Math.floor(i / 5) * 62; g.fillStyle = c; g.beginPath(); g.arc(x, y, 24, 0, 7); g.fill();
     g.strokeStyle = 'rgba(245,239,230,.9)'; g.lineWidth = 5; g.setLineDash([6, 7]); g.beginPath(); g.arc(x, y, 20, 0, 7); g.stroke(); g.setLineDash([]);
   });

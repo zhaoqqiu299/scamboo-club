@@ -37,12 +37,22 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
   kit, so players learn one layout (English first; 中文 and Español one tap away; tap a page to read it larger).
   `tools/rules-book.py` turns the PDF into those pages.
 - **Print & Play:** a stand in the room, a button that is always on screen and the end of every game lead to the
-  free kit (`assets/print/scamboo-print-and-play.pdf`, 31 pages): the Rules of Play in English, Chinese and Spanish (`tools/kit-rules.js`, with the pictures from the rules document in `tools/rules-art/`), the Board Mat (one
+  free kit (`assets/print/scamboo-print-and-play.pdf`, 32 pages): the Rules of Play in English, Chinese and Spanish (`tools/kit-rules.js`, with the pictures from the rules document in `tools/rules-art/`), the team's Quick Reference cards (four on a page), the Board Mat (one
   large page or three tiles), the 27 Victim Cards (the official sheet; `tools/victim-cards.py` cuts out their faces for
-  the video and the rules, and each victim's picture for the site), the Scammer Cards (the card faces in the new layout
-  with the 3D-printed chips, `tools/cards.py` and `tools/kit-cards.py`), the 15 Defense Cards (the official sheet, three tactics on each card;
+  the video and the rules, and each victim's picture for the site), the 6 Scammer Cards (the team's sheet;
+  `tools/scammer-cards.py` cuts out their faces), the 15 Defense Cards (the official sheet, three tactics on each card;
   `tools/defense-cards.py` cuts its faces out for the video and the rules), and 50 paper chips, 5 of each tactic, with the 3D-printed chips'
-  artwork (`tools/kit-chips.js`).
+  artwork (`tools/kit-chips.js`). `tools/kit-thumbs.py` cuts the sheets' pictures on the site out of the PDFs.
+- **Chip colours:** every chip, wherever it appears, has the printed chips' colours from the team's colours file
+  (Scamboo_chip_colours.pdf): Urgency #E69F00, Scarcity #F2F2EE, Fear #C12E1F, Authority #0072B2, Secrecy #2E2E34,
+  Flattery #F7E6DE (beige: there was no pink filament), Reciprocity #009E73, Social Proof #0072B2, False Identity
+  #8E8E93, Money Reward #F0E442. Rims and names are black, or white on Fear, Authority and Secrecy, so Authority (white
+  rim) and Social Proof (black rim) share a blue, and the icon and name always come with the colour. The table is in
+  `js/core/data.js` and `tools/chips.py` (which writes `js/club/chipdata.js` and `assets/img/chips/`). The chips drawn on
+  the team's card sheets are repainted to it by `tools/recolour-chips.py` (each chip picture keeps its shading, mask and
+  size; nothing else on the sheet changes), and the three chips whose colour changed (Fear, Flattery, Social Proof) by
+  `tools/recolour-renders.py` in the 3D renders. The paper Board Mat still uses its own older colours for the supply
+  spots.
   Each part is also its own PDF. The section also shows the 3D-printed edition, every render from the team's 3D-print
   files with a caption (`assets/img/print3d/`): the board put together and from above, its six print tiles and the
   jigsaw joint between them, the ten chips, chips stacked in their wells, braille close up, the top of every chip, and

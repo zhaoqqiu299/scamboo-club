@@ -202,9 +202,10 @@
     <//>`;
   }
   // the kit, sheet by sheet: [thumbnail, label, file, pages, size]
-  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 9, '2.4 MB'], ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
-                   ['victims', 'club.print.i.victims', 'victim-cards', 8, '7.2 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 6, '5.1 MB'],
-                   ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.7 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '0.7 MB']];
+  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 9, '2.3 MB'], ['reference', 'club.print.i.reference', 'reference-cards', 1, '0.9 MB'],
+                   ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
+                   ['victims', 'club.print.i.victims', 'victim-cards', 8, '6.6 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 6, '4.5 MB'],
+                   ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.4 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '0.7 MB']];
   // one picture of the 3D-printed edition, with its caption (club.print.p3.cap<k>) and description (club.print.p3.alt<k>)
   function P3(p) {
     return html`<figure class=${'p3d' + (p.light ? ' p3d--light' : '') + (p.dark ? ' p3d--dark' : '')}>
@@ -223,7 +224,7 @@
       <ul class="kit-grid">${KIT_ITEMS.map(function (i) {
         var file = 'Scamboo-' + i[2] + '.pdf';
         return html`<li><span class="kit-grid__img"><img src=${U.asset('print/' + i[0] + '.webp')} alt="" width="420" height="320" loading="lazy" /></span><span>${t(i[1])}</span>
-          <a class="kit-grid__dl" href=${a.kitUrl(i[2])} download=${file} aria-label=${t('club.print.one', { what: t(i[1]) })}><${U.Icon} name="download" />PDF · ${t('club.print.pages', { n: i[3] })} · ${i[4]}</a></li>`; })}</ul>
+          <a class="kit-grid__dl" href=${a.kitUrl(i[2])} download=${file} aria-label=${t('club.print.one', { what: t(i[1]) })}><${U.Icon} name="download" />PDF · ${i[3] === 1 ? t('club.print.page1') : t('club.print.pages', { n: i[3] })} · ${i[4]}</a></li>`; })}</ul>
       <h3 class="h-gold">${t('club.print.how')}</h3>
       <ol class="stack-sm"><li>${t('club.print.h1')}</li><li>${t('club.print.h2')}</li><li>${t('club.print.h3')}</li><li>${t('club.print.h4')}</li><li>${t('club.print.h5')}</li></ol>
       <p class="callout">${t('club.print.share')}</p>

@@ -14,7 +14,7 @@
   /* ------------------------------------------------------------------ */
   var TACTICS = [
     {
-      id: 'urgency', color: '#E69F00', ink: '#1D2230', chip: 'urgency',
+      id: 'urgency', color: '#E69F00', ink: '#000000', chip: 'urgency',
       name: { en: 'Urgency', zh: '制造紧迫', es: "Urgencia" },
       short: { en: 'Rushes you so you have no time to think or check.', zh: '催你快点决定，让你来不及思考和核实。', es: "Te mete prisa para que no tengas tiempo de pensar ni de comprobar." },
       example: { en: '“FINAL NOTICE: Your account will be locked in 2 hours. Tap here now.”', zh: '“最后通知：您的账户将在2小时后被冻结，请立即点击处理。”', es: "“ÚLTIMO AVISO: tu cuenta se bloqueará en 2 horas. Toca aquí ahora.”" },
@@ -32,7 +32,7 @@
       defense: 'two-factor'
     },
     {
-      id: 'scarcity', color: '#F2F2EE', ink: '#1D2230', chip: 'scarcity',
+      id: 'scarcity', color: '#F2F2EE', ink: '#000000', chip: 'scarcity',
       name: { en: 'Scarcity', zh: '限量诱惑', es: "Escasez" },
       short: { en: 'Says something is rare or almost gone so you grab it fast.', zh: '说东西稀少、快没了，让你赶紧抢。', es: "Dice que algo es raro o que casi se acaba para que lo agarres rápido." },
       example: { en: '“Only 3 spots left in this investment club. Doors close tonight!”', zh: '“投资俱乐部只剩3个名额，今晚截止！”', es: "“Solo quedan 3 plazas en este club de inversión. ¡Se cierra esta noche!”" },
@@ -41,7 +41,7 @@
       defense: 'fraud-alert'
     },
     {
-      id: 'fear', color: '#D55E00', ink: '#FFFFFF', chip: 'fear',
+      id: 'fear', color: '#C12E1F', ink: '#FFFFFF', chip: 'fear',
       name: { en: 'Fear', zh: '恐吓威胁', es: "Miedo" },
       short: { en: 'Scares you with threats or emergencies so you panic.', zh: '用威胁或“紧急情况”吓唬你，让你慌了神。', es: "Te asusta con amenazas o emergencias para que entres en pánico." },
       example: { en: '“Your grandson is in jail. Send bail money now or he stays locked up.”', zh: '“你孙子被抓了，马上汇保释金，不然他就出不来了。”', es: "“Tu nieto está en la cárcel. Manda ya el dinero de la fianza o se queda encerrado.”" },
@@ -50,7 +50,7 @@
       defense: 'refuse-otp'
     },
     {
-      id: 'falseIdentity', color: '#8E8E93', ink: '#1D2230', chip: 'false-identity',
+      id: 'falseIdentity', color: '#8E8E93', ink: '#000000', chip: 'false-identity',
       name: { en: 'False Identity', zh: '冒充身份', es: "Identidad falsa" },
       short: { en: 'Pretends to be someone you know or trust.', zh: '假装成你认识或信任的人。', es: "Se hace pasar por alguien que conoces o en quien confías." },
       example: { en: '“Hi Mom, it’s me. I dropped my phone. This is my new number. Can you help me pay a bill?”', zh: '“妈，是我。我手机摔坏了，这是我的新号码。能帮我付个账单吗？”', es: "“Hola, mamá, soy yo. Se me rompió el teléfono. Este es mi número nuevo. ¿Me ayudas a pagar una factura?”" },
@@ -59,7 +59,7 @@
       defense: 'verify-identity'
     },
     {
-      id: 'flattery', color: '#CC79A7', ink: '#1D2230', chip: 'flattery',
+      id: 'flattery', color: '#F7E6DE', ink: '#000000', chip: 'flattery',
       name: { en: 'Flattery', zh: '甜言蜜语', es: "Halagos" },
       short: { en: 'Showers you with praise or love to lower your guard.', zh: '用夸奖或“爱意”让你放下戒心。', es: "Te llena de elogios o de amor para que bajes la guardia." },
       example: { en: '“You have such a kind heart. I’ve never met anyone like you.”', zh: '“你心地真好，我从没遇到过像你这样的人。”', es: "“Tienes un corazón tan bueno. Nunca he conocido a nadie como tú.”" },
@@ -68,7 +68,7 @@
       defense: 'report-block'
     },
     {
-      id: 'socialProof', color: '#56B4E9', ink: '#1D2230', chip: 'social-proof',
+      id: 'socialProof', color: '#0072B2', ink: '#000000', chip: 'social-proof',
       name: { en: 'Social Proof', zh: '从众心理', es: "Prueba social" },
       short: { en: 'Claims “everyone is doing it” with fake reviews or fake crowds.', zh: '用假好评、假人气告诉你“大家都在做”。', es: "Dice que “todo el mundo lo hace”, con reseñas falsas o multitudes falsas." },
       example: { en: '“Join 10,000 happy members already earning $500 a day! Read their reviews.”', zh: '“已有1万名会员每天赚500元！快看他们的好评。”', es: "“¡Únete a los 10 000 miembros felices que ya ganan 500 dólares al día! Lee sus reseñas.”" },
@@ -86,7 +86,7 @@
       defense: 'change-password'
     },
     {
-      id: 'reciprocity', color: '#009E73', ink: '#FFFFFF', chip: 'reciprocity',
+      id: 'reciprocity', color: '#009E73', ink: '#000000', chip: 'reciprocity',
       name: { en: 'Reciprocity', zh: '小恩小惠', es: "Reciprocidad" },
       short: { en: 'Gives you a small gift or favor so you feel you owe them.', zh: '先给你一点小好处，让你觉得欠了人情。', es: "Te da un pequeño regalo o favor para que sientas que le debes algo." },
       example: { en: '“I sent you a free gift. Could you do me a small favor and buy some gift cards?”', zh: '“我送了你一份礼物。能帮我个小忙，买几张购物卡吗？”', es: "“Te mandé un regalo gratis. ¿Me harías un pequeño favor y comprarías unas tarjetas regalo?”" },
@@ -95,7 +95,7 @@
       defense: 'ask-a-friend'
     },
     {
-      id: 'moneyReward', color: '#F0E442', ink: '#1D2230', chip: 'money-reward',
+      id: 'moneyReward', color: '#F0E442', ink: '#000000', chip: 'money-reward',
       name: { en: 'Money Reward', zh: '金钱利诱', es: "Recompensa económica" },
       short: { en: 'Promises prizes, refunds or big profits, then asks you to pay first.', zh: '承诺奖金、退款或高回报，然后让你先交钱。', es: "Promete premios, reembolsos o grandes ganancias, y luego te pide que pagues primero." },
       example: { en: '“Congratulations! You won $50,000. Just pay a $99 processing fee to claim it.”', zh: '“恭喜！您中了5万元大奖，只需支付99元手续费即可领取。”', es: "“¡Felicidades! Ganaste 50 000 dólares. Solo paga 99 dólares de gastos de gestión para cobrarlo.”" },

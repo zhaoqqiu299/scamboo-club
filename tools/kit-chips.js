@@ -23,8 +23,8 @@ h3 i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; box
 .chip img { width: 108%; height: 108%; margin: -4%; display: block; }
 .chip::after { content: ""; position: absolute; inset: -.5mm; border-radius: 50%; border: .2mm dashed #9a9080; }
 `;
-const TAC = [['authority', 'Authority', '#0072B2'], ['false-identity', 'False Identity', '#8E8E93'], ['fear', 'Fear', '#D55E00'], ['flattery', 'Flattery', '#CC79A7'], ['money-reward', 'Money Reward', '#F0E442'],
-  ['reciprocity', 'Reciprocity', '#009E73'], ['scarcity', 'Scarcity', '#F2F2EE'], ['secrecy', 'Secrecy', '#2E2E34'], ['social-proof', 'Social Proof', '#56B4E9'], ['urgency', 'Urgency', '#E69F00']];
+const TAC = [['authority', 'Authority', '#0072B2'], ['false-identity', 'False Identity', '#8E8E93'], ['fear', 'Fear', '#C12E1F'], ['flattery', 'Flattery', '#F7E6DE'], ['money-reward', 'Money Reward', '#F0E442'],
+  ['reciprocity', 'Reciprocity', '#009E73'], ['scarcity', 'Scarcity', '#F2F2EE'], ['secrecy', 'Secrecy', '#2E2E34'], ['social-proof', 'Social Proof', '#0072B2'], ['urgency', 'Urgency', '#E69F00']];
 function sheet(part) {
   return `<section class="page"><div class="head"><h1>Scamboo!</h1><p>Tactic chips · sheet ${part + 1} of 2 · ${PER} of each tactic · the 3D-printed chips' artwork · print at 100%, cut along the dashed circles</p></div>
   ${TAC.slice(part * 5, part * 5 + 5).map(([id, nm, c]) => `<h3><i style="background:${c}"></i>${nm}</h3><div class="row">${Array(PER).fill(`<div class="chip"><img src="${b64(SITE + '/assets/img/chips/' + id + '.svg')}" alt=""></div>`).join('')}</div>`).join('')}

@@ -52,7 +52,7 @@ T = {
  'first': tr('GOES FIRST', '先开始', 'EMPIEZA'), 'msg': tr('“I got a scam text this morning!”', '“我今天早上刚收到一条诈骗短信！”', '“¡Esta mañana me llegó un mensaje de estafa!”'),
  'earlier': tr('Chips from earlier turns', '之前几个回合收集的筹码', 'Fichas de turnos anteriores'), 'matched': tr('Every weak spot matched', '每个弱点都对上了', 'Todos los puntos débiles cubiertos'),
  'blocked': tr('Blocked!', '挡住了！', '¡Bloqueada!'), 'ifblocked': tr('If you can’t pay', '如果付不起', 'Si no puedes pagar'), 'yours': tr('Your chips', '你的筹码', 'Tus fichas'),
- 'keep': tr('Keep', '留下', 'Quédatela'), 'todiscard': tr('Discard pile', '弃牌堆', 'Al descarte'), 'max10': tr('No more than 10 chips', '最多 10 枚筹码', 'No más de 10 fichas'),
+ 'draw1': tr('Draw 1', '抽 1 张', 'Saca 1'), 'todiscard': tr('Discard pile', '弃牌堆', 'Al descarte'), 'max10': tr('No more than 10 chips', '最多 10 枚筹码', 'No más de 10 fichas'),
  'vpile': tr('Victim pile', '受害者牌堆', 'Mazo de víctimas'), 'ddeck': tr('Defense deck', '防御牌堆', 'Mazo de defensas'), 'ddisc': tr('Defense discard', '防御弃牌堆', 'Descarte de defensas'),
  'rest': tr('The rest, face down', '其余的，背面朝上', 'El resto, boca abajo'), 'back': tr('Back to the supply', '放回供应区', 'De vuelta al banco'),
  'i_you': tr('You: a scammer', '你：骗子', 'Tú: estafador'), 'i_tac': tr('Scam tactics', '骗术', 'Tácticas de estafa'), 'i_vic': tr('Victims', '受害者', 'Víctimas'), 'i_def': tr('Rivals’ defenses', '对手的防御', 'Defensas de los rivales'),
@@ -495,24 +495,22 @@ reserved(s, tr0 + 1.2); s.mark('rect', res_rect(), tr0 + 1.2, E)
 tn = max(tr0 + 1.6, s.when(tr('a new victim', '空出的', 'una víctima nueva'), -0.3))
 s.add('v5', Item('back-victim', PILE[0], PILE[1], z=6), tn); s.move('v5', tn + 0.1, tn + 0.9, arc=0.22, x=lx, y=ly); s.move('v5', tn + 1.1, tn + 1.6, flipto='reckless-rhino')
 s.extra.append(('options', 0, 'C')); clear_mat(s, ['m:falseIdentity'], s.dur - 1.1)
-s = nxt('turn', tr('D: swap a Defense Card. Discard one, draw two, keep one, and discard the other.', 'D：换防御牌。弃掉一张，抽两张，留下一张，另一张也放进弃牌堆。',
-                   'D: cambia una carta de defensa. Descarta una, saca dos, quédate con una y descarta la otra.'), 8.0,
+s = nxt('turn', tr('D: swap a Defense Card. Put one on the discard pile, and draw a new one.', 'D：换防御牌。把一张放进弃牌堆，再抽一张新的。',
+                   'D: cambia una carta de defensa. Pon una en el descarte y saca una nueva.'), 8.0,
         cam=[(0, CAM_RESV_O), (0.8, CAM_PLAY_O)])
 s.extra.append(('options', 0, 'D'))
 s.move('v0', 0.1, 0.6, alpha=0.0)   # each example on its own: the victim reserved in C sits this one out
 d1x, d1y = mat_defense2('you', 0)
-td1 = max(0.9, s.when(tr('Discard one', '弃掉一张', 'Descarta una'), -0.2))
+td1 = max(0.9, s.when(tr('Put one', '把一张', 'Pon una'), -0.2))
 s.mark('rect', mat_rect('you', *SLOT_D), td1 - 0.5, td1 + 0.6)
-s.move('df1:you', td1, td1 + 1.0, arc=0.3, x=DISCARD[0], y=DISCARD[1], rot=0, scale=1.0)
-td2 = max(td1 + 1.1, s.when(tr('draw two', '抽两张', 'saca dos'), -0.2))
-SW1 = [bxy(1380 + k * 470, 1250) for k in range(2)]
-for k, nm in enumerate(['sw1', 'sw2']):
-    s.add(nm, Item('back-defense', DECK[0], DECK[1], z=9 + k), td2 + k * 0.3); s.move(nm, td2 + 0.1 + k * 0.3, td2 + 0.9 + k * 0.3, arc=0.25, x=SW1[k][0], y=SW1[k][1], scale=1.15, lift=0.3)
-tk = max(td2 + 1.3, s.when(tr('keep one', '留下一张', 'quédate con una'), -0.1)); tdc = max(tk + 0.8, s.when(tr('discard the other', '另一张', 'descarta la otra'), -0.1))
-s.extra.append(('tag', (SW1[0][0] - 90, SW1[0][1] - 280), T['keep'], tk, tdc + 1.0, GREEN)); s.extra.append(('tag', (SW1[1][0] + 90, SW1[1][1] - 280), T['todiscard'], tdc, tdc + 1.0, NAVY))
-s.move('sw1', tdc + 0.9, tdc + 1.8, arc=0.3, x=d1x, y=d1y, scale=MS, rot=DEF_ROT('you', 0), lift=0.0)
-s.move('sw2', tdc + 1.0, tdc + 2.0, arc=0.3, x=DISCARD[0] + 14, y=DISCARD[1] + 10, scale=1.0, rot=5, lift=0.0, z=3)   # onto the discard pile
-s.mark('rect', (bxy(96, 949), bxy(419, 1370)), tdc + 1.8, E)
+s.move('df1:you', td1, td1 + 1.0, arc=0.3, x=DISCARD[0], y=DISCARD[1], rot=0, scale=1.0)   # onto the discard pile
+s.extra.append(('tag', DISC_TAG, T['todiscard'], td1 + 0.4, E, NAVY)); s.mark('rect', (bxy(96, 949), bxy(419, 1370)), td1 + 1.0, E)
+td2 = max(td1 + 1.3, s.when(tr('draw a new one', '再抽', 'saca una nueva'), -0.2))
+s.extra.append(('tag', DECK_TAG, T['draw1'], td2 - 0.2, E, GREEN))
+s.add('sw1', Item('back-defense', DECK[0], DECK[1], z=9), td2)   # one card from the deck, shown big, then onto the mat
+s.move('sw1', td2 + 0.1, td2 + 0.9, arc=0.25, x=bxy(1615, 1250)[0], y=bxy(1615, 1250)[1], scale=1.15, lift=0.3)
+s.move('sw1', td2 + 1.5, td2 + 2.4, arc=0.3, x=d1x, y=d1y, scale=MS, rot=DEF_ROT('you', 0), lift=0.0)
+s.mark('rect', mat_rect('you', *SLOT_D), td2 + 2.4, E)
 s = nxt('turn', tr('E: try a scam! Let’s see how that works.', 'E：尝试行骗！我们来看看怎么做。', 'E: ¡intenta una estafa! Veamos cómo funciona.'), 4.8, cam=[(0, CAM_PLAY_O), (0.8, CAM_RESV_O)], side=True)
 s.extra.append(('options', 0, 'E'))
 s.add('v0', Item(V5[0], RES[0], RES[1], z=2, scale=RS), 0.5); reserved(s, 0.7)
@@ -620,23 +618,20 @@ s.mark('rect', (bxy(440, 920), bxy(1530, 1420)), tch + 0.2, E)
 
 # ---- two more rules
 chapter('rules')
-s = nxt('rules', tr('After defending, the defender discards the card they used, then draws two new Defense Cards, keeps one, and discards the other.',
-                    '防御过后，防御的玩家把用过的牌放进弃牌堆，再抽 2 张新的防御牌，留下 1 张，另一张也放进弃牌堆。',
-                    'Después de defender, quien defendió descarta la carta que usó, saca dos cartas de defensa nuevas, se queda con una y descarta la otra.'), 7.4,
+s = nxt('rules', tr('After defending, the defender puts the card they used on the discard pile, then draws one new Defense Card.',
+                    '防御过后，防御的玩家把用过的牌放进弃牌堆，再抽 1 张新的防御牌。',
+                    'Después de defender, quien defendió pone la carta que usó en el descarte y saca una carta de defensa nueva.'), 7.4,
         cam=[(0, CAM_TOPS)], side=True)
-tu, tdr = max(0.4, s.when(tr('discards the card', '把用过的牌', 'descarta la carta'), -0.2)), s.when(tr('draws two', '再抽', 'saca dos'), -0.2)
-tdr = max(tdr, tu + 1.2)
-tk, tdc = max(tdr + 1.4, s.when(tr('keeps one', '留下 1 张', 'se queda con una'), -0.1)), s.when(tr('discards the other', '另一张', 'descarta la otra'), -0.1)
-tdc = max(tdc, tk + 0.8)
+tu = max(0.4, s.when(tr('puts the card', '把用过的牌', 'pone la carta'), -0.2))
+tdr = max(tu + 1.3, s.when(tr('draws one', '再抽', 'saca una'), -0.2))
 s.move('df1:top', tu, tu + 1.0, arc=0.25, x=DISCARD[0] - 10, y=DISCARD[1] - 12, scale=1.0, rot=-3)
-tdx, tdy = mat_defense2('top', 0)
-DR = [bxy(1000 + k * 760, 660) for k in range(2)]
-for k, nm in enumerate(['dr1', 'dr2']):
-    s.add(nm, Item('back-defense', DECK[0], DECK[1], z=9), tdr + k * 0.3); s.move(nm, tdr + 0.1 + k * 0.3, tdr + 0.9 + k * 0.3, arc=0.25, x=DR[k][0], y=DR[k][1], scale=1.8, lift=0.35)
-s.extra.append(('tag', (DR[0][0], DR[0][1] - 420), T['keep'], tk, tdc + 1.0, GREEN)); s.extra.append(('tag', (DR[1][0], DR[1][1] - 420), T['todiscard'], tdc, tdc + 1.0, NAVY))
-s.move('dr1', tdc + 0.9, tdc + 1.8, arc=0.3, x=tdx, y=tdy, scale=MS, rot=DEF_ROT('top', 0), lift=0.0)
-s.move('dr2', tdc + 1.0, tdc + 2.0, arc=0.3, x=DISCARD[0] + 12, y=DISCARD[1] + 8, scale=1.0, rot=4, lift=0.0, z=4)
-s.mark('rect', mat_rect('top', *SLOT_D), tdc + 1.8, E); s.mark('rect', (bxy(96, 949), bxy(419, 1370)), tdc + 1.9, E)
+s.extra.append(('tag', DISC_TAG, T['todiscard'], tu + 0.4, E, NAVY)); s.mark('rect', (bxy(96, 949), bxy(419, 1370)), tu + 1.0, E)
+tdx, tdy = mat_defense2('top', 0); DRC = bxy(1380, 660)
+s.add('dr1', Item('back-defense', DECK[0], DECK[1], z=9), tdr)
+s.move('dr1', tdr + 0.1, tdr + 0.9, arc=0.25, x=DRC[0], y=DRC[1], scale=1.8, lift=0.35)
+s.extra.append(('tag', (DRC[0], DRC[1] - 420), T['draw1'], tdr + 0.5, tdr + 2.4, GREEN))
+s.move('dr1', tdr + 1.6, tdr + 2.5, arc=0.3, x=tdx, y=tdy, scale=MS, rot=DEF_ROT('top', 0), lift=0.0)
+s.mark('rect', mat_rect('top', *SLOT_D), tdr + 2.5, E)
 s = nxt('rules', tr('At the end of your turn, you can’t have more than ten chips. And when a pile runs out, nobody can take that chip.',
                     '回合结束时，手上最多只能有 10 枚筹码。某种筹码拿光了，就谁也不能再拿。', 'Al final de tu turno, no puedes tener más de diez fichas. Y cuando un montón se acaba, nadie puede tomar esa ficha.'), 7.0,
         cam=[(0, CAM_TOPS), (1.0, CAM_PLAY)])

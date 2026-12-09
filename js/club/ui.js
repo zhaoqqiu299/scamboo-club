@@ -202,7 +202,7 @@
     <//>`;
   }
   // the kit, sheet by sheet: [thumbnail, label, file, pages, size]
-  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 9, '2.2 MB'], ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
+  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 9, '2.4 MB'], ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
                    ['victims', 'club.print.i.victims', 'victim-cards', 8, '7.2 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 6, '5.1 MB'],
                    ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.7 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '0.7 MB']];
   // one picture of the 3D-printed edition, with its caption (club.print.p3.cap<k>) and description (club.print.p3.alt<k>)
@@ -423,7 +423,7 @@
       });
       v.src = file(on);
     }
-    var steps = []; for (var i = 1; i <= 7; i++) steps.push(i);
+    var steps = []; for (var i = 0; i <= 7; i++) steps.push(i);
     return html`<${U.Modal} title=${t('vid.title')} kicker=${t('vid.kicker')} kickerIcon="play" id="vid-title" wide=${true} onClose=${a.closeModal}>
       <video id="guide-video" class="guide-video" controls autoplay playsinline preload="metadata" src=${first} poster=${base + '-poster.jpg'} aria-describedby="vid-note" data-autofocus></video>
       <div class="row" style="align-items:center">

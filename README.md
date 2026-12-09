@@ -22,8 +22,10 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
   blocks if any of its three is used; 10-chip limit; first to 6 or 10).
   Three short steps before the first turn, a hint for the next move, and real buttons over every chip and card.
 - **Video guide:** how to play the *board game*, following its working rules document (English, Chinese and
-  Spanish; about 4 minutes, 4½ in Chinese and Spanish), in seven chapters, each opened by a two-second title card: What's in the box (the main board,
-  Victim Cards, the 50 chips, the 15 Defense Cards with three tactics each, Scammer Cards, the Player Mat and the point
+  Spanish; about 5 minutes, 5½ in Chinese and Spanish), in eight chapters, each opened by a two-second title card: The game
+  (what you play, and why it teaches you to spot scams), What's in the box (one screen with every part and its name, then
+  the main board's six tiles from underneath with their F1–F3 and B1–B3 labels and the order they go together, Victim
+  Cards, the 50 chips, the 15 Defense Cards with three tactics each, Scammer Cards, the Player Mat and the point
   tracker), Set up, The goal (chips match a victim's weak spots one to one; a rival's Defense Card can block), Your
   turn (who goes first, then clockwise; the five actions, Collect 1 + Reserve included), Attempt a scam (a scam told as
   a story, defending, pushing through, a blocked scam, the peg moving up the point track), Key rules and How to win. It is acted out with the real parts: the 3D-printed board, mats and

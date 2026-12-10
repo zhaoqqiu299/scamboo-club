@@ -8,7 +8,7 @@ The goal, Your turn, Attempt a scam, Key rules, How to win.
 
 1. Inputs, in one folder (`ASSETS`): `cards/` (the 27 Victim Cards and `back-victim` cut out of the official sheet,
    `assets/print/scamboo-victim-cards.pdf`, by `tools/victim-cards.py`; the six Scammer Cards and `back-scammer` cut
-   out of the team's sheet, `assets/print/scamboo-scammer-cards.pdf`, by `tools/scammer-cards.py`. The 15 Defense Cards and
+   out of the team's sheet, `assets/print/scamboo-scammer-cards.pdf`, by `tools/scammer-cards.py`. The 20 Defense Cards and
    `back-defense` come straight from the official sheet, `assets/print/scamboo-defense-cards.pdf`, cut out by
    `tools/defense-cards.py`. Run `pdftoppm -r 300 -png <sheet> <pages>/p` first for each), `chips/` (the 3D chips
    rendered top-down from `js/club/chip3d.js`, one PNG per tactic id), `board/board-top-view.png` and `renders/`

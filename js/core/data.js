@@ -106,7 +106,7 @@
   ];
 
   /* ------------------------------------------------------------------ */
-  /* The 15 defense cards — each blocks ONE OF the three tactics on it    */
+  /* The 20 defense cards — each blocks ONE OF the three tactics on it    */
   /* ------------------------------------------------------------------ */
   var DEFENSES = [
     { id: 'fact-check', img: 'fact-check', blocks: ['socialProof', 'authority', 'scarcity'],
@@ -168,7 +168,27 @@
     { id: 'no-secrets', img: 'no-secrets', blocks: ['secrecy', 'flattery', 'authority'],
       name: { en: 'No Secrets', zh: '不保密', es: "Sin secretos" },
       tip: { en: 'Tell someone you trust.', zh: '告诉你信任的人。', es: "Cuéntaselo a alguien de confianza." },
-      desc: { en: 'Anyone who says “keep this between us” is a red flag.', zh: '谁说“这事只有你知我知”，谁就是危险信号。', es: "Quien te dice “que quede entre nosotros” es una señal de alerta." } }
+      desc: { en: 'Anyone who says “keep this between us” is a red flag.', zh: '谁说“这事只有你知我知”，谁就是危险信号。', es: "Quien te dice “que quede entre nosotros” es una señal de alerta." } },
+    { id: 'hang-up', img: 'hang-up', blocks: ['fear', 'urgency', 'authority'],
+      name: { en: 'Hang Up', zh: '直接挂断', es: "Cuelga" },
+      tip: { en: 'Hang up and breathe.', zh: '挂断电话，深呼吸。', es: "Cuelga y respira." },
+      desc: { en: 'A real agency won’t threaten you or demand action over the phone.', zh: '真正的机构不会在电话里威胁你，也不会逼你马上行动。', es: "Una agencia de verdad no te amenaza ni te exige actuar por teléfono." } },
+    { id: 'check-sender', img: 'check-sender', blocks: ['falseIdentity', 'secrecy', 'moneyReward'],
+      name: { en: 'Check the Sender', zh: '看清发件人', es: "Revisa el remitente" },
+      tip: { en: 'Look closely.', zh: '仔细看清楚。', es: "Fíjate bien." },
+      desc: { en: 'Check the email address or number. Real companies don’t use strange ones.', zh: '看看邮箱地址或号码。正规公司不会用奇怪的地址或号码。', es: "Revisa la dirección de correo o el número. Las empresas de verdad no usan direcciones raras." } },
+    { id: 'never-pay-upfront', img: 'never-pay-upfront', blocks: ['moneyReward', 'reciprocity', 'scarcity'],
+      name: { en: 'Never Pay Upfront', zh: '绝不先付钱', es: "Nunca pagues por adelantado" },
+      tip: { en: 'No money first.', zh: '不先交钱。', es: "Nada de pagar primero." },
+      desc: { en: 'Real prizes and real favors never ask you to pay first.', zh: '真的奖品、真的好意，都不会要你先付钱。', es: "Los premios y los favores de verdad nunca te piden pagar primero." } },
+    { id: 'talk-to-family', img: 'talk-to-family', blocks: ['fear', 'secrecy', 'socialProof'],
+      name: { en: 'Talk to Family', zh: '和家人聊聊', es: "Habla con tu familia" },
+      tip: { en: 'You’re not alone.', zh: '你不是一个人。', es: "Tienes con quién hablar." },
+      desc: { en: 'Scammers want you scared and silent. Family helps you check the story.', zh: '骗子想让你害怕、不敢开口。家人能帮你核实真假。', es: "Los estafadores quieren que tengas miedo y te calles. Tu familia te ayuda a comprobar la historia." } },
+    { id: 'spot-the-bot', img: 'spot-the-bot', blocks: ['flattery', 'socialProof', 'reciprocity'],
+      name: { en: 'Spot the Bot', zh: '识破机器人', es: "Detecta el bot" },
+      tip: { en: 'Fake fans, fake friends.', zh: '假粉丝，假朋友。', es: "Fans falsos, amigos falsos." },
+      desc: { en: 'Sudden praise, gifts and likes from strangers are often bots.', zh: '陌生人突然的夸奖、礼物和点赞，往往来自机器人。', es: "Los halagos, regalos y “me gusta” repentinos de desconocidos suelen ser bots." } }
   ];
 
   /* ------------------------------------------------------------------ */

@@ -18,7 +18,7 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
   raised ring, icon, braille and name. Cards are their printed sizes and layouts in every language, and every player has
   a Player Mat in the 3D-printed style (Scammer Profile and Defense Card slots, ten chip wells, and a point track
   0–10 whose white peg moves when they score). Chips fly to whoever takes them and victim cards slide to whoever
-  scams them. You play against the regulars (27 victims, each vulnerable to 1–3 tactics, 10 tricks, 15 Defense Cards with three tactics each, a card
+  scams them. You play against the regulars (27 victims, each vulnerable to 1–3 tactics, 10 tricks, 20 Defense Cards with three tactics each, a card
   blocks if any of its three is used; 10-chip limit; first to 6 or 10).
   Three short steps before the first turn, a hint for the next move, and real buttons over every chip and card.
 - **Video guide:** how to play the *board game*, following its working rules document (English, Chinese and
@@ -37,12 +37,19 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
   kit, so players learn one layout (English first; 中文 and Español one tap away; tap a page to read it larger).
   `tools/rules-book.py` turns the PDF into those pages.
 - **Print & Play:** a stand in the room, a button that is always on screen and the end of every game lead to the
-  free kit (`assets/print/scamboo-print-and-play.pdf`, 32 pages): the Rules of Play in English, Chinese and Spanish (`tools/kit-rules.js`, with the pictures from the rules document in `tools/rules-art/`), the team's Quick Reference cards (four on a page), the Board Mat (one
-  large page or three tiles), the 27 Victim Cards (the official sheet; `tools/victim-cards.py` cuts out their faces for
-  the video and the rules, and each victim's picture for the site), the 6 Scammer Cards (the team's sheet;
-  `tools/scammer-cards.py` cuts out their faces), the 15 Defense Cards (the official sheet, three tactics on each card;
-  `tools/defense-cards.py` cuts its faces out for the video and the rules), and 50 paper chips, 5 of each tactic, with the 3D-printed chips'
-  artwork (`tools/kit-chips.js`). `tools/kit-thumbs.py` cuts the sheets' pictures on the site out of the PDFs.
+  free kit (`assets/print/scamboo-print-and-play.pdf`, 50 pages, made to print double-sided). `tools/kit-pnp.py` builds it
+  from the team's Print & Play file (12.10): the team's cover (What's inside, with the kit's page numbers, and How to
+  print), the Rules of Play in English, Chinese and Spanish (`tools/kit-rules.js`, with the pictures from the rules
+  documents in `tools/rules-art/`: the QR code to this site, the components, the row of victims and the stack of chips),
+  then the team's sheets, each with its back: 6 Scammer Cards, 27 Victim Cards, 20 Defense Cards (three tactics on
+  each), the Board Mat in three tiles, four Player Mats (point track 0–9 and WIN), 50 chips (5 of each tactic) and the
+  Quick Reference cards (four on a page). On the way it repaints every chip in the printed chips' colours
+  (`tools/recolour-chips.py`, the Board Mat's supply spots and the cover's chip stack included), brings the few
+  out-of-date rule lines on the mats and the Quick Reference cards up to the current rules (`tools/pnp-fix-text.py`:
+  reserving takes 1 chip, a swap draws 1 card, no Reserve Tokens), and numbers every page again.
+  `tools/victim-cards.py`, `tools/scammer-cards.py` and `tools/defense-cards.py` cut the card faces out of the sheets
+  for the video and the rules (and each victim's picture for the site), and `tools/kit-thumbs.py` cuts the sheets'
+  pictures on the site out of the PDFs.
 - **Chip colours:** every chip, wherever it appears, has the printed chips' colours from the team's colours file
   (Scamboo_chip_colours.pdf): Urgency #E06A00 (the printed chip's deeper orange; the file's first version said
   #E69F00), Scarcity #F2F2EE, Fear #C12E1F, Authority #0072B2, Secrecy #2E2E34, Flattery #F7E6DE (beige: there was no
@@ -52,8 +59,7 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
   `js/core/data.js` and `tools/chips.py` (which writes `js/club/chipdata.js` and `assets/img/chips/`). The chips drawn on
   the team's card sheets are repainted to it by `tools/recolour-chips.py` (each chip picture keeps its shading, mask and
   size; nothing else on the sheet changes), and the three chips whose colour changed (Fear, Flattery, Social Proof) by
-  `tools/recolour-renders.py` in the 3D renders. The paper Board Mat still uses its own older colours for the supply
-  spots.
+  `tools/recolour-renders.py` in the 3D renders.
   Each part is also its own PDF. The section also shows the 3D-printed edition, every render from the team's 3D-print
   files with a caption (`assets/img/print3d/`): the board put together and from above, its six print tiles and the
   jigsaw joint between them, the ten chips, chips stacked in their wells, braille close up, the top of every chip, and

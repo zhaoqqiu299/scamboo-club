@@ -202,10 +202,10 @@
     <//>`;
   }
   // the kit, sheet by sheet: [thumbnail, label, file, pages, size]
-  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 9, '2.3 MB'], ['reference', 'club.print.i.reference', 'reference-cards', 1, '0.9 MB'],
-                   ['board-mat', 'club.print.i.board', 'board-mat', 4, '0.8 MB'],
-                   ['victims', 'club.print.i.victims', 'victim-cards', 8, '6.6 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 6, '4.5 MB'],
-                   ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.4 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '0.7 MB']];
+  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 9, '3.6 MB'], ['reference', 'club.print.i.reference', 'reference-cards', 1, '1.2 MB'],
+                   ['board-mat', 'club.print.i.board', 'board-mat', 3, '1.6 MB'], ['player-mats', 'club.print.i.mats', 'player-mats', 4, '0.4 MB'],
+                   ['victims', 'club.print.i.victims', 'victim-cards', 8, '6.5 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 8, '4.8 MB'],
+                   ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.4 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '1.3 MB']];
   // one picture of the 3D-printed edition, with its caption (club.print.p3.cap<k>) and description (club.print.p3.alt<k>)
   function P3(p) {
     return html`<figure class=${'p3d' + (p.light ? ' p3d--light' : '') + (p.dark ? ' p3d--dark' : '')}>

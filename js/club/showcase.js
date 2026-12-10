@@ -2,7 +2,7 @@
  * Scamboo Club — things you can take down and look at closely.
  *
  * - The evidence board: 27 separate polaroids pinned to cork, with red string between victims who fall for the same trick.
- * - The defense shield: a big neon shield on the wall holding the 15 Defense Cards.
+ * - The defense shield: a big neon shield on the wall holding the 20 Defense Cards.
  * - pick(key, rectFn): the item comes off the wall and flies to the camera, so it
  *   lands exactly inside a screen rectangle (the HTML close-up card sits beside
  *   it); the room is dimmed behind it. drop() puts it back.
@@ -115,10 +115,10 @@
       }, { text: true });
       var title = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.25), new THREE.MeshBasicMaterial({ map: titleTex, transparent: true, toneMapped: false, color: new THREE.Color(1.3, 1.3, 1.3) }));
       title.position.set(0, 0.98, 0.05); grp.add(title);
-      var CW = 0.21, CH = 0.46, ROWS = [6, 5, 4], RY = [0.56, 0.02, -0.52];   // 15 cards: rows of 6, 5 and 4 follow the shield's taper
+      var CW = 0.172, CH = 0.377, ROWS = [6, 5, 5, 4], RY = [0.62, 0.21, -0.2, -0.61];   // 20 cards: rows of 6, 5, 5 and 4 follow the shield's taper
       D.DEFENSES.forEach(function (d, i) {
         var r = 0, j = i; while (j >= ROWS[r]) { j -= ROWS[r]; r++; }
-        var x = (j - (ROWS[r] - 1) / 2) * 0.29, y = RY[r];
+        var x = (j - (ROWS[r] - 1) / 2) * 0.238, y = RY[r];
         var g2 = new THREE.Group(); g2.position.set(x, y, 0.06); g2.rotation.z = (((i * 29) % 7) - 3) * 0.012;
         var front = new THREE.Mesh(new THREE.PlaneGeometry(CW, CH), lit(defenseTex(d), 0.18)); front.castShadow = true;
         var back = new THREE.Mesh(new THREE.PlaneGeometry(CW, CH), cardBack); back.rotation.y = Math.PI;

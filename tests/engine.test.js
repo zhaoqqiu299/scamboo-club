@@ -31,14 +31,14 @@ function checkInvariants(s) {
   assert.equal(all.length, 27, 'no duplicated victims');
   // defense cards are conserved
   const defs = s.players.map((p) => p.defense).concat(s.defenseDeck, s.defenseDiscard);
-  assert.equal(new Set(defs).size, 15, 'defense cards conserved');
-  assert.equal(defs.length, 15);
+  assert.equal(new Set(defs).size, 20, 'defense cards conserved');
+  assert.equal(defs.length, 20);
 }
 
-test('content: 10 tactics, 27 victims, 15 defenses, 6 scammers, all in English, Chinese and Spanish', () => {
+test('content: 10 tactics, 27 victims, 20 defenses, 6 scammers, all in English, Chinese and Spanish', () => {
   assert.equal(D.TACTICS.length, 10);
   assert.equal(D.VICTIMS.length, 27);
-  assert.equal(D.DEFENSES.length, 15);
+  assert.equal(D.DEFENSES.length, 20);
   assert.equal(D.SCAMMERS.length, 6);
   const total = D.VICTIMS.reduce((n, v) => n + v.score, 0);
   assert.equal(total, 52);
@@ -49,7 +49,7 @@ test('content: 10 tactics, 27 victims, 15 defenses, 6 scammers, all in English, 
     ts.forEach((t) => assert.equal(v.needs[t], 1, v.id + ' ' + t));
     assert.equal(v.score, ts.length, v.id);
   });
-  // every defense card lists three different tactics; every tactic is on 4 or 5 cards
+  // every defense card lists three different tactics; every tactic is on 6 of the 20 cards
   D.DEFENSES.forEach((d) => {
     assert.equal(d.blocks.length, 3, d.id);
     assert.equal(new Set(d.blocks).size, 3, d.id);
@@ -57,7 +57,7 @@ test('content: 10 tactics, 27 victims, 15 defenses, 6 scammers, all in English, 
   });
   D.TACTIC_IDS.forEach((t) => {
     const n = D.defensesFor(t).length;
-    assert.ok(n >= 4 && n <= 5, t + ' on ' + n + ' cards');
+    assert.equal(n, 6, t + ' on ' + n + ' cards');
     assert.ok(D.defense[D.tactic[t].defense].blocks.includes(t), 'tactic.defense card blocks ' + t);
   });
   const textFields = (o, keys) => keys.forEach((k) => { assert.ok(o[k].en, o.id + '.' + k + '.en'); assert.ok(o[k].zh, o.id + '.' + k + '.zh'); assert.ok(o[k].es, o.id + '.' + k + '.es'); });
@@ -71,7 +71,7 @@ test('setup follows the rules', () => {
   const s = newGame(4);
   assert.equal(s.active.length, 5);
   assert.equal(s.victimDeck.length, 22);
-  assert.equal(s.defenseDeck.length, 11);
+  assert.equal(s.defenseDeck.length, 16);
   assert.equal(s.current, 0, 'most recent scam message goes first');
   s.players.forEach((p) => { assert.ok(D.scammer[p.scammer]); assert.ok(D.defense[p.defense]); assert.equal(E.chipTotal(p.chips), 0); });
   assert.equal(new Set(s.players.map((p) => p.scammer)).size, 4, 'scammer cards are unique');

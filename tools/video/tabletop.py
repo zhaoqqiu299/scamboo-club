@@ -184,7 +184,7 @@ SPRITES['peg'] = peg_sprite()
 VICTIM_IDS = ['slow-snail', 'brainless-buffalo', 'rancid-raccoon', 'maniac-meerkat', 'lonely-lizard', 'paranoid-pigeon', 'amiable-alpaca', 'lush-llama', 'curious-capybara',
               'generous-giraffe', 'builder-beaver', 'reckless-rhino', 'overthinking-otter', 'diligent-duck', 'friendly-frog', 'nerdy-narwhal', 'snoopy-shark', 'obnoxious-owl',
               'eager-elephant', 'worried-wombat', 'gullible-goat', 'hasty-hamster', 'kind-koala', 'thrifty-toucan', 'anxious-antelope', 'hustling-hippo', 'sweet-seal']
-DEFENSE_IDS = ['fact-check', 'verify-identity', 'slow-down', 'ask-a-friend', 'report-block', 'change-password', 'two-factor', 'block-card', 'refuse-otp', 'fraud-alert', 'call-official', 'sleep-on-it', 'search-it-up', 'too-good', 'no-secrets']
+DEFENSE_IDS = ['fact-check', 'verify-identity', 'slow-down', 'ask-a-friend', 'report-block', 'change-password', 'two-factor', 'block-card', 'refuse-otp', 'fraud-alert', 'call-official', 'sleep-on-it', 'search-it-up', 'too-good', 'no-secrets', 'hang-up', 'check-sender', 'never-pay-upfront', 'talk-to-family', 'spot-the-bot']
 SCAMMER_IDS = ['yahooze', 'scamboo', 'sagi-sushi', 'officer-whang', 'confidence-man', 'perfect-lover-alex']
 def wsize(img):
     if img in VICTIM_IDS or img == 'back-victim': return VW

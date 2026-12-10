@@ -421,7 +421,7 @@
 
   /* ---------------- print & play ---------------- */
   var KIT = 'assets/print/scamboo-print-and-play.pdf';
-  // the whole kit, or one sheet of it (rules, board-mat, victim-cards, defense-cards, scammer-cards, chips)
+  // the whole kit, or one sheet of it (rules, reference-cards, board-mat, player-mats, victim-cards, defense-cards, scammer-cards, chips)
   function kitUrl(part) { return (SB.ui && SB.ui.assetBase ? SB.ui.assetBase : '') + (part ? 'assets/print/scamboo-' + part + '.pdf' : KIT); }
 
   /* ---------------- boot ---------------- */

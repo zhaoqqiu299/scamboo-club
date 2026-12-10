@@ -1,7 +1,7 @@
-"""Cut the 15 Defense Card faces (and the card back) out of the official Defense Cards PDF, for the video and the rules sheet.
+"""Cut the 20 Defense Card faces (and the card back) out of the official Defense Cards PDF, for the video and the rules sheet.
 
-The PDF (assets/print/scamboo-defense-cards.pdf) is US Letter, 3 sheets printed double-sided: on each front page the
-cards (57 x 89 mm) sit in a 3 x 2 grid centred on the page, in the order of DEFENSES in js/core/data.js.
+The PDF (assets/print/scamboo-defense-cards.pdf) is US Letter, 4 sheets printed double-sided: on each front page the
+cards (57 x 89 mm) sit in a 3 x 2 grid centred on the page (the last sheet holds 2), in the order of DEFENSES in js/core/data.js.
 Output: <out>/<id>.png at 669 x 1047 px (about 300 dpi) with rounded corners, plus <out>/back-defense.png.
 
   pdftoppm -r 300 -png assets/print/scamboo-defense-cards.pdf <pages>/p
@@ -14,7 +14,8 @@ PAGES, OUT = sys.argv[1:3]
 os.makedirs(OUT, exist_ok=True)
 IDS = ['fact-check', 'verify-identity', 'slow-down', 'ask-a-friend', 'report-block', 'change-password',
        'two-factor', 'block-card', 'refuse-otp', 'fraud-alert', 'call-official', 'sleep-on-it',
-       'search-it-up', 'too-good', 'no-secrets']
+       'search-it-up', 'too-good', 'no-secrets', 'hang-up', 'check-sender', 'never-pay-upfront',
+       'talk-to-family', 'spot-the-bot']
 PT = 300 / 72                                  # pixels per point at 300 dpi
 CW, CH = 57 / 25.4 * 72, 89 / 25.4 * 72        # card size in points
 X0, Y0 = (612 - 3 * CW) / 2, (792 - 2 * CH) / 2

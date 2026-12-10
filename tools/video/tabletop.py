@@ -65,10 +65,10 @@ T = {
  'perm': tr('Permanent tactic', '永久骗术', 'Táctica permanente'), 'chip': tr('Collected chip', '收集的筹码', 'Ficha recogida'), 'extra': tr('1 more chip of the blocked tactic', '再付 1 枚被挡住的骗术', '1 ficha más de la táctica bloqueada'),
  'win': tr('10 POINTS!', '10 分！', '¡10 PUNTOS!'), 'zero': tr('Start: 0', '起点：0', 'Inicio: 0'),
  'mat': [tr('Scammer Card', '骗子牌', 'Carta de estafador'), tr('Defense Cards', '防御牌', 'Cartas de defensa'), tr('10 chip wells', '10 个筹码槽', '10 huecos para fichas'), tr('Point track 0–10', '计分轨 0–10', 'Pista de puntos 0–10')],
- 'pitch': tr('“I message Lonely Lizard pretending to be a lonely divorced woman, and tell them they’re the most interesting person I’ve ever met!”',
-             '“我给孤单蜥蜴发消息，假装成一个孤单的离婚女人，还说对方是我见过最有趣的人！”', '“¡Le escribo a Lagarto Solitario fingiendo ser una mujer divorciada que se siente sola, y le digo que es la persona más interesante que he conocido!”'),
+ 'pitch': tr('“I message Lonely Lizard pretending to be a lonely woman, and tell them they’re the most interesting person I’ve ever met!”',
+             '“我给孤单蜥蜴发消息，假装成一个孤单的女人，还说对方是我见过最有趣的人！”', '“¡Le escribo a Lagarto Solitario fingiendo ser una mujer que se siente sola, y le digo que es la persona más interesante que he conocido!”'),
  # the words of the pitch that use each tactic (they are coloured in the speech bubble)
- 'pitch_fi': tr('pretending to be a lonely divorced woman', '假装成一个孤单的离婚女人', 'fingiendo ser una mujer divorciada que se siente sola'),
+ 'pitch_fi': tr('pretending to be a lonely woman', '假装成一个孤单的女人', 'fingiendo ser una mujer que se siente sola'),
  'pitch_fl': tr('they’re the most interesting person I’ve ever met', '对方是我见过最有趣的人', 'es la persona más interesante que he conocido'),
  'opts': [('A', tr('Collect 3 different', '拿 3 枚不同的', 'Recoger 3 distintas')), ('B', tr('Collect 2 matching', '拿 2 枚相同的', 'Recoger 2 iguales')), ('C', tr('Collect 1 + Reserve', '拿 1 枚 + 预约', 'Recoger 1 + reservar')),
           ('D', tr('Swap Defense', '换防御牌', 'Cambiar defensa')), ('E', tr('Attempt a scam', '尝试行骗', 'Intentar una estafa'))],
@@ -550,7 +550,7 @@ s = nxt('scam', tr('Then tell your scam as a short story, using those tactics. L
         cam=[(0, CAM_ATT), (1.0, CAM_PITCH)], side=True, say_more=T['pitch'])
 reserved(s, 0); s.extra += [('link', SC_FI, LIZ_FI, -1, E, GOLD, -230), ('tick', LIZ_FL, ICON_R, -1, E), ('tick', LIZ_FI, ICON_R, -1, E)]
 tfi, tfl = s.when(T['pitch_fi'], -0.1), s.when(T['pitch_fl'], -0.1)
-s.bubble(T['pitch'], (sx, sy - SW * MS / 2 - 10), 1.0, E, w=1240, xmax=1350,
+s.bubble(T['pitch'], (sx, sy - SW * MS / 2 - 10), 1.0, E, w=tr(1300, 1240, 1240), xmax=1350,
          rich=[(T['pitch_fi'], 'falseIdentity', tfi), (T['pitch_fl'], 'flattery', tfl)], legend=[('falseIdentity', T['fi'], tfi), ('flattery', T['fl'], tfl)])
 s.mark('circle', (LIZ_FI, ICON_R + 16), tfi, tfl - 0.1); s.mark('circle', (LIZ_FL, ICON_R + 16), tfl, E)
 DEFC = (RES[0] - 400, RES[1] - 20)                   # where the defender's card lands, by the reserved victim

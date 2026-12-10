@@ -146,7 +146,9 @@
   function club3d() { return tableView() === '3d' && SB.club && SB.club.say ? SB.club : null; }
   /* the regulars (and the scam caller) talk out loud: on with sound or read-aloud, unless switched off */
   function voicesOn() { var s = state.settings; return s.talk === true || (s.talk !== false && (!!s.sound || !!s.autoRead)); }
-  function voice(pid, text) { var npc = npcOf(pid); if (npc && text && voicesOn() && state.route === 'game') { S.speech.speakAs(npc, text, { interrupt: false }); return true; } return false; }
+  /* at the table they say what they have recorded in their own voices (the rest stays in their speech bubble);
+     with read-aloud on, the browser reads the rest too */
+  function voice(pid, text) { var npc = npcOf(pid); if (npc && text && voicesOn() && state.route === 'game') { S.speech.speakAs(npc, text, { interrupt: false, clipsOnly: !state.settings.autoRead }); return true; } return false; }
 
   /* ---------------- sit down ---------------- */
   function sitDown() {
@@ -215,6 +217,7 @@
     var a = actor.kind === 'defense' ? { type: 'defend', player: pid, block: B.decideBlock(g, pid) } : B.chooseAction(g, pid);
     var th = SB.thoughts ? SB.thoughts.think(g, pid, a) : null, token = ++thinkToken;
     state.ui.botThought = { pid: pid, kind: actor.kind, text: th && th.text, action: a, token: token };
+    if (npc && a && a.type === 'attempt' && voicesOn()) S.speech.prefetch(pitchText(pid, g.active[a.slot]), npc);   // their pitch comes next
     var c3 = club3d();
     if (th && th.text) {
       if (!th.quick) addLog(pid, 'think', th.text);
@@ -225,7 +228,7 @@
     emit();
     var talking = !!(th && th.text && th.speak && voicesOn() && npc), spoke = false, timeUp = false;
     var go = function () { if (token === thinkToken) botAct(); };
-    if (talking) S.speech.speakAs(npc, th.text, { interrupt: false, onDone: function () { spoke = true; if (timeUp) setTimeout(go, 250); } });
+    if (talking) S.speech.speakAs(npc, th.text, { interrupt: false, clipsOnly: !state.settings.autoRead, onDone: function () { spoke = true; if (timeUp) setTimeout(go, 250); } });
     timer = setTimeout(function () { timeUp = true; if (!talking || spoke) go(); else timer = setTimeout(go, 6500); }, thinkDelay(th && th.quick));
   }
   function botAct() {

@@ -105,7 +105,13 @@
   ];
 
   function narration(i) { return t(SCENES[i].key); }
-  function durationOf(i) { var n = narration(i), zh = SB.i18n.lang() === 'zh'; return Math.max(6.5, n.length / (zh ? 4.6 : 14)); }
+  /* a scene lasts as long as its recorded narration and a breath (or a reading pace where it is not recorded) */
+  function durationOf(i) {
+    var n = narration(i), zh = SB.i18n.lang() === 'zh', sp = SB.services && SB.services.speech;
+    var rec = sp && sp.duration ? sp.duration(n, 'narrator') : null;
+    if (rec) return rec / Math.max(0.6, Math.min(1.6, ((SB.app && SB.app.settings().rate) || 0.95) / 0.95)) + 0.9;
+    return Math.max(6.5, n.length / (zh ? 4.6 : 14));
+  }
 
   /* the player: scene timing, narration, captions */
   var P = { idx: 0, playing: false, active: false, ended: false, acc: 0, t0: 0, narrDone: true, token: 0, listeners: [] };
@@ -118,12 +124,26 @@
     if (!P.voices() || !SB.services || !SB.services.speech.supported) return;
     P.narrDone = false;
     SB.services.speech.speak(narration(P.idx), { onDone: function () { if (tok === P.token) P.narrDone = true; } });
+    if (P.idx + 1 < SCENES.length) SB.services.speech.prefetch(narration(P.idx + 1), 'narrator');
   }
-  P.go = function (i) { P.idx = Math.max(0, Math.min(SCENES.length - 1, i)); P.acc = 0; P.t0 = now(); P.ended = false; if (P.playing) narrate(); else { P.token++; SB.services && SB.services.speech.stop(); } emit(); };
-  P.play = function () { if (P.ended) { P.idx = 0; P.acc = 0; P.ended = false; } P.playing = true; P.t0 = now(); narrate(); emit(); };
-  P.pause = function () { if (!P.playing) return; P.acc = P.time(); P.playing = false; P.token++; SB.services && SB.services.speech.stop(); emit(); };
-  P.start = function () { P.active = true; P.idx = 0; P.acc = 0; P.ended = false; P.play(); };
-  P.stop = function () { P.pause(); P.active = false; emit(); };
+  P.go = function (i) { P.idx = Math.max(0, Math.min(SCENES.length - 1, i)); P.acc = 0; P.t0 = now(); P.ended = false; P.held = false; if (P.playing) narrate(); else { P.token++; SB.services && SB.services.speech.stop(); } emit(); };
+  /* pausing holds the recorded narration where it is, and play goes on from there */
+  P.play = function () {
+    var sp = SB.services && SB.services.speech, held = P.held; P.held = false;
+    if (P.ended) { P.idx = 0; P.acc = 0; P.ended = false; held = false; }
+    P.playing = true; P.t0 = now();
+    if (held === 'done') { /* this scene's narration was already over */ } else if (!(held === 'clip' && sp.resume())) narrate();
+    emit();
+  };
+  P.pause = function () {
+    if (!P.playing) return; P.acc = P.time(); P.playing = false;
+    var sp = SB.services && SB.services.speech;
+    P.held = P.narrDone && P.voices() ? 'done' : !P.narrDone && sp && sp.pause() ? 'clip' : false;
+    if (P.held !== 'clip') { P.token++; sp && sp.stop(); }
+    emit();
+  };
+  P.start = function () { P.active = true; P.idx = 0; P.acc = 0; P.ended = false; P.held = false; P.play(); };
+  P.stop = function () { P.pause(); if (P.held === 'clip') { P.token++; SB.services.speech.stop(); } P.held = false; P.active = false; emit(); };
   P.subscribe = function (f) { P.listeners.push(f); return function () { P.listeners = P.listeners.filter(function (x) { return x !== f; }); }; };
   P.tick = function () {
     if (!P.active || !P.playing) return;

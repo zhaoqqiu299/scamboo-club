@@ -37,7 +37,7 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
   picture the PDF in the kit (`assets/print/scamboo-rules.pdf`, 13 pages, in English; tap a page to read it larger).
   `tools/rules-book.py` turns the PDF into those pages.
 - **Print & Play:** a stand in the room, a button that is always on screen and the end of every game lead to the
-  free kit (`assets/print/scamboo-print-and-play.pdf`, 50 pages, made to print double-sided). `tools/kit-pnp.py` builds it
+  free kit (`assets/print/scamboo-print-and-play.pdf`, 54 pages, made to print double-sided). `tools/kit-pnp.py` builds it
   from the team's Print & Play file (12.10): the team's cover (What's inside, with the kit's page numbers, and How to
   print), the team's rulebook (`assets/print/scamboo-rules.pdf`, exactly as the team wrote it; the older
   three-language Rules of Play came from `tools/kit-rules.js`), then the team's sheets, each with its back: 6 Scammer Cards, 27 Victim Cards, 20 Defense Cards (three tactics on
@@ -61,12 +61,27 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
   `tools/recolour-renders.py` in the 3D renders.
   Each part is also its own PDF. The section also shows the 3D-printed edition, every render from the team's 3D-print
   files with a caption (`assets/img/print3d/`): the board put together and from above, its six print tiles and the
-  jigsaw joint between them, the ten chips, chips stacked in their wells, braille close up, the top of every chip, and
-  the Player Mat with its point track and peg.
+  jigsaw joint between them, the ten chips, chips stacked in their wells, braille close up, the top of every chip,
+  the Player Mat with its point track and peg, the storage box (all parts, finished, from above, the assembly guide)
+  and the box art. "Print it yourself" offers the team's 3D print files as five zips in `assets/print3d/` (game board,
+  tactic chips, Player Mat and peg, storage box, box art: Bambu Studio .3mf projects, STL files for other printers and
+  the team's readmes), copied from their 3D-print folder without its paper rulebook folder.
 - **Access:** a menu reaches everything without the 3D room, a simple version opens automatically when a device
   cannot show 3D, a list view of the game table (the default on phones), text up to 200%, high contrast, reading fonts
   (Atkinson Hyperlegible, Lexend, OpenDyslexic), “wait for me” pacing, reduced motion, and read-aloud that picks the
   most natural voice on the device (Edge “Natural”, Apple “Premium”/“Enhanced”, Google voices), with a voice picker.
+- **Voices:** Why it matters on the TV, the six regulars and their scam calls speak with recorded, natural voices
+  (Kokoro, the onboarding video's speech model), one voice per character, chosen for who they are: the narrator is the
+  onboarding video's voice; Officer Whang (the panda in uniform) low, slow and official; Yahooze! (the eagle with the
+  gold chain) a loud, quick prize-show host; Scamboo… (the elephant with the phone) bright and fast; Sagi-Sushi (the
+  crane in shades) hushed and secretive; Confidence Man (the bear in a suit) polished and calm; The Perfect Lover Alex
+  (the bunny with the heart) warm and sweet. Each has a voice in English, Chinese and Spanish (Kokoro has three Spanish
+  voices, so some Spanish ones are a blend of a Spanish and an English voice). They say their catchphrase, every line
+  of their call, the scam they pitch for each of the 27 Victim Cards, and the things they say at the table; what
+  depends on the chips in play stays in their speech bubble. `tools/voice-lines.js` lists the 1,767 lines,
+  `tools/voice-record.py` records them (`assets/voice/`, MP3) and writes `assets/voice/index.json`, and
+  `js/services.js` plays a line's recording when there is one and the device's own voice otherwise. Change a line's
+  text and record again: only that line is recorded anew.
 
 ## Rooms and sections
 

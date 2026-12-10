@@ -40,7 +40,7 @@ p { margin: 0 0 4px; } ol, ul { padding-left: 16px; margin: 0 0 4px; } li { marg
 .bubble { position: relative; background: #f5efe6; border-radius: 12px; padding: 7px 10px; box-shadow: 0 1px 4px rgba(29,34,48,.18); font-size: 9.6px; line-height: 1.6; font-weight: 700; color: #1e2a33; margin: 3px 0 9px; }
 .bubble:after { content: ''; position: absolute; left: 34px; bottom: -8px; border: 8px solid transparent; border-bottom: 0; border-top-color: #f5efe6; }
 .hl { border-radius: 3px 3px 0 0; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.hl.money-reward { background: #f3eac4; border-bottom: 2px solid #f0e442; } .hl.social-proof { background: #cfe1ee; border-bottom: 2px solid #0072b2; } .hl.urgency { background: #f2dfb8; border-bottom: 2px solid #e69f00; }
+.hl.money-reward { background: #f3eac4; border-bottom: 2px solid #f0e442; } .hl.social-proof { background: #cfe1ee; border-bottom: 2px solid #0072b2; } .hl.urgency { background: #f7d8b8; border-bottom: 2px solid #e17300; }
 .ic { height: 1.45em; vertical-align: -.4em; margin-left: 2px; }
 .who { display: flex; align-items: flex-end; justify-content: space-between; } .who > img { height: 62px; }
 .used { display: flex; gap: 10px; align-items: flex-end; } .used figure { text-align: center; font-size: 8.6px; font-weight: 700; line-height: 1.2; } .used figure img { display: block; height: 28px; margin: 0 auto 2px; }

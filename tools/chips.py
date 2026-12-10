@@ -14,7 +14,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 IDS = {'urgency': 'urgency', 'authority': 'authority', 'scarcity': 'scarcity', 'fear': 'fear', 'falseIdentity': 'false-identity',
        'flattery': 'flattery', 'socialProof': 'social-proof', 'secrecy': 'secrecy', 'reciprocity': 'reciprocity', 'moneyReward': 'money-reward'}
 # The printed chips (Scamboo_chip_colours.pdf): main colour, then rim and text. Same table as tools/recolour-chips.py.
-COLOURS = {'urgency': ('#E69F00', '#000000'), 'scarcity': ('#F2F2EE', '#000000'), 'fear': ('#C12E1F', '#FFFFFF'),
+COLOURS = {'urgency': ('#E17300', '#000000'), 'scarcity': ('#F2F2EE', '#000000'), 'fear': ('#C12E1F', '#FFFFFF'),
            'authority': ('#0072B2', '#FFFFFF'), 'secrecy': ('#2E2E34', '#FFFFFF'), 'flattery': ('#F7E6DE', '#000000'),
            'reciprocity': ('#009E73', '#000000'), 'socialProof': ('#0072B2', '#000000'), 'falseIdentity': ('#8E8E93', '#000000'),
            'moneyReward': ('#F0E442', '#000000')}

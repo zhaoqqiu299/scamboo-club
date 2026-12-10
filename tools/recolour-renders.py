@@ -1,13 +1,14 @@
-"""Repaint the Fear, Flattery and Social Proof chips in the team's 3D renders in the printed chips' colours.
+"""Repaint the Urgency, Fear, Flattery and Social Proof chips in the team's 3D renders in the printed chips' colours.
 
-The renders were made with the chips' first colours. The printed chips (Scamboo_chip_colours.pdf) kept seven of them
-and changed three: Fear #D55E00 -> #C12E1F, Flattery #CC79A7 -> #F7E6DE (no pink filament) and Social Proof
-#56B4E9 -> #0072B2 (Authority's blue, with a black rim instead of white).
+The renders were made with the chips' first colours. The printed chips (Scamboo_chip_colours.pdf) kept six of them
+and changed four: Fear #D55E00 -> #C12E1F, Flattery #CC79A7 -> #F7E6DE (no pink filament), Social Proof
+#56B4E9 -> #0072B2 (Authority's blue, with a black rim instead of white), and Urgency #E69F00 -> #E17300 (the printed
+chip is a deeper orange than the file's code; #E17300 is the photo of it, white-balanced on the Scarcity chip).
 
 The renders are lit and tone-mapped, so a chip's colour shows up changed (Authority's #0072B2 looks #5591B8 on its
 top). How a new colour would look is read off the ten chips of the all-chips render, whose colours are known: Social
-Proof now uses Authority's very filament, so it takes Authority's look; Fear and Flattery are interpolated channel by
-channel between the chips nearest in colour. A pixel on one of the three chips keeps its own shading s (its brightness
+Proof now uses Authority's very filament, so it takes Authority's look; Urgency, Fear and Flattery are interpolated
+channel by channel between the chips nearest in colour. A pixel on one of the four chips keeps its own shading s (its brightness
 against the chip's old lit top) and becomes s * the new look. Which pixels: those whose colour is closer to that chip's
 old look than any other chip's or a grey's, and their edges. There each pixel is split into the old colour (shaded)
 plus a grey (the white letters, black rim, shadows), and only the coloured part is swapped, so the edges blend.
@@ -23,13 +24,13 @@ from scipy import ndimage
 
 OLD = {'urgency': '#E69F00', 'scarcity': '#F2F2EE', 'fear': '#D55E00', 'authority': '#0072B2', 'secrecy': '#2E2E34',
        'flattery': '#CC79A7', 'reciprocity': '#009E73', 'socialProof': '#56B4E9', 'falseIdentity': '#8E8E93', 'moneyReward': '#F0E442'}
-NEW = {'fear': '#C12E1F', 'flattery': '#F7E6DE', 'socialProof': '#0072B2'}   # Social Proof = Authority's blue
+NEW = {'urgency': '#E17300', 'fear': '#C12E1F', 'flattery': '#F7E6DE', 'socialProof': '#0072B2'}   # Social Proof = Authority's blue
 # The lit top of each chip in 06_chips_all_ten.png (median colour).
 SEEN = {'urgency': '#D1A467', 'scarcity': '#CDCCC9', 'fear': '#D27D51', 'authority': '#5591B8', 'secrecy': '#555457',
         'flattery': '#C39AAD', 'reciprocity': '#62AA8B', 'socialProof': '#90B6CB', 'falseIdentity': '#A2A2A2', 'moneyReward': '#CFC48B'}
 
 # The same chips' sides, which the light hits differently (06 and the close-up 07), so their edges are found too.
-SIDE = {'fear': ['#C66A35'], 'flattery': ['#B7879E', '#8A5E73'], 'socialProof': ['#80ABC1', '#6EA0BD']}
+SIDE = {'urgency': ['#C49042', '#9C7239'], 'fear': ['#C66A35'], 'flattery': ['#B7879E', '#8A5E73'], 'socialProof': ['#80ABC1', '#6EA0BD']}
 # Colours of the board itself in 01_A2_assembled.png, so they are never taken for a chip: the Defense discard card,
 # the frame and the Defense deck.
 BOARD = {'navy': '#596B87', 'frame': '#6B93CC', 'deck': '#5982C4'}

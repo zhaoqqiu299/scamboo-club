@@ -14,7 +14,7 @@
   /* ------------------------------------------------------------------ */
   var TACTICS = [
     {
-      id: 'urgency', color: '#E17300', ink: '#000000', chip: 'urgency',
+      id: 'urgency', color: '#E06A00', ink: '#000000', chip: 'urgency',
       name: { en: 'Urgency', zh: '制造紧迫', es: "Urgencia" },
       short: { en: 'Rushes you so you have no time to think or check.', zh: '催你快点决定，让你来不及思考和核实。', es: "Te mete prisa para que no tengas tiempo de pensar ni de comprobar." },
       example: { en: '“FINAL NOTICE: Your account will be locked in 2 hours. Tap here now.”', zh: '“最后通知：您的账户将在2小时后被冻结，请立即点击处理。”', es: "“ÚLTIMO AVISO: tu cuenta se bloqueará en 2 horas. Toca aquí ahora.”" },

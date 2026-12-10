@@ -2,8 +2,8 @@
 
 The renders were made with the chips' first colours. The printed chips (Scamboo_chip_colours.pdf) kept six of them
 and changed four: Fear #D55E00 -> #C12E1F, Flattery #CC79A7 -> #F7E6DE (no pink filament), Social Proof
-#56B4E9 -> #0072B2 (Authority's blue, with a black rim instead of white), and Urgency #E69F00 -> #E17300 (the printed
-chip is a deeper orange than the file's code; #E17300 is the photo of it, white-balanced on the Scarcity chip).
+#56B4E9 -> #0072B2 (Authority's blue, with a black rim instead of white), and Urgency #E69F00 -> #E06A00 (the printed
+chip's deeper orange, as the colours file now gives it).
 
 The renders are lit and tone-mapped, so a chip's colour shows up changed (Authority's #0072B2 looks #5591B8 on its
 top). How a new colour would look is read off the ten chips of the all-chips render, whose colours are known: Social
@@ -24,7 +24,7 @@ from scipy import ndimage
 
 OLD = {'urgency': '#E69F00', 'scarcity': '#F2F2EE', 'fear': '#D55E00', 'authority': '#0072B2', 'secrecy': '#2E2E34',
        'flattery': '#CC79A7', 'reciprocity': '#009E73', 'socialProof': '#56B4E9', 'falseIdentity': '#8E8E93', 'moneyReward': '#F0E442'}
-NEW = {'urgency': '#E17300', 'fear': '#C12E1F', 'flattery': '#F7E6DE', 'socialProof': '#0072B2'}   # Social Proof = Authority's blue
+NEW = {'urgency': '#E06A00', 'fear': '#C12E1F', 'flattery': '#F7E6DE', 'socialProof': '#0072B2'}   # Social Proof = Authority's blue
 # The lit top of each chip in 06_chips_all_ten.png (median colour).
 SEEN = {'urgency': '#D1A467', 'scarcity': '#CDCCC9', 'fear': '#D27D51', 'authority': '#5591B8', 'secrecy': '#555457',
         'flattery': '#C39AAD', 'reciprocity': '#62AA8B', 'socialProof': '#90B6CB', 'falseIdentity': '#A2A2A2', 'moneyReward': '#CFC48B'}

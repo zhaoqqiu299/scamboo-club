@@ -44,10 +44,10 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
   `tools/defense-cards.py` cuts its faces out for the video and the rules), and 50 paper chips, 5 of each tactic, with the 3D-printed chips'
   artwork (`tools/kit-chips.js`). `tools/kit-thumbs.py` cuts the sheets' pictures on the site out of the PDFs.
 - **Chip colours:** every chip, wherever it appears, has the printed chips' colours from the team's colours file
-  (Scamboo_chip_colours.pdf): Urgency #E17300 (the file says #E69F00, but the printed chip is a deeper orange; this is
-  a photo of it, white-balanced on the Scarcity chip), Scarcity #F2F2EE, Fear #C12E1F, Authority #0072B2, Secrecy
-  #2E2E34, Flattery #F7E6DE (beige: there was no pink filament), Reciprocity #009E73, Social Proof #0072B2, False
-  Identity #8E8E93, Money Reward #F0E442. Rims and names are black, or white on Fear, Authority and Secrecy, so Authority (white
+  (Scamboo_chip_colours.pdf): Urgency #E06A00 (the printed chip's deeper orange; the file's first version said
+  #E69F00), Scarcity #F2F2EE, Fear #C12E1F, Authority #0072B2, Secrecy #2E2E34, Flattery #F7E6DE (beige: there was no
+  pink filament), Reciprocity #009E73, Social Proof #0072B2, False Identity #8E8E93, Money Reward #F0E442. Rims and
+  names are black, or white on Fear, Authority and Secrecy, so Authority (white
   rim) and Social Proof (black rim) share a blue, and the icon and name always come with the colour. The table is in
   `js/core/data.js` and `tools/chips.py` (which writes `js/club/chipdata.js` and `assets/img/chips/`). The chips drawn on
   the team's card sheets are repainted to it by `tools/recolour-chips.py` (each chip picture keeps its shading, mask and

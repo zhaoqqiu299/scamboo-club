@@ -202,6 +202,9 @@
                    ['board-mat', 'club.print.i.board', 'board-mat', 3, '1.6 MB'], ['player-mats', 'club.print.i.mats', 'player-mats', 4, '0.4 MB'],
                    ['victims', 'club.print.i.victims', 'victim-cards', 8, '6.5 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 8, '4.8 MB'],
                    ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.4 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '1.3 MB']];
+  // the 3D print files, one zip per part (from the team's folder, without the paper rulebook): [file, thumbnail, size]
+  var P3_FILES = [['1-game-board', 'tiles', '28 MB'], ['2-tactic-chips', 'chips', '13 MB'], ['3-player-mats', 'mat', '5.7 MB'],
+                  ['4-storage-box', 'box-3d', '32 MB'], ['5-box-art', 'art-lid', '9.9 MB']];
   // one picture of the 3D-printed edition, with its caption (club.print.p3.cap<k>) and description (club.print.p3.alt<k>)
   function P3(p) {
     return html`<figure class=${'p3d' + (p.light ? ' p3d--light' : '') + (p.dark ? ' p3d--dark' : '')}>
@@ -228,6 +231,14 @@
       <p>${t('club.print.p3.lead')}</p>
       <${P3} src="board" w="960" h="473" k="Board" />
       <ul class="stack-sm"><li>${t('club.print.p3.b1')}</li><li>${t('club.print.p3.b2')}</li><li>${t('club.print.p3.b3')}</li><li>${t('club.print.p3.b4')}</li><li>${t('club.print.p3.b5')}</li></ul>
+      <h4 class="p3d-h">${t('club.print.p3.hFiles')}</h4>
+      <p>${t('club.print.p3.filesLead')}</p>
+      <ul class="kit-grid kit-grid--3d">${P3_FILES.map(function (z, i) {
+        var what = t('club.print.p3.z' + (i + 1));
+        return html`<li><span class="kit-grid__img"><img src=${U.asset('print3d/' + z[1] + '.webp')} alt="" width="420" height="320" loading="lazy" /></span><span>${what}</span>
+          <span class="muted kit-grid__time">${t('club.print.p3.tm' + (i + 1))}</span>
+          <a class="kit-grid__dl" href=${'assets/print3d/scamboo-3d-' + z[0] + '.zip'} download=${'Scamboo-3D-' + z[0] + '.zip'} aria-label=${t('club.print.p3.dl', { what: what })}><${U.Icon} name="download" />ZIP · ${z[2]}</a></li>`; })}</ul>
+      <ul class="stack-sm"><li>${t('club.print.p3.f1')}</li><li>${t('club.print.p3.f2')}</li><li>${t('club.print.p3.f3')}</li><li>${t('club.print.p3.f4')}</li><li>${t('club.print.p3.f5')}</li></ul>
       <h4 class="p3d-h">${t('club.print.p3.hBoard')}</h4>
       <${P3} src="top" w="960" h="660" k="Top" dark />
       <div class="p3d-pair"><${P3} src="tiles" w="960" h="432" k="Tiles" /><${P3} src="joint" w="960" h="593" k="Joint" /></div>
@@ -240,6 +251,13 @@
       <h4 class="p3d-h">${t('club.print.p3.hMat')}</h4>
       <div class="p3d-pair"><${P3} src="mat" w="960" h="863" k="Mat" light /><${P3} src="tracker" w="600" h="748" k="Tracker" light /></div>
       <${P3} src="mat-peg" w="960" h="331" k="MatPeg" light />
+      <h4 class="p3d-h">${t('club.print.p3.hBox')}</h4>
+      <${P3} src="box-parts" w="960" h="426" k="Parts" light />
+      <div class="p3d-pair"><${P3} src="box-3d" w="600" h="604" k="Box" dark /><${P3} src="box-top" w="600" h="600" k="BoxTop" dark /></div>
+      <${P3} src="box-steps" w="960" h="942" k="Steps" light />
+      <h4 class="p3d-h">${t('club.print.p3.hArt')}</h4>
+      <div class="p3d-pair"><${P3} src="art-lid" w="600" h="600" k="Lid" light /><${P3} src="art-front" w="600" h="493" k="Front" light /></div>
+      <div class="p3d-pair"><${P3} src="art-left" w="600" h="510" k="Left" light /><${P3} src="art-right" w="600" h="510" k="Right" light /></div>
       <div class="row"><${U.ReadAloud} text=${t('club.print.title') + '. ' + t('club.print.lead') + ' ' + t('club.print.h1') + ' ' + t('club.print.h2') + ' ' + t('club.print.h3')} /></div>
     <//>`;
   }

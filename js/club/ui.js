@@ -406,7 +406,8 @@
   var vidVoice = { on: true };   // remembered while the page is open
   function VideoModal() {
     var a = A(), lang = ({ zh: 'zh', es: 'es' })[SB.i18n.lang()] || 'en';   // one cut per language
-    var base = 'assets/video/scamboo-onboarding-' + lang, file = function (on) { return base + (on ? '' : '-music') + '.mp4'; };
+    // VID_V changes with every new cut, so a browser that kept an older video (or poster) fetches the new one
+    var VID_V = '?v=14', base = 'assets/video/scamboo-onboarding-' + lang, file = function (on) { return base + (on ? '' : '-music') + '.mp4' + VID_V; };
     var st = useState(vidVoice.on), voice = st[0], setVoice = st[1];
     var first = useState(function () { return file(vidVoice.on); })[0];   // later swaps set the element's src directly
     useEffect(function () {
@@ -426,7 +427,7 @@
     }
     var steps = []; for (var i = 0; i <= 7; i++) steps.push(i);
     return html`<${U.Modal} title=${t('vid.title')} kicker=${t('vid.kicker')} kickerIcon="play" id="vid-title" wide=${true} onClose=${a.closeModal}>
-      <video id="guide-video" class="guide-video" controls autoplay playsinline preload="metadata" src=${first} poster=${base + '-poster.jpg'} aria-describedby="vid-note" data-autofocus></video>
+      <video id="guide-video" class="guide-video" controls autoplay playsinline preload="metadata" src=${first} poster=${base + '-poster.jpg' + VID_V} aria-describedby="vid-note" data-autofocus></video>
       <div class="row" style="align-items:center">
         <button type="button" id="vid-voice" class=${'btn' + (voice ? ' btn--cyan' : '')} aria-pressed=${voice ? 'true' : 'false'} onClick=${toggle}><${U.Icon} name=${voice ? 'speaker' : 'mute'} />${t('vid.narrate')}</button>
         <p class="muted" id="vid-note" style="font-size:var(--t-sm);flex:1 1 16rem;margin:0">${t('vid.note')}</p>

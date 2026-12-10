@@ -33,15 +33,14 @@ at home. English, 简体中文 and Español (pick one on the welcome screen or a
   voice-over (an open-source speech model, Kokoro) over light music, and captions in the picture; one button switches
   to the music-only cut at the same moment, and the dialog has a transcript. `tools/video/tabletop.py` and
   `tools/video/voice.py` make it (see `tools/video/README.md`). The club's own table plays a shorter version of the
-  rules for learning the tricks. How to play opens the printed Rules of Play as a book: the same pages as the PDF in the
-  kit, so players learn one layout (English first; 中文 and Español one tap away; tap a page to read it larger).
+  rules for learning the tricks. How to play opens the team's rulebook as a book: its own pages, word for word and picture for
+  picture the PDF in the kit (`assets/print/scamboo-rules.pdf`, 13 pages, in English; tap a page to read it larger).
   `tools/rules-book.py` turns the PDF into those pages.
 - **Print & Play:** a stand in the room, a button that is always on screen and the end of every game lead to the
   free kit (`assets/print/scamboo-print-and-play.pdf`, 50 pages, made to print double-sided). `tools/kit-pnp.py` builds it
   from the team's Print & Play file (12.10): the team's cover (What's inside, with the kit's page numbers, and How to
-  print), the Rules of Play in English, Chinese and Spanish (`tools/kit-rules.js`, with the pictures from the rules
-  documents in `tools/rules-art/`: the QR code to this site, the components, the row of victims and the stack of chips),
-  then the team's sheets, each with its back: 6 Scammer Cards, 27 Victim Cards, 20 Defense Cards (three tactics on
+  print), the team's rulebook (`assets/print/scamboo-rules.pdf`, exactly as the team wrote it; the older
+  three-language Rules of Play came from `tools/kit-rules.js`), then the team's sheets, each with its back: 6 Scammer Cards, 27 Victim Cards, 20 Defense Cards (three tactics on
   each), the Board Mat in three tiles, four Player Mats (point track 0–9 and WIN), 50 chips (5 of each tactic) and the
   Quick Reference cards (four on a page). On the way it repaints every chip in the printed chips' colours
   (`tools/recolour-chips.py`, the Board Mat's supply spots and the cover's chip stack included), brings the few

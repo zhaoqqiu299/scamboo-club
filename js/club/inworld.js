@@ -6,7 +6,7 @@
  *   takes it off the wall and shows an enlarged card next to it.
  * - Book: the rulebook and the designer's notebook fly out and open; the pages
  *   are real HTML laid over the open book, paginated like a book.
- * - TvPlayer: "Why it matters" plays on the TV, with captions and a transcript.
+ * - TvPlayer: "Why it matters" plays on the TV as one short film, with captions.
  */
 (function (root) {
   'use strict';
@@ -54,11 +54,12 @@
       var top = photo.y + ph + 12;
       return { photo: photo, card: { x: 10, y: top, w: W - 20, h: H - top - 10 } };
     }
-    var cardW = Math.min(470, W * 0.42), gap = 36;
+    var cardW = Math.min(470, Math.max(W * 0.42, 410)), gap = 36;   // wide enough for the card's buttons on one row
     var phh = Math.min(H * (kind === 'defenses' ? 0.78 : 0.66), kind === 'tricks' ? 380 : 620), pww = phh * asp;
     var maxPw = Math.min(W - 64, 1100) - cardW - gap; if (pww > maxPw) { pww = maxPw; phh = pww / asp; }
-    var left = (W - (pww + gap + cardW)) / 2, cardH = Math.min(H - 40, Math.max(phh, 440));
-    return { photo: { x: left, y: (H - phh) / 2, w: pww, h: phh }, card: { x: left + pww + gap, y: (H - cardH) / 2, w: cardW, h: cardH } };
+    var left = (W - (pww + gap + cardW)) / 2;
+    // the card is as tall as what it says (up to the window's height), so Read aloud is always in view without scrolling
+    return { photo: { x: left, y: (H - phh) / 2, w: pww, h: phh }, card: { x: left + pww + gap, y: H / 2, w: cardW, maxH: H - 40, fit: true } };
   }
 
   function VictimBody(props) {
@@ -114,7 +115,7 @@
     return html`<div class="iw-close" ref=${ref} role="dialog" aria-modal="true" aria-labelledby="cu-title">
       <div class="iw-close__backdrop" onClick=${props.onClose}></div>
       <div class="iw-photo" style=${px(lay.photo)} aria-hidden="true"></div>
-      <section class="iw-card" style=${px(lay.card)}>
+      <section class=${'iw-card' + (lay.card.fit ? ' iw-card--fit' : '')} style=${lay.card.fit ? 'left:' + Math.round(lay.card.x) + 'px;top:' + Math.round(lay.card.y) + 'px;width:' + Math.round(lay.card.w) + 'px;max-height:' + Math.round(lay.card.maxH) + 'px' : px(lay.card)}>
         <div class="iw-card__body" tabindex="0" key=${key}><${Body} item=${item} /></div>
         <div class="iw-card__nav">
           <button type="button" class="icon-btn" aria-label=${t('iw.prev')} onClick=${props.onPrev}><${U.Icon} name="back" /></button>
@@ -163,7 +164,7 @@
   }
   /* ---------------- the rules book: the pages of the printed Rules of Play ----------------
    * The same pages as the PDF in the kit (tools/rules-book.py), so players only learn one layout.
-   * English first, whatever the site's language; Chinese and Spanish are one tap away. */
+   * The rulebook is in English; if it ever comes in more languages, a switch shows them. */
   var RULES = { data: null, wait: null }, rulesLang = 'en';
   var RULE_LANGS = [['en', 'English', 'en'], ['zh', '中文', 'zh-Hans'], ['es', 'Español', 'es']];
   function useRulesPages() {
@@ -183,7 +184,7 @@
   function pageSrc(lang, n, w) { return U.asset('rules/' + lang + '-' + n + '-' + w + '.webp'); }
   /* one spread: perView pages from index first; a tap on a page zooms in */
   function RulesSpread(props) {
-    var pages = props.pages || [], tag = RULE_LANGS.filter(function (x) { return x[0] === props.lang; })[0][2], slots = [];
+    var pages = props.pages || [], tag = (RULE_LANGS.filter(function (x) { return x[0] === props.lang; })[0] || RULE_LANGS[0])[2], slots = [];
     for (var i = 0; i < props.perView; i++) slots.push(pages[props.first + i] || null);
     return html`<div class="rbook__spread" style=${'gap:' + (props.gap || 0) + 'px'}>${slots.map(function (pg, i) {
       if (!pg) return html`<div class="rpage rpage--blank" aria-hidden="true"></div>`;
@@ -200,8 +201,13 @@
       </figure>`;
     })}</div>`;
   }
+  /* the languages the rulebook comes in; the switch only shows when there is more than one */
+  function langsOf(pages) { return RULE_LANGS.filter(function (x) { return pages && pages[x[0]] && pages[x[0]].length; }); }
+  function langIn(pages, lang) { return !pages || (pages[lang] && pages[lang].length) ? lang : (langsOf(pages)[0] || RULE_LANGS[0])[0]; }
+  function pagesIn(pages, lang) { return pages ? pages[lang] || pages[(langsOf(pages)[0] || RULE_LANGS[0])[0]] : null; }
   function RulesLangs(props) {
-    return html`<div class="seg-pill rbook__langs" role="group" aria-label=${t('rules.lang')}>${RULE_LANGS.map(function (x) {
+    var langs = langsOf(props.pages); if (langs.length < 2) return null;
+    return html`<div class="seg-pill rbook__langs" role="group" aria-label=${t('rules.lang')}>${langs.map(function (x) {
       return html`<button type="button" lang=${x[2]} aria-pressed=${props.lang === x[0] ? 'true' : 'false'} onClick=${function () { props.set(x[0]); }}>${x[1]}</button>`;
     })}</div>`;
   }
@@ -250,11 +256,11 @@
     var tp = useState(1), total = tp[0], setTotal = tp[1];
     var ref = useRef(null), flow = useRef(null), closing = useRef(false);
     useResize();
-    var rules = kind === 'rules', pages = useRulesPages(), rl = useRulesLang(), lang = rl[0];
+    var rules = kind === 'rules', pages = useRulesPages(), rl = useRulesLang(), lang = langIn(pages, rl[0]);
     var zm = useState(null), zoom = zm[0], setZoom = zm[1], zoomRef = useRef(null); zoomRef.current = zoom;
     var r = bookRect(), perView = r.narrow ? 1 : 2, pad = r.narrow ? 20 : Math.round(r.w * (rules ? 0.022 : 0.045)), gap = pad * 2;
     var viewW = r.w - pad * 2, colW = (viewW - gap * (perView - 1)) / perView, innerH = Math.floor(r.h - pad * 2 - (r.narrow ? 0 : 6));
-    var list = rules && pages ? pages[lang] : null;
+    var list = rules ? pagesIn(pages, lang) : null;
     useEffect(function () {
       if (club()) club().openBook(kind, book3dRect, function () { setOpen(true); });
       else setOpen(true);
@@ -293,41 +299,31 @@
         <button type="button" class="btn" disabled=${spread <= 0} onClick=${function () { go(-1); }}><${U.Icon} name="back" />${t('iw.prevPage')}</button>
         <span class="tnum book-nav__n" aria-live="polite">${label}</span>
         <button type="button" class="btn" disabled=${spread >= total - 1} onClick=${function () { go(1); }}>${t('iw.nextPage')}<${U.Icon} name="next" /></button>
-        ${rules ? html`<${RulesLangs} lang=${lang} set=${setLang} /><a class="btn" href=${a.kitUrl('rules')} download="Scamboo-rules.pdf"><${U.Icon} name="download" />PDF</a>` : null}
+        ${rules ? html`<${RulesLangs} pages=${pages} lang=${lang} set=${setLang} /><a class="btn" href=${a.kitUrl('rules')} download="Scamboo-rules.pdf"><${U.Icon} name="download" />PDF</a>` : null}
         <button type="button" class="btn btn--gold" onClick=${close}><${U.Icon} name="book" />${t('iw.closeBook')}</button>
       </nav>
       ${rules && list && zoom != null ? html`<${RulesZoom} pages=${list} lang=${lang} at=${zoom} go=${setZoom} close=${function () { setZoom(null); }} />` : null}
     </div>`;
   }
 
-  /* ---------------- the TV explainer ---------------- */
+  /* ---------------- the TV explainer ----------------
+   * One short film: it plays from start to end, with captions (CC) that can be switched off. */
   function TvPlayer() {
     var a = A(), P = SB.tvPlayer;
     var st = useState(0), force = st[1];
     var cc = useState(true), caps = cc[0], setCaps = cc[1];
-    var tr = useState(false), trans = tr[0], setTrans = tr[1];
     useEffect(function () { return P.subscribe(function () { force(function (n) { return n + 1; }); }); }, []);
-    var total = SB.explainer.count, i = P.idx, voices = P.voices();
+    var i = P.idx, voices = P.voices();
     return html`<div class="iw iw--tv" aria-labelledby="tv-title">
       <h1 id="tv-title" class="vh" tabindex="-1">${t('tv.title')}</h1>
       <div class="tv-under" data-room-anchor="tv" data-place="below">
-        ${caps ? html`<p class="tv-cap" aria-live=${voices ? 'off' : 'polite'}>${SB.explainer.narration(i)}</p>` : null}
+        ${caps ? html`<p class="tv-cap" aria-live=${voices ? 'off' : 'polite'}>${SB.explainer.caption ? SB.explainer.caption() : SB.explainer.narration(i)}</p>` : null}
         <div class="tv-ctrl" role="group" aria-label=${t('tv.title')}>
-          <button type="button" class="icon-btn" aria-label=${t('tv.prev')} disabled=${i <= 0} onClick=${function () { P.go(i - 1); }}><${U.Icon} name="back" /></button>
           <button type="button" class="btn btn--gold" onClick=${function () { if (P.playing) P.pause(); else P.play(); }}><${U.Icon} name=${P.playing ? 'pause' : 'play'} />${P.playing ? t('tv.pause') : t('tv.play')}</button>
-          <button type="button" class="icon-btn" aria-label=${t('tv.next')} disabled=${i >= total - 1} onClick=${function () { P.go(i + 1); }}><${U.Icon} name="next" /></button>
-          <span class="tnum muted">${t('tv.scene', { n: i + 1, total: total })}</span>
           <button type="button" class="btn btn--ghost btn--sm" aria-pressed=${caps ? 'true' : 'false'} onClick=${function () { setCaps(!caps); }}>CC <span class="vh">${t('tv.cc')}</span></button>
-          <button type="button" class="btn btn--ghost btn--sm" aria-expanded=${trans ? 'true' : 'false'} aria-controls="tv-transcript" onClick=${function () { setTrans(!trans); }}><${U.Icon} name="letter" />${t('tv.transcript')}</button>
           <button type="button" class="btn btn--sm" onClick=${a.closeSection}><${U.Icon} name="back" />${t('tv.close')}</button>
         </div>
       </div>
-      ${trans ? html`<section class="tv-transcript" id="tv-transcript" aria-labelledby="tvt-h" tabindex="0">
-        <div class="row" style="justify-content:space-between"><h2 id="tvt-h">${t('tv.transcript')}</h2>
-          <button type="button" class="icon-btn" aria-label=${t('g3.hide')} onClick=${function () { setTrans(false); }}><${U.Icon} name="close" /></button></div>
-        <ol>${Array.from({ length: total }, function (_, k) { return html`<li class=${k === i ? 'is-now' : ''}><button type="button" class="tv-transcript__go" onClick=${function () { P.go(k); if (!P.playing) P.play(); }}>${SB.explainer.narration(k)}</button></li>`; })}</ol>
-        <p class="muted" style="font-size:var(--t-sm)">${t('tv.source')}</p>
-      </section>` : null}
     </div>`;
   }
 
@@ -341,15 +337,15 @@
 
   /* the same book on the plain page (no 3D): a spread of two pages, or one on a narrow screen */
   function RulesViewer() {
-    var a = A(), pages = useRulesPages(), rl = useRulesLang(), lang = rl[0];
+    var a = A(), pages = useRulesPages(), rl = useRulesLang(), lang = langIn(pages, rl[0]);
     var sp = useState(0), spread = sp[0], setSpread = sp[1], zm = useState(null), zoom = zm[0], setZoom = zm[1];
     useResize();
-    var perView = root.innerWidth >= 900 ? 2 : 1, list = pages ? pages[lang] : null, total = list ? Math.ceil(list.length / perView) : 1;
+    var perView = root.innerWidth >= 900 ? 2 : 1, list = pagesIn(pages, lang), total = list ? Math.ceil(list.length / perView) : 1;
     var at = Math.min(spread, total - 1);
     var n = list ? list.length : 1, pa = at * perView + 1, pb = Math.min(at * perView + perView, n);
     var label = pb > pa ? t('iw.pages', { a: pa, b: pb, total: n }) : t('iw.page', { n: pa, total: n });
     return html`<div class="stack">
-      <${RulesLangs} lang=${lang} set=${function (l) { rl[1](l); setSpread(0); }} />
+      <${RulesLangs} pages=${pages} lang=${lang} set=${function (l) { rl[1](l); setSpread(0); }} />
       <div class=${'rbook rbook--plain' + (perView === 2 ? ' rbook--two' : '')}>
         ${list ? html`<${RulesSpread} pages=${list} lang=${lang} first=${at * perView} perView=${perView} gap=${perView === 2 ? 28 : 0} onZoom=${setZoom} />` : html`<p class="rbook__wait">${t('rules.loading')}</p>`}
       </div>

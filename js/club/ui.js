@@ -19,8 +19,8 @@
 
   var NAV = [
     ['why', 'info'], ['tricks', 'target'], ['victims', 'user'], ['defenses', 'shield'], ['regulars', 'mask'],
-    ['call', 'call'], ['rules', 'book'], ['print', 'print'], ['notes', 'letter']
-  ];
+    ['call', 'call'], ['rules', 'book'], ['video', 'play'], ['print', 'print'], ['notes', 'letter']
+  ];   // 'video' opens the video guide over the room (the only way back to it once you are inside)
 
   /* ---------------- section bodies ---------------- */
   function Tricks() {
@@ -78,23 +78,19 @@
     <//>`;
   }
   function Npc(props) {
-    var a = A(), s = D.scammer[props.id];
-    var st = useState(0), n = st[0], setN = st[1];
-    var lines = (C.LINES[props.id] || []).map(L).concat([L(s.quote)]);
+    var a = A(), s = D.scammer[props.id], line = L(s.quote);
     var inv = a.state.invited.indexOf(s.id) >= 0;
     return html`<${U.Fragment}>
       <div class="npc-head" style=${'--c:' + a.NPC_COLORS[s.id]}><img src=${sc(s.id)} alt="" width="262" height="262" />
-        <div class="stack-sm"><p class="quote" aria-live="polite">“${lines[n % lines.length]}”</p><span class="eyebrow">${L(s.style)}</span></div></div>
+        <div class="stack-sm"><p class="quote">“${line}”</p><span class="eyebrow">${L(s.style)}</span></div></div>
       <p><strong>${t('club.npc.signature')}</strong></p>
       <div class="row">${s.tactics.map(function (k) { return html`<${U.Chip} id=${k} size="lg" />`; })}</div>
       <p class="callout"><strong>${t('club.npc.real')}:</strong> ${L(s.real)}</p>
       <div class="row">
         <button type="button" class=${'btn ' + (inv ? '' : 'btn--gold')} aria-pressed=${inv ? 'true' : 'false'} onClick=${function () { a.toggleInvite(s.id); }}><${U.Icon} name=${inv ? 'check' : 'plus'} />${inv ? t('club.npc.invited') : t('club.npc.invite')}</button>
-        <button type="button" class="btn btn--ghost" onClick=${function () { setN(n + 1); }}>${t('club.npc.more')}</button>
-        <${U.ReadAloud} text=${L(s.name) + '. ' + lines[n % lines.length]} compact=${true} />
+        <${U.ReadAloud} text=${line} who=${s.id} compact=${true} />
       </div>
-      <div class="row"><button type="button" class="btn btn--ghost" onClick=${function () { a.openSection('regulars'); }}><${U.Icon} name="back" />${t('club.npc.all')}</button>
-        <button type="button" class="btn btn--pink" onClick=${function () { a.openSection('play'); }}><${U.Icon} name="play" />${t('club.nav.play')}</button></div>
+      <div class="row"><button type="button" class="btn btn--ghost" onClick=${function () { a.openSection('regulars'); }}><${U.Icon} name="back" />${t('club.npc.all')}</button></div>
     <//>`;
   }
   function Why() {
@@ -154,7 +150,7 @@
       <p class="muted" style="font-size:var(--t-sm)">${t('club.call.tricks')}:</p><${U.ChipList} ids=${D.TACTIC_IDS.filter(function (k) { return used[k]; })} size="sm" />
     <//>`;
   }
-  function RulesBody() {   // the printed Rules of Play, as a book (English first)
+  function RulesBody() {   // the printed rulebook, as a book
     return html`<div class="stack">
       <${SB.inworld.RulesViewer} />
       <div class="row"><${WatchGuide} /><a class="btn btn--ghost" href=${A().kitUrl('rules')} download="Scamboo-rules.pdf"><${U.Icon} name="download" />${t('rules.pdf')}</a></div>
@@ -202,7 +198,7 @@
     <//>`;
   }
   // the kit, sheet by sheet: [thumbnail, label, file, pages, size]
-  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 9, '3.6 MB'], ['reference', 'club.print.i.reference', 'reference-cards', 1, '1.2 MB'],
+  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 13, '3.6 MB'], ['reference', 'club.print.i.reference', 'reference-cards', 1, '1.2 MB'],
                    ['board-mat', 'club.print.i.board', 'board-mat', 3, '1.6 MB'], ['player-mats', 'club.print.i.mats', 'player-mats', 4, '0.4 MB'],
                    ['victims', 'club.print.i.victims', 'victim-cards', 8, '6.5 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 8, '4.8 MB'],
                    ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.4 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '1.3 MB']];
@@ -244,8 +240,7 @@
       <h4 class="p3d-h">${t('club.print.p3.hMat')}</h4>
       <div class="p3d-pair"><${P3} src="mat" w="960" h="863" k="Mat" light /><${P3} src="tracker" w="600" h="748" k="Tracker" light /></div>
       <${P3} src="mat-peg" w="960" h="331" k="MatPeg" light />
-      <div class="row"><button type="button" class="btn" onClick=${function () { a.openSection('play'); }}><${U.Icon} name="play" />${t('club.print.tryFirst')}</button>
-        <${U.ReadAloud} text=${t('club.print.title') + '. ' + t('club.print.lead') + ' ' + t('club.print.h1') + ' ' + t('club.print.h2') + ' ' + t('club.print.h3')} /></div>
+      <div class="row"><${U.ReadAloud} text=${t('club.print.title') + '. ' + t('club.print.lead') + ' ' + t('club.print.h1') + ' ' + t('club.print.h2') + ' ' + t('club.print.h3')} /></div>
     <//>`;
   }
 
@@ -263,7 +258,7 @@
     return B ? html`<${B} />` : null;
   }
   function nextOf(id) {
-    var order = NAV.map(function (n) { return n[0]; }).concat(['play']);
+    var order = NAV.map(function (n) { return n[0]; }).filter(function (id) { return id !== 'video'; }).concat(['play']);
     var i = order.indexOf(id);
     return i >= 0 && i < order.length - 1 ? order[i + 1] : null;
   }
@@ -294,7 +289,7 @@
       </div>
       <ul class="menu" id="club-menu" hidden=${!open}>
         ${NAV.map(function (n) {
-          return html`<li><button type="button" class="pill" aria-current=${cur === n[0] || (n[0] === 'regulars' && cur === 'npc') ? 'true' : null} onClick=${function () { a.openSection(n[0]); if (!wide) setOpen(false); }}><${U.Icon} name=${n[1]} />${t('club.nav.' + n[0])}</button></li>`;
+          return html`<li><button type="button" class="pill" aria-current=${cur === n[0] || (n[0] === 'regulars' && cur === 'npc') ? 'true' : null} onClick=${function () { if (n[0] === 'video') a.set({ modal: { type: 'video' } }); else a.openSection(n[0]); if (!wide) setOpen(false); }}><${U.Icon} name=${n[1]} />${t('club.nav.' + n[0])}</button></li>`;
         })}
       </ul>
     </nav>`;
@@ -349,7 +344,7 @@
     return html`<div class="plain"><div class="plain__inner">
       <div class="stack-sm"><p class="eyebrow">${t('club.enter.kicker')}</p><h1 style="font-size:var(--t-2xl)">${t('club.plain.title')}</h1><p class="lead">${t('club.plain.lead')}</p><div><${WatchGuide} cls="btn--cyan" /></div></div>
       <nav class="plain__nav" aria-label=${t('club.menu')}>
-        ${NAV.concat([['play', 'play']]).map(function (n) { return html`<button type="button" class=${'pill' + (n[0] === 'play' ? ' pill--play' : '')} aria-current=${sec.id === n[0] ? 'true' : null} onClick=${function () { a.openSection(n[0]); }}><${U.Icon} name=${n[1]} />${t('club.nav.' + n[0])}</button>`; })}
+        ${NAV.concat([['play', 'play']]).map(function (n) { return html`<button type="button" class=${'pill' + (n[0] === 'play' ? ' pill--play' : '')} aria-current=${sec.id === n[0] ? 'true' : null} onClick=${function () { if (n[0] === 'video') a.set({ modal: { type: 'video' } }); else a.openSection(n[0]); }}><${U.Icon} name=${n[1]} />${t('club.nav.' + n[0])}</button>`; })}
       </nav>
       <${Panel} plain=${true} />
       ${a.state.clubReady && !a.state.clubFailed ? html`<div><button type="button" class="btn btn--ghost" onClick=${function () { a.set({ plain: false, section: null }); }}>${t('club.plain.try3d')}</button></div>` : null}

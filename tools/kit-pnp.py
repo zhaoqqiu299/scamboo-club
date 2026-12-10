@@ -6,9 +6,9 @@ Reference cards. This tool
   1. repaints the chips on every sheet in the printed chips' colours (tools/recolour-chips.py),
   2. brings the few out-of-date rule lines up to date (tools/pnp-fix-text.py),
   3. writes each sheet as its own PDF (fronts and backs for the cards, fronts only for the rest),
-  4. writes the kit: the cover (its list now includes the Rules of Play, with the kit's page numbers), the Rules of
-     Play in English, Chinese and Spanish (assets/print/scamboo-rules.pdf, from tools/kit-rules.js), then the team's
-     sheets, with a blank back wherever one is needed and every page numbered again at the foot.
+  4. writes the kit: the cover (its list now includes the rulebook, with the kit's page numbers), the team's rulebook
+     (assets/print/scamboo-rules.pdf, exactly as the team wrote it), then the team's sheets, with a blank back wherever
+     one is needed and every page numbered again at the foot.
 
   python3 tools/kit-pnp.py <team Print & Play.pdf>
 """
@@ -126,7 +126,7 @@ def main(team):
     shift = len(kit) - (TEAM_FIRST - 1)                                              # team page p is kit page p + shift
     kit.insert_pdf(src, from_page=TEAM_FIRST - 1, to_page=TEAM_LAST - 1)
     if TEAM_LAST % 2: blank(src[TEAM_LAST - 1])
-    lines = [('Rules of Play (3 languages)', 'pp. %d–%d' % (r0, r0 + len(rules) - 1))]
+    lines = [('Rulebook', 'pp. %d–%d' % (r0, r0 + len(rules) - 1))]
     lines += [(what, 'pp. %d–%d' % (a + shift, b + shift)) for _, _, (a, b), what in SHEETS]
     cover(kit[0], lines); cover_pictures(kit[0], src)
     for i in range(1, len(kit)): number(kit[i], i + 1, style)

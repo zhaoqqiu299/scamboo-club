@@ -19,7 +19,7 @@
     'club.obj.defenses': 'Vault · Real-life defenses', 'club.obj.why': 'Scam News TV · Why it matters', 'club.obj.call': 'Ringing phone · Answer a scam call',
     'club.obj.rules': 'Rulebook · How to play', 'club.obj.notes': 'Notebook · Designer’s notes', 'club.obj.play': 'Game table · Take a seat', 'club.obj.npc': 'Talk',
     'club.nav.about': 'About the game', 'club.nav.tricks': 'The 10 tricks', 'club.nav.victims': 'The victims', 'club.nav.defenses': 'The defenses',
-    'club.nav.regulars': 'The regulars', 'club.nav.why': 'Why it matters', 'club.nav.call': 'Scam call', 'club.nav.rules': 'How to play',
+    'club.nav.regulars': 'The regulars', 'club.nav.why': 'Why it matters', 'club.nav.call': 'Scam call', 'club.nav.rules': 'How to play', 'club.nav.video': 'Video onboarding',
     'club.nav.notes': 'Designer’s notes', 'club.nav.play': 'Play now',
 
     'club.about.eyebrow': 'The neon sign', 'club.about.title': 'Think like a scammer. Learn to defend.',
@@ -83,7 +83,7 @@
     'club.obj.defenses': '保险柜 · 现实中的防骗方法', 'club.obj.why': '诈骗新闻电视 · 为什么重要', 'club.obj.call': '响铃的电话 · 接一通诈骗电话',
     'club.obj.rules': '规则书 · 怎么玩', 'club.obj.notes': '笔记本 · 设计笔记', 'club.obj.play': '牌桌 · 坐下来玩', 'club.obj.npc': '聊天',
     'club.nav.about': '关于游戏', 'club.nav.tricks': '10种骗术', 'club.nav.victims': '受害者', 'club.nav.defenses': '防骗方法',
-    'club.nav.regulars': '俱乐部常客', 'club.nav.why': '为什么重要', 'club.nav.call': '诈骗电话', 'club.nav.rules': '怎么玩',
+    'club.nav.regulars': '俱乐部常客', 'club.nav.why': '为什么重要', 'club.nav.call': '诈骗电话', 'club.nav.rules': '怎么玩', 'club.nav.video': '视频教程',
     'club.nav.notes': '设计笔记', 'club.nav.play': '马上开玩',
 
     'club.about.eyebrow': '霓虹招牌', 'club.about.title': '像骗子一样思考，学会保护自己。',
@@ -147,7 +147,7 @@
     'club.obj.defenses': 'Caja fuerte · Defensas de la vida real', 'club.obj.why': 'TV Noticias de Estafas · Por qué importa', 'club.obj.call': 'Teléfono que suena · Contesta una llamada de estafa',
     'club.obj.rules': 'Libro de reglas · Cómo se juega', 'club.obj.notes': 'Cuaderno · Notas de diseño', 'club.obj.play': 'Mesa de juego · Siéntate a la mesa', 'club.obj.npc': 'Hablar',
     'club.nav.about': 'Sobre el juego', 'club.nav.tricks': 'Los 10 trucos', 'club.nav.victims': 'Las víctimas', 'club.nav.defenses': 'Las defensas',
-    'club.nav.regulars': 'Los habituales', 'club.nav.why': 'Por qué importa', 'club.nav.call': 'Llamada de estafa', 'club.nav.rules': 'Cómo se juega',
+    'club.nav.regulars': 'Los habituales', 'club.nav.why': 'Por qué importa', 'club.nav.call': 'Llamada de estafa', 'club.nav.rules': 'Cómo se juega', 'club.nav.video': 'Video de introducción',
     'club.nav.notes': 'Notas de diseño', 'club.nav.play': 'Jugar ahora',
 
     'club.about.eyebrow': 'El letrero de neón', 'club.about.title': 'Piensa como un estafador. Aprende a defenderte.',

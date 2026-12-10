@@ -109,7 +109,7 @@
     var text = typeof props.text === 'function' ? props.text() : props.text;
     return html`<button type="button" class=${'read-btn' + (on ? ' read-btn--on' : '') + (props.cls ? ' ' + props.cls : '')}
       aria-label=${(on ? t('common.stop') : t('common.readAloud')) + (props.what ? ': ' + props.what : '')}
-      onClick=${function () { if (on) { sp.stop(); setOn(false); } else { sp.speak(typeof props.text === 'function' ? props.text() : text); setOn(true); } }}>
+      onClick=${function () { if (on) { sp.stop(); setOn(false); } else { var say = typeof props.text === 'function' ? props.text() : text; if (props.who) sp.speakAs(props.who, say); else sp.speak(say); setOn(true); } }}>
       <${Icon} name="speaker" />${props.compact ? null : html`<span>${on ? t('common.stop') : t('common.readAloud')}</span>`}
     </button>`;
   }

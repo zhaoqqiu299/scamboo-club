@@ -44,7 +44,7 @@ def tr(en, zh, es): return zh if LANG == 'zh' else es if LANG == 'es' else en
 T = {
  'title': 'Scamboo!', 'tag': tr('Think like a scammer. Learn to defend.', '像骗子一样思考，学会保护自己。', 'Piensa como un estafador. Aprende a defenderte.'),
  'how': tr('HOW TO PLAY THE BOARD GAME', '桌游玩法', 'CÓMO SE JUEGA AL JUEGO DE MESA'),
- 'meta': [tr('3–4 players', '3–4 人', '3–4 jugadores'), tr('Ages 13+', '13 岁以上', 'A partir de 13 años'), tr('First to 10 points wins', '先到 10 分获胜', 'Gana quien llegue antes a 10 puntos')],
+ 'meta': [tr('2–5 players', '2–5 人', '2–5 jugadores'), tr('Ages 13+', '13 岁以上', 'A partir de 13 años'), tr('First to 10 points wins', '先到 10 分获胜', 'Gana quien llegue antes a 10 puntos')],
  'end1': tr('Your turn!', '轮到你了！', '¡Te toca!'), 'end2': 'scamboo.rachelzhao.com', 'end3': tr('Free Print & Play kit · Rules in English, Chinese and Spanish', '免费打印版 · 规则有英文、中文和西班牙语', 'Kit gratis Imprime y juega · Reglas en inglés, chino y español'),
  'block': tr('“Verify Identity: I block False Identity.”', '“核实身份：我挡住冒充身份。”', '“Verifica la identidad: bloqueo Identidad falsa.”'), 'fails': tr('Defense fails', '防御失败', 'La defensa falla'),
  'protect': tr('“Lizard video-calls the new ‘friend’ and sees he isn’t who he says he is.”', '“蜥蜴和这位新‘朋友’视频通话，发现他根本不是他自称的那个人。”', '“Lagarto hace una videollamada y ve que su ‘amigo’ no es quien dice ser.”'),
@@ -61,7 +61,7 @@ T = {
  'front': tr('Front row', '前排', 'Fila de delante'), 'backrow': tr('Back row', '后排', 'Fila de atrás'), 'step': tr('STEP', '第', 'PASO'), 'stepz': tr('', ' 步', ''), 'under': tr('Labels on the underside', '标注在每块的背面', 'Etiquetas por debajo'),
  'fi': tr('False Identity', '冒充身份', 'Identidad falsa'), 'fl': tr('Flattery', '甜言蜜语', 'Halagos'), 'free': tr('Free from your Scammer Card', '骗子牌免费提供', 'Gratis por tu carta de estafador'),
  'spot': tr('Spot the same tricks in real life', '在现实生活中识破同样的套路', 'Reconoce los mismos trucos en la vida real'),
- 'reserved': tr('Reserved', '已预约', 'Reservada'), 'empty': tr('Empty: can’t take it', '拿光了：不能拿', 'Vacío: no se puede tomar'),
+ 'reserved': tr('Reserved', '已预约', 'Reservada'),
  'perm': tr('Permanent tactic', '永久骗术', 'Táctica permanente'), 'chip': tr('Collected chip', '收集的筹码', 'Ficha recogida'), 'extra': tr('1 more chip of the blocked tactic', '再付 1 枚被挡住的骗术', '1 ficha más de la táctica bloqueada'),
  'win': tr('10 POINTS!', '10 分！', '¡10 PUNTOS!'), 'zero': tr('Start: 0', '起点：0', 'Inicio: 0'),
  'mat': [tr('Scammer Card', '骗子牌', 'Carta de estafador'), tr('Defense Cards', '防御牌', 'Cartas de defensa'), tr('10 chip wells', '10 个筹码槽', '10 huecos para fichas'), tr('Point track 0–10', '计分轨 0–10', 'Pista de puntos 0–10')],
@@ -141,7 +141,7 @@ SLOT_S, SLOT_D = ((144, 99), (636, 592)), ((662, 115), (1330, 577))
 WELLS_R, TRACK_R = ((81, 613), (1476, 1179)), ((128, 1240), (1520, 1306))
 
 def mat_sprite(col):
-    """The Player Mat's top view, its blue frame recoloured for the other players."""
+    """The Player Mat's top view (col=None keeps its blue frame, as on every real mat)."""
     a = np.array(REN['mat'].crop(MAT_BOX)).astype(float)
     if col:
         r, g, b = a[..., 0], a[..., 1], a[..., 2]
@@ -172,7 +172,7 @@ WORLD = table_bg(WW, WH)
 sh = Image.new('L', (WW, WH), 0); ImageDraw.Draw(sh).rounded_rectangle((BX0 + 10, BY0 + 26, BX0 + 2361 + 10, BY0 + 1568 + 26), 50, fill=110)
 WORLD.paste((40, 38, 36), (0, 0), sh.filter(ImageFilter.GaussianBlur(26)))
 WORLD.paste(BOARD, (BX0, BY0), BOARD)
-MATS = {'you': mat_sprite(None), 'top': mat_sprite((204, 121, 167)), 'left': mat_sprite((0, 158, 115)), 'right': mat_sprite((230, 159, 0))}
+MATS = {seat: mat_sprite(None) for seat in SEATS}   # every Player Mat is the same blue, like the real ones
 SEAT_NAME = {'you': T['you'], 'left': T['p'] + ' 2', 'top': T['p'] + ' 3', 'right': T['p'] + ' 4'}
 
 # ------------------------------------------------------------------ items and their sprites
@@ -384,8 +384,8 @@ s = scene('box', tr('Each Victim Card shows how many points it’s worth, up her
                     'Cada carta de víctima muestra aquí arriba, en la esquina, cuántos puntos vale, y a qué tácticas es vulnerable esa víctima: necesitas una ficha de cada una.'), 6.0, kind='card', card='rancid-raccoon')
 tpts, tvul = s.when(tr('how many points', '值几分', 'cuántos puntos'), -0.3), s.when(tr('vulnerable to', '容易被哪些骗术', 'vulnerable'), -0.2)
 s.kw['marks'] = [('spot', (0.926, 0.098, 0.062), tpts, tvul - 0.1, tr('2 PTS = 2 points', '2 PTS = 2 分', '2 PTS = 2 puntos')), ('rect', (0.325, 0.665, 0.67, 0.955), tvul, E, None)]
-scene('box', tr('There are fifty chips: five each of ten scam tactics, like Urgency, Fear and Flattery.', '一共有 50 枚筹码：十种骗术，每种 5 枚，比如“制造紧迫”“恐吓威胁”和“甜言蜜语”。',
-                'Hay cincuenta fichas: cinco de cada una de las diez tácticas de estafa, como Urgencia, Miedo y Halagos.'), 5.6, kind='render', render='chips', kb=((0.5, 0.57, 1.02), (0.5, 0.56, 1.16)))
+scene('box', tr('Each chip shows a scam tactic, like Urgency, Fear or Flattery.', '每枚筹码代表一种骗术，比如“制造紧迫”“恐吓威胁”和“甜言蜜语”。',
+                'Cada ficha muestra una táctica de estafa, como Urgencia, Miedo o Halagos.'), 4.6, kind='render', render='chips', kb=((0.5, 0.57, 1.02), (0.5, 0.56, 1.16)))
 scene('box', tr('Every chip has raised letters, braille and notches, so you can tell them apart just by touch.', '每枚筹码都有凸起的文字、盲文和刻口，用手一摸就能分辨。',
                 'Cada ficha tiene letras en relieve, braille y muescas, así que puedes distinguirlas solo con el tacto.'), 5.6, kind='render', render='braille', kb=((0.42, 0.5, 1.0), (0.4, 0.52, 1.18)))
 s = scene('box', tr('Defense Cards protect victims. Each one lists three tactics, and it can block one of them. Keep yours secret!', '防御牌用来保护受害者。每张列出三种骗术，可以挡住其中一种。你的防御牌可别给别人看！',
@@ -645,13 +645,10 @@ s.move('dr1', tdr + 0.1, tdr + 0.9, arc=0.25, x=DRC[0], y=DRC[1], scale=1.8, lif
 s.extra.append(('tag', (DRC[0], DRC[1] - 420), T['draw1'], tdr + 0.5, tdr + 2.4, GREEN))
 s.move('dr1', tdr + 1.6, tdr + 2.5, arc=0.3, x=tdx, y=tdy, scale=MS, rot=DEF_ROT('top', 0), lift=0.0)
 s.mark('rect', mat_rect('top', *SLOT_D), tdr + 2.5, E)
-s = nxt('rules', tr('At the end of your turn, you can’t have more than ten chips. And when a pile runs out, nobody can take that chip.',
-                    '回合结束时，手上最多只能有 10 枚筹码。某种筹码拿光了，就谁也不能再拿。', 'Al final de tu turno, no puedes tener más de diez fichas. Y cuando un montón se acaba, nadie puede tomar esa ficha.'), 7.0,
+s = nxt('rules', tr('At the end of your turn, you can’t have more than ten chips.',
+                    '回合结束时，手上最多只能有 10 枚筹码。', 'Al final de tu turno, no puedes tener más de diez fichas.'), 5.0,
         cam=[(0, CAM_TOPS), (1.0, CAM_PLAY)])
-s.mark('rect', mat_rect('you', *WELLS_R), 1.2, 4.0, label=T['max10'])
-ex, ey = chip_well('scarcity'); te = max(3.8, s.when(tr('when a pile', '某种筹码', 'cuando un'), 0.2))
-s.move('s:scarcity', te, te + 0.6, alpha=0.0)
-s.extra.append(('cross', (ex, ey), te + 0.8, E)); s.extra.append(('tag', (ex, ey - 200), T['empty'], te + 1.0, E, (214, 69, 52)))
+s.mark('rect', mat_rect('you', *WELLS_R), 1.2, E, label=T['max10'])
 
 # ---- win: the four victims, big, and the peg keeping pace with their points
 chapter('win')

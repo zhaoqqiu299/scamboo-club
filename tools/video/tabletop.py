@@ -51,7 +51,7 @@ T = {
  'pts': tr('+2 POINTS', '+2 分', '+2 PUNTOS'), 'you': tr('YOU', '你', 'TÚ'), 'p': tr('PLAYER', '玩家', 'JUGADOR'),
  'first': tr('GOES FIRST', '先开始', 'EMPIEZA'), 'msg': tr('“I got a scam text this morning!”', '“我今天早上刚收到一条诈骗短信！”', '“¡Esta mañana me llegó un mensaje de estafa!”'),
  'earlier': tr('Chips from earlier turns', '之前几个回合收集的筹码', 'Fichas de turnos anteriores'), 'matched': tr('Every weak spot matched', '每个弱点都对上了', 'Todos los puntos débiles cubiertos'),
- 'blocked': tr('Blocked!', '挡住了！', '¡Bloqueada!'), 'ifblocked': tr('If you can’t pay', '如果付不起', 'Si no puedes pagar'), 'yours': tr('Your chips', '你的筹码', 'Tus fichas'),
+ 'blocked': tr('Blocked!', '挡住了！', '¡Bloqueada!'), 'ifblocked': tr('If you can’t pay', '如果付不起', 'Si no puedes pagar'), 'paid': tr('This time you paid', '这次你付了', 'Esta vez pagaste'), 'bottom': tr('Bottom of the pile', '放到牌堆底部', 'Al fondo del mazo'), 'yours': tr('Your chips', '你的筹码', 'Tus fichas'),
  'draw1': tr('Draw 1', '抽 1 张', 'Saca 1'), 'todiscard': tr('Discard pile', '弃牌堆', 'Al descarte'), 'max10': tr('No more than 10 chips', '最多 10 枚筹码', 'No más de 10 fichas'),
  'vpile': tr('Victim pile', '受害者牌堆', 'Mazo de víctimas'), 'ddeck': tr('Defense deck', '防御牌堆', 'Mazo de defensas'), 'ddisc': tr('Defense discard', '防御弃牌堆', 'Descarte de defensas'),
  'rest': tr('The rest, face down', '其余的，背面朝上', 'El resto, boca abajo'), 'back': tr('Back to the supply', '放回供应区', 'De vuelta al banco'),
@@ -65,10 +65,10 @@ T = {
  'perm': tr('Permanent tactic', '永久骗术', 'Táctica permanente'), 'chip': tr('Collected chip', '收集的筹码', 'Ficha recogida'), 'extra': tr('1 more chip of the blocked tactic', '再付 1 枚被挡住的骗术', '1 ficha más de la táctica bloqueada'),
  'win': tr('10 POINTS!', '10 分！', '¡10 PUNTOS!'), 'zero': tr('Start: 0', '起点：0', 'Inicio: 0'),
  'mat': [tr('Scammer Card', '骗子牌', 'Carta de estafador'), tr('Defense Cards', '防御牌', 'Cartas de defensa'), tr('10 chip wells', '10 个筹码槽', '10 huecos para fichas'), tr('Point track 0–10', '计分轨 0–10', 'Pista de puntos 0–10')],
- 'pitch': tr('“I message Lonely Lizard pretending I’m lonely too, and tell them they’re the most interesting person I’ve ever met!”',
-             '“我给孤单蜥蜴发消息，假装自己也很孤单，还说对方是我见过最有趣的人！”', '“¡Le escribo a Lagarto Solitario fingiendo que yo también me siento solo, y le digo que es la persona más interesante que he conocido!”'),
+ 'pitch': tr('“I message Lonely Lizard pretending to be a lonely divorced woman, and tell them they’re the most interesting person I’ve ever met!”',
+             '“我给孤单蜥蜴发消息，假装成一个孤单的离婚女人，还说对方是我见过最有趣的人！”', '“¡Le escribo a Lagarto Solitario fingiendo ser una mujer divorciada que se siente sola, y le digo que es la persona más interesante que he conocido!”'),
  # the words of the pitch that use each tactic (they are coloured in the speech bubble)
- 'pitch_fi': tr('pretending I’m lonely too', '假装自己也很孤单', 'fingiendo que yo también me siento solo'),
+ 'pitch_fi': tr('pretending to be a lonely divorced woman', '假装成一个孤单的离婚女人', 'fingiendo ser una mujer divorciada que se siente sola'),
  'pitch_fl': tr('they’re the most interesting person I’ve ever met', '对方是我见过最有趣的人', 'es la persona más interesante que he conocido'),
  'opts': [('A', tr('Collect 3 different', '拿 3 枚不同的', 'Recoger 3 distintas')), ('B', tr('Collect 2 matching', '拿 2 枚相同的', 'Recoger 2 iguales')), ('C', tr('Collect 1 + Reserve', '拿 1 枚 + 预约', 'Recoger 1 + reservar')),
           ('D', tr('Swap Defense', '换防御牌', 'Cambiar defensa')), ('E', tr('Attempt a scam', '尝试行骗', 'Intentar una estafa'))],
@@ -592,18 +592,31 @@ s = nxt('scam', tr('If you can’t pay, the scam is blocked: no points, the chip
         cam=[(0, CAM_CTR), (1.0, CAM_BLK)], side=True)
 s.extra.append(('tick', LIZ_FL, ICON_R, -1, 0.9))
 tcb = max(1.8, s.when(tr('the chips you used', '用掉的筹码', 'las fichas que usaste'), -0.2)); tvb = max(tcb + 1.6, s.when(tr('the victim goes', '受害者放到', 'la víctima va'), -0.2))
-s.add('ghost', Item(V5[0], RES[0], RES[1], z=12, scale=RS, alpha=0.9), 0.9)
-s.add('gchip', Item('chip:flattery', LIZ_FL[0], LIZ_FL[1], z=15, scale=ICON_S, alpha=0.95), 0.9)
+# "if you can't pay" is the other way the turn could go: the reserved victim itself (a copy laid exactly over it, the real
+# card hidden underneath) loses the extra chip, gives its chip back and goes to the bottom of the Victim pile.
+# The next scene, "this time you paid", puts the real card back where it was.
+s.add('ghost', Item(V5[0], RES[0], RES[1], z=12, scale=RS), 0.9)
+s.add('gchip', Item('chip:flattery', LIZ_FL[0], LIZ_FL[1], z=15, scale=ICON_S), 0.9)
+for nm in ['v0', 'm:flattery2']: s.move(nm, 1.25, 1.3, alpha=0.0); s.events.pop()   # hidden under the copy once it is there (no sound)
+s.move('m:falseIdentity', 0.9, 1.3, alpha=0.0); s.events.pop()                     # you couldn't pay the extra chip
 wfx, wfy = chip_well('flattery')
 s.move('gchip', tcb, tcb + 1.0, arc=0.3, x=wfx, y=wfy, scale=1.0); s.move('gchip', tcb + 1.6, tcb + 2.1, alpha=0.0)
 s.mark('circle', ((wfx, wfy), 104), tcb + 0.9, tcb + 2.6); s.extra.append(('tag', (wfx, wfy - 170), T['back'], tcb + 0.9, tcb + 2.6, GREEN))
-s.move('ghost', tvb, tvb + 1.2, arc=0.3, x=PILE[0], y=PILE[1], scale=1.0); s.move('ghost', tvb + 0.3, tvb + 0.9, flipto='back-victim'); s.move('ghost', tvb + 2.4, tvb + 3.0, alpha=0.0)
-s.extra.append(('tag', RES_TAG, T['ifblocked'], 0.9, tvb + 0.4, RED)); s.mark('rect', (bxy(1549, 1013), bxy(1945, 1310)), tvb + 1.0, E)
-reserved(s, tvb + 0.5)
+UNDER = (PILE[0], PILE[1] + VH * 0.72)   # just below the pile, to slide in underneath it
+s.move('ghost', tvb, tvb + 1.2, arc=0.3, x=UNDER[0], y=UNDER[1], scale=1.0); s.move('ghost', tvb + 0.3, tvb + 0.9, flipto='back-victim')
+s.move('ghost', tvb + 1.25, tvb + 1.26, z=0.5); s.events.pop()      # under the pile now…
+s.move('ghost', tvb + 1.3, tvb + 2.0, x=PILE[0], y=PILE[1])          # …and slid in at the bottom
+s.move('ghost', tvb + 2.4, tvb + 2.5, alpha=0.0); s.events.pop()    # (out of sight under the pile)
+s.extra.append(('tag', RES_TAG, T['ifblocked'], 0.9, tvb + 1.0, RED)); s.mark('rect', (bxy(1549, 1013), bxy(1945, 1310)), tvb + 1.0, E)
+s.extra.append(('tag', PILE_TAG, T['bottom'], tvb + 2.0, E, NAVY))
 s = nxt('scam', tr('But this time you paid, so the scam works! Take the victim, and move your point tracker up two. All the chips you used go back to the supply.',
                    '但这次你付了，骗局成功！拿走受害者，把计分标记往前移 2 格。用掉的筹码全部放回供应区。',
                    'Pero esta vez pagaste, ¡así que la estafa funciona! Toma la víctima y avanza tu marcador de puntos dos casillas. Todas las fichas que usaste vuelven al banco.'), 8.0,
         cam=[(0, CAM_RESV), (1.0, CAM_SCORE)], side=True)
+s.add('v0', Item(V5[0], RES[0], RES[1], z=2, scale=RS), 0.15)   # back to where it was, with the chips you paid
+s.add('m:flattery2', Item('chip:flattery', LIZ_FL[0], LIZ_FL[1], z=14, scale=ICON_S), 0.15)
+s.add('m:falseIdentity', Item('chip:falseIdentity', LIZ_FI[0], LIZ_FI[1], z=14, scale=ICON_S), 0.15)
+s.extra.append(('tag', RES_TAG, T['paid'], 0.15, 1.3, GREEN))
 wx, wy = WON
 s.move('v0', 1.0, 2.0, arc=0.3, x=wx, y=wy, scale=0.8)
 for nm, (px_, py_) in [('m:flattery2', LIZ_FL), ('m:falseIdentity', LIZ_FI)]:   # the chips on the card travel with it

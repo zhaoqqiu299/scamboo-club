@@ -407,7 +407,7 @@
   function VideoModal() {
     var a = A(), lang = ({ zh: 'zh', es: 'es' })[SB.i18n.lang()] || 'en';   // one cut per language
     // VID_V changes with every new cut, so a browser that kept an older video (or poster) fetches the new one
-    var VID_V = '?v=14', base = 'assets/video/scamboo-onboarding-' + lang, file = function (on) { return base + (on ? '' : '-music') + '.mp4' + VID_V; };
+    var VID_V = '?v=15', base = 'assets/video/scamboo-onboarding-' + lang, file = function (on) { return base + (on ? '' : '-music') + '.mp4' + VID_V; };
     var st = useState(vidVoice.on), voice = st[0], setVoice = st[1];
     var first = useState(function () { return file(vidVoice.on); })[0];   // later swaps set the element's src directly
     useEffect(function () {

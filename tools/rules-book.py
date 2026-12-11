@@ -1,7 +1,7 @@
 """Turn the rulebook PDF (assets/print/scamboo-rules.pdf) into the pages of the How to play book on the site.
 
-The book shows the rulebook's own pages, exactly as the team made them, so the site and the printed rules are word for
-word the same. The rulebook is in English. (If a PDF ever has a title page per language, "Scamboo!" with "Rules of
+The book shows the rulebook's pages: the team's rulebook, word for word and with their pictures, set in the site's
+layout by tools/kit-rules.js, so the site and the printed rules are the same. The rulebook is in English. (If a PDF ever has a title page per language, "Scamboo!" with "Rules of
 Play" / "游戏规则" / "Reglas del juego" under it, each page belongs to the language of the last title page before it.)
 
   python3 tools/rules-book.py
@@ -10,7 +10,7 @@ Writes assets/img/rules/<lang>-<n>-800.webp and -1600.webp (the page as a pictur
 and assets/img/rules/pages.json: for each language, its pages with their text (read to screen readers).
 Needs pdftoppm (poppler) and PyMuPDF.
 """
-import json, os, subprocess, tempfile
+import json, os, re, subprocess, tempfile
 import pymupdf
 from PIL import Image
 
@@ -21,9 +21,18 @@ TITLES = {'en': 'Rules of Play', 'zh': '游戏规则', 'es': 'Reglas del juego'}
 
 
 def page_text(page):
-    """The page's words in reading order. A Google Docs export leaves out the space between two differently styled
-    runs ("Collect:" + "Take") and draws the first letter of a paragraph a little apart, so the text is rebuilt from
-    the letters' positions: letters on the same line are joined, with a space wherever there is a visible gap."""
+    """The page's words in reading order. Our rulebook (tools/kit-rules.js, made by Chromium, in two columns) keeps its
+    spaces and writes its text in reading order, column by column, so it is read as it is; a word that a line broke at
+    its hyphen is joined again. (A Google Docs export, like the team's own PDF, leaves out the space between two
+    differently styled runs, so for one of those the text is rebuilt from the letters' positions: see page_text_docs.)"""
+    if (page.parent.metadata or {}).get('creator') == 'Chromium':
+        txt = ' '.join(l.strip() for l in page.get_text().split('\n') if l.strip())
+        return ' '.join(re.sub(r'(?<=[A-Za-z])- (?=[a-z])', '-', txt).split())
+    return page_text_docs(page)
+
+
+def page_text_docs(page):
+    """For a Google Docs export: letters on the same line are joined, with a space wherever there is a visible gap."""
     chars = []
     for b in page.get_text('rawdict')['blocks']:
         for l in b.get('lines', []):

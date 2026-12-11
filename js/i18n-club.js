@@ -9,6 +9,8 @@
   Object.assign(D.en, {
     'club.name': 'Scamboo Club',
     'club.enter.kicker': 'An interactive game night',
+    'club.enter.desc': 'Scamboo! is a board game where you play the scammer: collect scam tactics, pick your victim and pitch your scam out loud, and along the way learn to spot the tricks real scammers use.',
+    'club.enter.kit': 'Download the Print & Play kit', 'club.enter.kitLen': 'PDF · 21 MB',
     'club.enter.go': 'Enter the club', 'club.enter.quiet': 'Enter without sound',
     'club.enter.loading': 'Setting up the tables…', 'club.enter.noGl': 'This device can’t show the 3D club, so you’ll see the simple version. Everything is still here.',
     'club.menu': 'Menu', 'club.room': 'Room view', 'club.sound': 'Sound', 'club.soundOn': 'Sound on', 'club.soundOff': 'Sound off',
@@ -73,6 +75,8 @@
   Object.assign(D.zh, {
     'club.name': 'Scamboo 俱乐部',
     'club.enter.kicker': '一场互动游戏之夜',
+    'club.enter.desc': 'Scamboo! 是一款桌游，你来扮演骗子：收集骗术、挑选受害者、把你的骗局大声说出来，在玩的过程中学会识破现实中骗子的套路。',
+    'club.enter.kit': '下载打印版套件', 'club.enter.kitLen': 'PDF · 21 MB',
     'club.enter.go': '进入俱乐部', 'club.enter.quiet': '静音进入',
     'club.enter.loading': '正在摆好牌桌……', 'club.enter.noGl': '这台设备无法显示3D俱乐部，将为你打开简易版，内容完全一样。',
     'club.menu': '菜单', 'club.room': '回到全景', 'club.sound': '声音', 'club.soundOn': '声音：开', 'club.soundOff': '声音：关',
@@ -137,6 +141,8 @@
   Object.assign(D.es, {
     'club.name': 'Club Scamboo',
     'club.enter.kicker': 'Una noche de juegos interactiva',
+    'club.enter.desc': 'Scamboo! es un juego de mesa en el que haces de estafador: reúnes tácticas de estafa, eliges a tu víctima y cuentas tu estafa en voz alta, y así aprendes a detectar los trucos que usan los estafadores de verdad.',
+    'club.enter.kit': 'Descargar el kit Print & Play', 'club.enter.kitLen': 'PDF · 21 MB',
     'club.enter.go': 'Entrar al club', 'club.enter.quiet': 'Entrar sin sonido',
     'club.enter.loading': 'Preparando las mesas…', 'club.enter.noGl': 'Este dispositivo no puede mostrar el club en 3D, así que verás la versión sencilla. Todo sigue aquí.',
     'club.menu': 'Menú', 'club.room': 'Vista de la sala', 'club.sound': 'Sonido', 'club.soundOn': 'Sonido activado', 'club.soundOff': 'Sonido desactivado',

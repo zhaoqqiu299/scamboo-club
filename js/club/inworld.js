@@ -154,7 +154,7 @@
   /* ---------------- books ---------------- */
   function bookRect() {
     var W = root.innerWidth, H = root.innerHeight, asp = 1 / 0.66;   // two 0.5 × 0.66 pages
-    if (W < 760) return { x: 8, y: 56, w: W - 16, h: H - 56 - 76, narrow: true };
+    if (W < 760) return { x: 8, y: 56, w: W - 16, h: H - 56 - 132, narrow: true };   // room below for the page buttons (two rows)
     var w = Math.min(W - 56, 1240, (H - 150) * asp), h = w / asp;
     return { x: (W - w) / 2, y: Math.max(16, (H - h) / 2 - 26), w: w, h: h };
   }
@@ -295,11 +295,11 @@
           </div>`}
         </div>
       </div>
-      <nav class="book-nav" aria-label=${t('iw.bookNav')} style=${'top:' + Math.round(r.y + r.h + 12) + 'px'}>
-        <button type="button" class="btn" disabled=${spread <= 0} onClick=${function () { go(-1); }}><${U.Icon} name="back" />${t('iw.prevPage')}</button>
+      <nav class="book-nav" aria-label=${t('iw.bookNav')} style=${r.narrow ? 'bottom:8px' : 'top:' + Math.round(r.y + r.h + 12) + 'px'}>
+        <button type="button" class="btn" disabled=${spread <= 0} onClick=${function () { go(-1); }}><${U.Icon} name="back" />${r.narrow ? html`<span class="vh">${t('iw.prevPage')}</span>` : t('iw.prevPage')}</button>
         <span class="tnum book-nav__n" aria-live="polite">${label}</span>
-        <button type="button" class="btn" disabled=${spread >= total - 1} onClick=${function () { go(1); }}>${t('iw.nextPage')}<${U.Icon} name="next" /></button>
-        ${rules ? html`<${RulesLangs} pages=${pages} lang=${lang} set=${setLang} /><a class="btn" href=${a.kitUrl('rules')} download="Scamboo-rules.pdf"><${U.Icon} name="download" />PDF</a>` : null}
+        <button type="button" class="btn" disabled=${spread >= total - 1} onClick=${function () { go(1); }}>${r.narrow ? html`<span class="vh">${t('iw.nextPage')}</span>` : t('iw.nextPage')}<${U.Icon} name="next" /></button>
+        ${rules ? html`<${RulesLangs} pages=${pages} lang=${lang} set=${setLang} /><a class="btn" href=${a.kitUrl('rules')} download="Scamboo-rules.pdf"><${U.Icon} name="download" />${r.narrow ? html`<span class="vh">${t('rules.pdf')}</span>` : 'PDF'}</a>` : null}
         <button type="button" class="btn btn--gold" onClick=${close}><${U.Icon} name="book" />${t('iw.closeBook')}</button>
       </nav>
       ${rules && list && zoom != null ? html`<${RulesZoom} pages=${list} lang=${lang} at=${zoom} go=${setZoom} close=${function () { setZoom(null); }} />` : null}

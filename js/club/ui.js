@@ -197,7 +197,7 @@
     <//>`;
   }
   // the kit, sheet by sheet: [thumbnail, label, file, pages, size]
-  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 13, '3.6 MB'], ['reference', 'club.print.i.reference', 'reference-cards', 1, '1.2 MB'],
+  var KIT_ITEMS = [['rules', 'club.print.i.rules', 'rules', 4, '4.4 MB'], ['reference', 'club.print.i.reference', 'reference-cards', 1, '1.2 MB'],
                    ['board-mat', 'club.print.i.board', 'board-mat', 3, '1.6 MB'], ['player-mats', 'club.print.i.mats', 'player-mats', 4, '0.4 MB'],
                    ['victims', 'club.print.i.victims', 'victim-cards', 8, '6.5 MB'], ['defense', 'club.print.i.defense', 'defense-cards', 8, '4.8 MB'],
                    ['scammers', 'club.print.i.scammers', 'scammer-cards', 2, '1.4 MB'], ['chips', 'club.print.i.chips', 'chips', 2, '1.3 MB']];
@@ -336,18 +336,22 @@
   }
   function Enter() {
     var a = A(), s = a.state;
-    return html`<div class="enter" role="dialog" aria-modal="true" aria-labelledby="enter-title">
+    return html`<div class="enter" role="dialog" aria-modal="true" aria-labelledby="enter-title" aria-describedby="enter-desc">
       <div class="enter__box">
         <${U.Logo} cls="enter__logo" />
         <p class="eyebrow">${t('club.enter.kicker')}</p>
         <h1 id="enter-title" class="neon-title">SCAMBOO<br />CLUB</h1>
+        <p id="enter-desc" class="enter__desc">${t('club.enter.desc')}</p>
         <div class="enter__cast" aria-hidden="true">${D.SCAMMERS.map(function (x) { return html`<img src=${sc(x.id)} alt="" width="262" height="262" style=${'--c:' + a.NPC_COLORS[x.id]} />`; })}</div>
         ${s.clubFailed ? html`<p class="callout">${t('club.enter.noGl')}</p>` : null}
         <div class="enter__actions">
           <button type="button" class="btn btn--gold btn--lg" data-autofocus onClick=${function () { a.enter(true); }}><${U.Icon} name="speaker" />${t('club.enter.go')}</button>
           <button type="button" class="btn btn--lg" onClick=${function () { a.enter(false); }}>${t('club.enter.quiet')}</button>
         </div>
-        <${WatchGuide} cls="btn--cyan" />
+        <div class="enter__more">
+          <${WatchGuide} cls="btn--cyan" />
+          <a class="btn" href=${a.kitUrl()} download="Scamboo-Print-and-Play.pdf"><${U.Icon} name="download" />${t('club.enter.kit')}<span class="watch__len">· ${t('club.enter.kitLen')}</span></a>
+        </div>
         <div class="seg-pill" role="group" aria-label=${t('lang.switch')}>
           <button type="button" lang="en" aria-pressed=${a.settings().lang === 'en' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'en' }); }}>English</button>
           <button type="button" lang="zh-Hans" aria-pressed=${a.settings().lang === 'zh' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'zh' }); }}>中文</button>

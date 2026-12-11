@@ -1,191 +1,227 @@
-// The Rules of Play for the Print & Play kit, following the latest working document (P4, 4 December), in English, Chinese and Spanish.
-// The pictures from that document (the Player Mat, the point tracker, Sweet Seal, Yahooze! and Eager Elephant) are in tools/rules-art,
-// with those added from the team's rulebook of 10 December: the QR code to the site (qr-site.svg), the row of victims
-// (victims-banner.webp) and the stack of chips (chip-stack.webp, in the printed chips' colours); the main board is the render
-// in assets/img/print3d/board.webp, and the three cards under Components come from CARDS.
-// Usage: node tools/kit-rules.js  → Scamboo_Print_Rules.pdf (all three languages, each starting on a new page).
-// Needs FONTSRC (the @fontsource/inter package, unpacked) and CARDS (cropped card PNGs); SITE defaults to the repo.
+// The team's rulebook (scamboo_rulebook, 10 December), set in the site's Rules of Play layout: the navy header with the
+// QR code, two columns, the coloured headings and the shaded boxes. The words are the team's, every one of them, with
+// their bold, italics and underlining, in their order; the pictures are the team's own, cut from their PDF exactly as
+// they show them (tools/rulebook-art). Only the layout is ours. tools/rules-check.py compares the words with the team's PDF.
+// Usage: FONTSRC=<folder holding the @fontsource/inter package> OUT=assets/print node tools/kit-rules.js
+//   → <OUT>/scamboo-rules.pdf (US Letter); then python3 tools/rules-book.py makes the pages of the book on the site.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const SITE = process.env.SITE || path.join(__dirname, '..');
-const FONT = process.env.FONTSRC;   // a folder holding the @fontsource/inter package (inter/package/files/…)
-const CARDS = process.env.CARDS;    // the card faces in the new layout, with the 3D-printed chips (see tools/video/README.md)
-if (!FONT || !CARDS) { console.error('Set FONTSRC and CARDS (see the comment at the top).'); process.exit(1); }
-const ART = path.join(__dirname, 'rules-art') + '/';
-const b64 = f => 'data:' + (f.endsWith('.woff2') ? 'font/woff2' : f.endsWith('.png') ? 'image/png' : f.endsWith('.svg') ? 'image/svg+xml' : 'image/webp') + ';base64,' + fs.readFileSync(f).toString('base64');
+const FONT = process.env.FONTSRC;
+if (!FONT) { console.error('Set FONTSRC (see the comment at the top).'); process.exit(1); }
+const ART = path.join(__dirname, 'rulebook-art') + '/';
+const type = f => f.endsWith('.woff2') ? 'font/woff2' : f.endsWith('.png') ? 'image/png' : 'image/webp';
+const b64 = f => 'data:' + type(f) + ';base64,' + fs.readFileSync(f).toString('base64');
+const art = (n, style, cls) => `<img${cls ? ` class="${cls}"` : ''} src="${b64(ART + n + (n === 'qr' ? '.png' : '.webp'))}"${style ? ` style="${style}"` : ''} alt="">`;
 const css = `
 @font-face { font-family: Bricolage; font-weight: 800; src: url(${b64(SITE + '/assets/fonts/bricolage-grotesque-latin-800-normal.woff2')}); }
 @font-face { font-family: Inter; font-weight: 400; src: url(${b64(FONT + 'inter/package/files/inter-latin-400-normal.woff2')}); }
+@font-face { font-family: Inter; font-weight: 400; font-style: italic; src: url(${b64(FONT + 'inter/package/files/inter-latin-400-italic.woff2')}); }
 @font-face { font-family: Inter; font-weight: 700; src: url(${b64(FONT + 'inter/package/files/inter-latin-700-normal.woff2')}); }
+@font-face { font-family: Inter; font-weight: 700; font-style: italic; src: url(${b64(FONT + 'inter/package/files/inter-latin-700-italic.woff2')}); }
 @page { size: Letter; margin: .5in .55in .55in; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: Inter, "WenQuanYi Zen Hei", sans-serif; color: #1d2230; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 10.1px; line-height: 1.38; }
-.lang { break-before: page; } .lang:first-child { break-before: auto; }
-.lang[lang=es] { font-size: 9.8px; }   /* Spanish runs longer: this keeps it on three pages like the others */
+body { font-family: Inter, sans-serif; color: #1d2230; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 10.9px; line-height: 1.4; }
 .head { background: #263248; color: #f5efe6; border-radius: 14px; padding: 16px 22px; display: flex; align-items: center; gap: 18px; }
-.head h1 { font-family: Bricolage, "WenQuanYi Zen Hei"; font-weight: 800; font-size: 38px; line-height: 1; }
-.head p { font-size: 12.5px; opacity: .85; margin-top: 4px; }
-.head .cast { margin-left: auto; display: flex; gap: 4px; } .head .cast img { width: 42px; height: 42px; border-radius: 50%; background: #33415c; }
-.head .qr { background: #fff; color: #1d2230; border-radius: 8px; padding: 4px 4px 3px; width: 74px; text-align: center; font-size: 7.4px; font-weight: 700; line-height: 1.15; } .head .qr img { display: block; width: 66px; height: 66px; margin: 0 auto 2px; image-rendering: pixelated; }
-.banner { display: block; width: 100%; margin: 6px 0 2px; break-inside: avoid; }
-.chipsrow { display: flex; justify-content: center; gap: 3px; margin: 4px 0 6px; } .chipsrow img { width: 25px; height: 25px; }
-.stack { float: right; width: 62px; margin: 0 0 2px 8px; }
+.head h1 { font-family: Bricolage; font-weight: 800; font-size: 38px; line-height: 1; }
+.head p { font-size: 12.5px; opacity: .85; margin-top: 6px; font-weight: 700; letter-spacing: .02em; }
+.head .qr { margin-left: auto; background: #fff; color: #1d2230; border-radius: 8px; padding: 4px 4px 3px; width: 82px; text-align: center; font-size: 7.4px; font-weight: 700; line-height: 1.15; }
+.head .qr img { display: block; width: 74px; height: 74px; margin: 0 auto 2px; }
 .meta { display: flex; gap: 8px; margin: 10px 0 8px; } .meta span { background: #f5efe6; border-radius: 99px; padding: 3px 11px; font-size: 10.5px; font-weight: 700; }
 .cols { column-count: 2; column-gap: 20px; }
-h2 { font-family: Bricolage, "WenQuanYi Zen Hei"; font-weight: 800; font-size: 15px; color: #b8432f; margin: 10px 0 4px; break-after: avoid; letter-spacing: .02em; }
-h3 { font-size: 10.6px; font-weight: 700; margin: 6px 0 2px; break-after: avoid; }
-p { margin: 0 0 4px; } ol, ul { padding-left: 16px; margin: 0 0 4px; } li { margin: 1px 0; }
-.new { background: #fbecc4; border-radius: 4px; padding: 0 4px; font-weight: 700; }
-.cap { font-size: 9px; color: #5a6275; margin: 2px 0 0; }
+h2 { font-family: Bricolage; font-weight: 800; font-size: 16px; color: #b8432f; margin: 10px 0 4px; break-after: avoid; letter-spacing: .02em; }
+h3 { font-size: 11.2px; font-weight: 700; margin: 6px 0 2px; break-after: avoid; }
+p { margin: 0 0 4px; } ol, ul { padding-left: 16px; margin: 0 0 4px; } li { margin: 1px 0; } li.withfig { break-inside: avoid; } li > ul, li > ol { margin: 2px 0 2px; }
+.box > ul { list-style: circle; } .box ul ul { list-style: square; }   /* as in the team's rulebook: ○ then ■ */
+u { text-decoration-thickness: 1px; text-underline-offset: 1.5px; }
+.cap { font-size: 9.4px; color: #3d4457; text-align: center; margin: 3px 0 0; }
 .box { background: #f4eee2; border-radius: 10px; padding: 7px 11px; margin: 4px 0 6px; break-inside: avoid; }
+.box h3:first-child { margin-top: 0; }
 .dark { background: #263248; color: #f5efe6; border-radius: 10px; padding: 7px 11px; margin: 4px 0 6px; break-inside: avoid; } .dark b { color: #e0b341; }
 .say { background: #f5efe6; border: 1px dashed #c7b99c; border-radius: 9px; padding: 5px 9px; margin: 3px 0 5px; break-inside: avoid; }
-.card { display: block; width: 74%; border-radius: 8px; margin: 4px auto; break-inside: avoid; } .card.small { width: 40%; }
 .fig { background: #f7f7f7; border-radius: 9px; padding: 6px 8px; margin: 4px 0 6px; break-inside: avoid; display: flex; gap: 10px; align-items: flex-end; justify-content: center; }
 .fig figure { text-align: center; font-size: 9px; font-weight: 700; } .fig figure img { display: block; margin: 0 auto 2px; }
-.fig.col { flex-direction: column; align-items: center; gap: 4px; } .fig.col p { align-self: stretch; margin: 0; }
-.pair { display: flex; gap: 8px; justify-content: center; align-items: center; margin: 4px 0 6px; break-inside: avoid; } .pair img, .pair .card { height: 128px; width: auto; margin: 0; border-radius: 7px; }
-.story { margin: 3px 0 5px; break-inside: avoid; }
-.bubble { position: relative; background: #f5efe6; border-radius: 12px; padding: 7px 10px; box-shadow: 0 1px 4px rgba(29,34,48,.18); font-size: 9.6px; line-height: 1.6; font-weight: 700; color: #1e2a33; margin: 3px 0 9px; }
-.bubble:after { content: ''; position: absolute; left: 34px; bottom: -8px; border: 8px solid transparent; border-bottom: 0; border-top-color: #f5efe6; }
-.hl { border-radius: 3px 3px 0 0; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.hl.money-reward { background: #f3eac4; border-bottom: 2px solid #f0e442; } .hl.social-proof { background: #cfe1ee; border-bottom: 2px solid #0072b2; } .hl.urgency { background: #f6d4b6; border-bottom: 2px solid #e06a00; }
-.ic { height: 1.45em; vertical-align: -.4em; margin-left: 2px; }
-.who { display: flex; align-items: flex-end; justify-content: space-between; } .who > img { height: 62px; }
-.used { display: flex; gap: 10px; align-items: flex-end; } .used figure { text-align: center; font-size: 8.6px; font-weight: 700; line-height: 1.2; } .used figure img { display: block; height: 28px; margin: 0 auto 2px; }
-.faq dt { font-weight: 700; margin-top: 4px; break-after: avoid; } .faq dd { margin: 0 0 2px; }
-table { width: 100%; border-collapse: collapse; break-inside: avoid; } td { padding: 2px 4px; border-bottom: 1px solid #e5dccb; } td:first-child { font-weight: 700; width: 38%; }
-.foot { margin-top: 8px; font-size: 9px; color: #8a8272; display: flex; justify-content: space-between; }
+.fig.col { flex-direction: column; align-items: center; gap: 5px; } .fig.col .cap { align-self: stretch; }
+.fig img { max-width: 100%; height: auto; }
+.banner { display: block; width: 100%; margin: 6px 0 2px; break-inside: avoid; }
+.stack { float: right; width: 70px; margin: 0 0 2px 8px; }
+.faq div { break-inside: avoid; } .faq dt { font-weight: 700; margin-top: 4px; break-after: avoid; } .faq dd { margin: 0 0 2px; }
+table { width: 100%; border-collapse: collapse; break-inside: avoid; } th, td { padding: 2px 4px; border-bottom: 1px solid #e5dccb; text-align: left; }
+th { border-bottom: 2px solid #c7b99c; } td:first-child { width: 38%; }
 `;
-const cast = ['yahooze', 'scamboo', 'sagi-sushi', 'officer-whang', 'confidence-man', 'perfect-lover-alex'].map(id => `<img src="${b64(SITE + '/assets/img/scammers/' + id + '.webp')}" alt="">`).join('');
-const chipImg = (id, cls) => `<img class="${cls || 'ic'}" src="${b64(SITE + '/assets/img/chips/' + id + '.svg')}" alt="">`;
-const art = (f, st) => `<img src="${b64(ART + f)}" style="${st || ''}" alt="">`;
-const site = (f, st) => `<img src="${b64(SITE + '/assets/img/' + f)}" style="${st || ''}" alt="">`;
-const CHIPS = ['urgency', 'authority', 'scarcity', 'fear', 'false-identity', 'flattery', 'social-proof', 'secrecy', 'reciprocity', 'money-reward'];
-const card = (id, cls) => `<img class="card ${cls || ''}" src="${b64(CARDS + id + '.png')}" alt="">`;
-const L = {
- en: { lang: 'en', sub: 'Rules of Play · Print & Play edition', tag: 'Think like a scammer. Learn to defend.', meta: ['3–4 players', 'Ages 13+', 'First to 10 points wins'],
-  intro: ['You’re a scammer. You know the secrets that make people trust a stranger, panic over an urgent deadline, or click a button before they think.', 'But so do your rivals: every scammer at the table targets the same victims, and only one comes out on top. Along the way, you might just learn to recognize the tricks being played on you.'],
-  H: { overview: 'Overview', goal: 'Goal', comp: 'Components', setup: 'Set up', turn: 'Your turn', chips: 'Chips and cards', reserve: 'Reserving a victim', scam: 'Attempt a scam', def: 'Defending a scam', ctr: 'Counter-defense', draw: 'Playing a Defense Card', res: 'Scam results', ok: 'Scam succeeds', no: 'Scam blocked', both: 'Either way', faq: 'FAQ', ref: 'Scam tactics: quick reference', build: 'Putting the main board together' },
-  buildLead: 'The main board comes in six tiles that lock together like a jigsaw: the round pegs on one tile slide into the slots on the next. Each tile is labelled on its underside: <b>F</b> for the front row, <b>B</b> for the back row, and the step that puts it in place.',
-  build: ['<b>Front row:</b> join F1, then F2, then F3.', '<b>Back row:</b> add B2, then B3, and last B1.', 'The little arrows on each tile point toward the other row.'], buildCap: 'The six tiles from underneath, with their labels and steps.',
-  overview: 'In Scamboo!, you’ll collect scam tactics, target the victims most likely to fall for them, and pitch your scams out loud, all while blocking rivals before they cash in.', overviewLead: 'On your turn, choose one:',
-  overviewList: ['<b>Collect:</b> take Scam Tactic Chips from the supply.', '<b>Collect + Reserve:</b> take just 1 chip, but reserve a victim so no one else can scam them but you.', '<b>Swap Defense:</b> trade in a Defense Card for a newer one.', '<b>Attempt a Scam:</b> tell the story of your scam, using every tactic your victim is vulnerable to.'],
-  overviewEnd: 'When a rival attempts a scam, you can block them with a Defense Card by paying a chip of the tactic you block. But watch out! They can overcome your defense if they’ve saved one more chip of that tactic.',
-  goal: 'Be the first scammer to reach <b>10 points</b> by successfully scamming victims. The game ends the moment someone reaches 10 points. Your collected chips are visible to everyone, but your Defense Cards stay hidden. Watch your rivals, anticipate their moves, and plan your next scam carefully!',
-  comp: ['<b>Main Board</b> (3D-printed: 6 tiles that lock together; Print & Play: 3 paper tiles taped together): holds the face-up Victim Cards, the Victim pile, the Defense deck and discard pile, and the chip supply.', '<b>Player Mats</b> (1 per player): hold your Scammer Card, reserved Victim Card, scammed Victim Cards, Scam Tactic Chips, Defense Cards (face down) and a point tracker.', '<b>Scammer Cards (6):</b> your scammer profile. Its Scam Tactics are permanent: use them in every scam. They are never spent.', '<b>Victim Cards (27):</b> each shows the victim’s trait, their points and the Scam Tactic Chips needed to scam them. Each victim is vulnerable to 1 to 3 tactics, and is worth 1 point for each.', '<b>Scam Tactic Chips (50: 5 of each of the 10 tactics):</b> collect them and spend them on scams, defenses and counter-defenses.', '<b>Defense Cards (20):</b> each lists 3 Scam Tactics it can block. Keep yours hidden.'],
-  setup: ['Place the main board in the center of the table.', '<b>Set up supplies.</b> Shuffle the Victim Cards. Place 5 face up on the board and the rest face down as the Victim pile.', 'Sort the Scam Tactic Chips into their 10 piles on the board.', 'Shuffle the Defense Cards and place the deck face down on the board.', 'Give each player a Player Mat and 1 Scammer Card, placed face up on their mat. Return any unused Scammer Cards to the box. Put each player’s point tracker on 0: the peg in the 0 hole of the 3D-printed mat, or a small marker such as a coin on the paper mat.', 'Deal each player <b>2 Defense Cards</b>. Keep them hidden.', '<b>Start playing!</b> The player who most recently received a scam message goes first. Play goes clockwise.'],
-  turnLead: 'On your turn, choose ONE action:',
-  turn: ['<b>Collect 3 different chips:</b> take 3 different Scam Tactic Chips from the supply.', '<b>Collect 2 matching chips:</b> take 2 chips of the same tactic. You can only do this if at least 2 of that chip are in the supply.', '<b>Collect + reserve a victim:</b> take 1 chip of any kind and reserve 1 face-up victim (see Reserving a victim).', '<b>Swap defense:</b> swap out one of your Defense Cards. Put it on the Defense discard pile and draw 1 new card.', '<b>Scam a victim:</b> scam one of the 5 face-up victims or your reserved victim (see Attempt a scam).'],
-  chips: [['Visible chips, hidden defense', 'Keep your chips where everyone can see them. Your Defense Cards stay hidden until you play them.'], ['Chip limit is 10', 'At the end of your turn, you may hold no more than 10 chips. If you have more, return the extras of your choice to the supply. Your Scammer Card tactics don’t count toward this limit.'], ['Empty supply', 'You can’t take a chip if its pile on the main board is empty.']],
-  resLead: 'Want a victim, but not ready to scam them yet? Reserve them so no one else can take them. As your action:', resSteps: ['Take 1 Scam Tactic Chip of any kind.', 'Place one face-up Victim Card next to your Player Mat.', 'Draw a new Victim Card so 5 victims stay face up on the board.'],
-  resRulesLead: 'Reservation rules:', resRules: ['Only you may attempt to scam your reserved victim.', 'You can’t scam on the same turn you reserve.', 'Your reservation lasts until you attempt to scam that victim, or change the reserved victim for another one.', 'You may have only one reserved victim at a time. If you reserve a new one, put your old one at the bottom of the Victim pile.', 'Rivals can still defend when you scam your reserved victim. If your scam is blocked, the victim goes to the bottom of the Victim pile.'],
-  steps: [['Step 1 · Choose a victim', 'Choose one of the 5 face-up Victim Cards, or your reserved Victim Card.'], ['Step 2 · Match the tactics', 'You need every tactic shown on the Victim Card. Each chip icon is one chip. Combine your collected chips and your Scammer Card tactics. Collected chips are spent; Scammer Card tactics are never spent. E.g. Rancid Raccoon shows Secrecy and Fear, so you need 1 Secrecy chip and 1 Fear chip.'], ['Step 3 · Tell your scam', 'Tell the table a short story of your scam: who you pretend to be, what you say, and why this victim falls for it. Use every tactic you’re spending.'], ['Step 4 · Face the defense', 'Rivals may block you, and you may push through (see Defending a scam).'], ['Step 5 · Resolve', 'Depending on whether you succeed or fail, collect points and replenish the main board (see Scam results). Then your turn ends.']],
-  storyLead: 'E.g. Yahooze! scamming Eager Elephant, using:', used: 'Tactics used', story: '“I text Eager Elephant about an investment where [money-reward|$100 turns into $5,000 in one week]. I send screenshots showing [social-proof|2,000 people in their city already joined], and I say [urgency|the offer closes in 10 minutes]. Elephant dreams big, so they’ll send the money before checking if it’s real!”', sell: 'Just naming the tactics isn’t enough. Sell it!',
-  defLead: 'After a scam is pitched, rivals may try to stop it with a Defense Card that counters one of the Scam Tactics used in the scam (shown on the Victim Card). A Defense Card doesn’t automatically cancel a scam: it raises the price.',
-  def: ['Each rival either defends or passes, starting with the player on the attacker’s left and going clockwise.', 'To defend, play 1 Defense Card and name one tactic that appears on both your Defense Card and the Victim Card.', 'Pay 1 chip of that tactic to the supply.', 'Tell the table in one sentence how you protect the victim.'],
-  defEg: 'E.g. You play Verify Identity, which blocks False Identity, Authority or Flattery. The victim needs False Identity, so you name False Identity and pay 1 False Identity chip: “Lizard video-calls the new ‘friend’ and sees he isn’t who he says he is.”',
-  ctrLead: 'The attacker may push through by paying 1 more chip of the tactic that was blocked.', ctr: ['<b>Pay it → scam succeeds!</b>', '<b>Can’t or won’t pay → scam blocked!</b>', 'This must be a collected chip, on top of the chips already used in the scam. Scammer Card tactics can’t pay for it.'],
-  drawLead: 'After playing a Defense Card:', draw: ['Put the used Defense Card on the Defense discard pile.', 'Draw <b>one</b> new Defense Card.', 'Keep it hidden. You are back to 2 Defense Cards.', 'If the Defense deck runs out, shuffle the Defense discard pile to make a new deck.'],
-  resOk: ['Place the Victim Card in the scammed-victims spot on your Player Mat.', 'Move your point tracker up by the victim’s points.', 'Return all chips used in the scam, including any counter-defense chip, to the supply.', 'Reached 10 points? You win immediately!'],
-  trackEg: 'E.g. You are at 0 points, and just successfully scammed Sweet Seal (3 points). Move your point tracker from 0 to 3.', mat: ['Player Mat', 'Point Tracker'],
-  resNo: ['No points.', 'Put the Victim Card at the bottom of the Victim pile.', 'Return all chips used in the scam to the supply.'], resBoth: ['Your Scammer Card tactics stay available for future turns.', 'If the victim came from the board, draw a new one so 5 stay face up.'],
-  faq: [['Does reserving cost anything?', 'Yes. On the turn you reserve, you take only 1 chip (of any kind) instead of 3.'], ['Is reserving an extra action?', 'No. Collect + Reserve is one action. You can’t attempt a scam on the same turn you reserve.'], ['How long does a reservation last?', 'Until you attempt to scam that victim (win or lose, it then ends), or until you reserve a different one instead.'], ['Can I keep collecting instead of scamming my reserved victim?', 'Yes. Your reservation stays until you scam that victim or reserve a different one.'], ['Can I reserve two victims?', 'No. You may have only one reserved victim. If you reserve a new one, put your old one at the bottom of the Victim pile.'], ['Can someone else scam my reserved victim?', 'No. Only you may attempt to scam it.'], ['Can opponents defend against my reserved victim?', 'Yes. Reserving stops others from taking that victim, but not from defending it.'], ['What if my scam on a reserved victim is blocked?', 'The victim goes to the bottom of the Victim pile, your chips are spent, and your reservation ends.'], ['Do I refill the board when my reservation ends?', 'No. You already refilled it when you reserved it. Only refill when a victim is taken from the board.'], ['My Defense Card lists 3 tactics. Can I block more than one?', 'No. Name one tactic that appears on both your Defense Card and the Victim Card. That’s the tactic you block.'], ['Can I play both of my Defense Cards on the same scam?', 'No. Only 1 Defense Card can be played per scam.'], ['Can I defend without the matching chip?', 'No. To block a tactic, you must pay 1 chip of that tactic.'], ['Can more than one player defend the same scam?', 'No. Players get the chance clockwise from the attacker. Once one player defends, no one else may.'], ['What happens if nobody defends?', 'The scam succeeds. The attacker takes the victim, scores its points, and returns the chips used to the supply.'], ['Can the attacker push through a defense?', 'Yes! The attacker may pay 1 more chip of the blocked tactic. If they pay, the scam succeeds. The defender still loses their Defense Card and chip.'], ['The blocked tactic came from my Scammer Card. Can I still push through?', 'Yes, but you must pay a collected chip of that tactic. Scammer Card tactics can’t pay defense or counter-defense costs.'], ['What happens after I play a Defense Card?', 'Put it on the Defense discard pile and draw 1 new Defense Card, so you’re back to 2. This happens whether your defense worked or not.'], ['What if I don’t like my Defense Cards?', 'Use your turn to Swap Defense: put 1 on the Defense discard pile and draw 1 new card.'], ['What if a chip’s pile is empty?', 'You can’t take that chip until some are returned to the supply.'], ['Someone reaches 10 points while I have a reserved victim?', 'The game ends immediately. Reservations don’t delay a win.']],
-  ref: [['Urgency', 'Pressure to act immediately'], ['Authority', 'Claimed expertise or official power'], ['Scarcity', 'Claim that something will run out'], ['Reciprocity', 'Pressure to return a favor'], ['Fear', 'Threat of a bad outcome'], ['False Identity', 'Pretending to be someone else'], ['Money Reward', 'Promise of money or a prize'], ['Flattery', 'Excess praise to gain trust'], ['Social Proof', 'Claim that others are doing it'], ['Secrecy', 'Insistence on keeping something hidden']],
-  foot: ['SCAMBOO! · Rules of Play · print at 100%', 'Watch how to play: scamboo.rachelzhao.com'], qr: 'Watch the rules here!', cards: ['Scammer Card', 'Victim Card', 'Defense Card'] },
- zh: { lang: 'zh', sub: '游戏规则 · 打印版', tag: '像骗子一样思考，学会保护自己。', meta: ['3–4 人', '13 岁以上', '先到 10 分获胜'],
-  intro: ['你是一名骗子。你知道怎样让人轻信陌生人、在紧急的“最后期限”前慌了神，或者想都没想就点了按钮。', '但你的对手也知道：桌上每个骗子都在盯着同一批受害者，最后只有一个人能赢。在这个过程中，你也许就学会了识别别人对你用的那些骗术。'],
-  H: { overview: '概览', goal: '目标', comp: '配件', setup: '准备', turn: '你的回合', chips: '筹码和卡牌', reserve: '预约受害者', scam: '行骗', def: '防御', ctr: '反制', draw: '打出防御牌之后', res: '结算', ok: '骗局成功', no: '骗局被挡住', both: '无论哪种', faq: '常见问题', ref: '骗术速查', build: '拼装主游戏板' },
-  buildLead: '主游戏板由六块拼成，像拼图一样扣在一起：一块边上的圆柱插销插进下一块的槽里。每块背面都有标注：<b>F</b> 是前排，<b>B</b> 是后排，旁边是它在第几步拼上。',
-  build: ['<b>前排：</b>先拼 F1，再拼 F2，然后 F3。', '<b>后排：</b>接着拼 B2，然后 B3，最后是 B1。', '每块背面的小箭头都指向另一排。'], buildCap: '六块板的背面，以及它们的标注和步骤。',
-  overview: '在 Scamboo! 里，你要收集骗术，找最容易上当的受害者，大声说出你的骗局，同时在对手得手前挡住他们。', overviewLead: '轮到你时，选一个：',
-  overviewList: ['<b>收集：</b>从供应区拿骗术筹码。', '<b>收集 + 预约：</b>只拿 1 枚筹码，但预约一位受害者，除了你谁也不能骗。', '<b>换防御牌：</b>用一张防御牌换一张新的。', '<b>尝试行骗：</b>讲出你的骗局故事，用上受害者容易上当的每一种骗术。'],
-  overviewEnd: '对手行骗时，你可以用防御牌挡住他，代价是付一枚你要挡的那种骗术的筹码。但要小心！如果他多留了一枚这种骗术的筹码，就能压过你的防御。',
-  goal: '最先通过行骗拿到 <b>10 分</b>的骗子获胜；有人一到 10 分，游戏立刻结束。你收集的筹码大家都看得见，但防御牌不给别人看。观察对手，预判他们的动作，仔细计划你的下一次行骗！',
-  comp: ['<b>主游戏板</b>（3D 打印版：6 块拼在一起；打印版：3 张纸用胶带拼在一起）：放翻开的受害者卡、受害者牌堆、防御牌堆和防御弃牌堆，以及筹码供应区。', '<b>玩家垫</b>（每人 1 张）：放你的骗子牌、预约的受害者卡、已骗到的受害者卡、骗术筹码、防御牌（背面朝上）和计分标记。', '<b>骗子牌（6 张）：</b>你的骗子身份。牌上的骗术是永久的，每次行骗都能用，永远不会用掉。', '<b>受害者卡（27 张）：</b>每张写着受害者的特点、分值和骗到他需要的骗术筹码。每位受害者容易被 1 到 3 种骗术骗到，每种骗术值 1 分。', '<b>骗术筹码（50 枚：十种骗术每种 5 枚）：</b>收集起来，用来行骗、防御和反制。', '<b>防御牌（20 张）：</b>每张列出它能挡住的 3 种骗术。不给别人看。'],
-  setup: ['把主游戏板放在桌子中间。', '<b>摆好供应。</b>洗混受害者卡，翻开 5 张放在板上，其余背面朝上作为受害者牌堆。', '把骗术筹码按十种分好，放进板上的十个格子。', '洗混防御牌，背面朝上放在板上。', '每位玩家拿一张玩家垫和 1 张骗子牌，骗子牌正面朝上放在垫上。没用到的骗子牌放回盒子。每人的计分标记从 0 开始：3D 打印的玩家垫上把小棒插进 0 号孔，纸质玩家垫上用硬币之类的小东西放在 0 上。', '给每位玩家发 <b>2 张防御牌</b>，不给别人看。', '<b>开始！</b>最近一次收到诈骗信息的玩家先开始，按顺时针轮流。'],
-  turnLead: '轮到你时，五个动作选一个：',
-  turn: ['<b>拿 3 枚不同的筹码：</b>从供应区拿 3 枚不同的骗术筹码。', '<b>拿 2 枚相同的筹码：</b>拿 2 枚同一种骗术的筹码。供应区里这种至少还有 2 枚时才可以。', '<b>收集 + 预约受害者：</b>任拿 1 枚筹码（种类不限），并预约 1 位翻开的受害者（见“预约受害者”）。', '<b>换防御牌：</b>换掉 1 张你的防御牌：把它放进防御弃牌堆，再抽 1 张新的。', '<b>骗一位受害者：</b>对 5 位翻开的受害者之一或你预约的受害者行骗（见“行骗”）。'],
-  chips: [['筹码公开，防御牌保密', '筹码放在大家都看得见的地方。防御牌在打出之前不给别人看。'], ['筹码上限：10', '回合结束时最多持有 10 枚筹码。多出来的，自选退回供应区。骗子牌上的骗术不算在内。'], ['供应区空了', '主游戏板上某种筹码拿光了，就不能拿这种。']],
-  resLead: '想要某位受害者，但还没准备好行骗？预约下来，别人就拿不走了。作为你这回合的动作：', resSteps: ['任拿 1 枚骗术筹码，种类不限。', '把一张翻开的受害者卡放在你的玩家垫旁边。', '补一张新的受害者卡，让板上一直有 5 位翻开的受害者。'],
-  resRulesLead: '预约规则：', resRules: ['只有你能对你预约的受害者行骗。', '预约的那个回合不能行骗。', '预约一直有效，直到你对这位受害者行骗，或把预约换成另一位受害者。', '同一时间只能预约一位受害者。预约新的一位时，把原来那位放到受害者牌堆底部。', '你对预约的受害者行骗时，对手照样可以防御。行骗被挡住，受害者放到受害者牌堆底部。'],
-  steps: [['第 1 步 · 选受害者', '5 张翻开的受害者卡之一，或你预约的那张。'], ['第 2 步 · 凑齐骗术', '受害者卡上的每种骗术都要有，一个筹码图标一枚筹码。可以把收集的筹码和骗子牌上的骗术合起来用。收集的筹码会用掉，骗子牌上的骗术永远不会。例如莽撞浣熊卡上有要求保密和恐吓威胁，所以需要 1 枚要求保密筹码和 1 枚恐吓威胁筹码。'], ['第 3 步 · 讲出你的骗局', '给大家讲一个小故事：你假装成谁、说了什么、这位受害者为什么会上当。你花的每种骗术都要用上。'], ['第 4 步 · 面对防御', '对手可能会挡你，你也可以压过去（见“防御”）。'], ['第 5 步 · 结算', '根据成败得分并补满主游戏板（见“结算”），然后你的回合结束。']],
-  storyLead: '例如：哟嚯！骗心急大象，用到的骗术：', used: '用到的骗术', story: '“我给心急大象发消息，说有个投资项目，[money-reward|100 美元一周就能变成 5,000 美元]。我发去截图，显示[social-proof|他所在的城市已经有 2,000 人加入]，还说[urgency|这个机会 10 分钟后就截止]。大象做着发财梦，没核实真假就会把钱转过来！”', sell: '光念出骗术名字可不够，要把它卖出去！',
-  defLead: '骗局讲出来之后，对手可以用一张防御牌来阻止，只要这张牌能挡住这次行骗用到的某一种骗术（受害者卡上的骗术）。防御牌不会自动取消骗局，它只是让行骗的代价变高。',
-  def: ['从攻击方左边的玩家开始按顺时针，每位对手选择防御或放过。', '防御时，打出 1 张防御牌，说出一种在你的防御牌和受害者卡上都有的骗术。', '付 1 枚这种骗术的筹码到供应区。', '用一句话告诉大家你怎样保护这位受害者。'],
-  defEg: '例如：你打出“核实身份”，它能挡住冒充身份、冒充权威或甜言蜜语。受害者需要冒充身份，所以你说出冒充身份，并付 1 枚冒充身份筹码：“蜥蜴和这位新‘朋友’视频通话，发现他根本不是他自称的那个人。”',
-  ctrLead: '攻击方可以再付 1 枚被挡住的那种骗术的筹码，压过防御。', ctr: ['<b>付了 → 骗局成功！</b>', '<b>付不起或不想付 → 骗局被挡住！</b>', '这必须是收集的筹码，在行骗已用的筹码之外。骗子牌上的骗术不能用来支付。'],
-  drawLead: '打出防御牌之后：', draw: ['把用过的防御牌放进防御弃牌堆。', '抽<b>一张</b>新的防御牌。', '新牌不给别人看。这样你手里又是 2 张防御牌。', '防御牌堆抽完时，把防御弃牌堆洗混，作为新的防御牌堆。'],
-  resOk: ['把受害者卡放到你玩家垫上“已骗到”的位置。', '计分标记往上移这位受害者的分数。', '用掉的所有筹码（包括反制的那枚）放回供应区。', '到 10 分了？你立刻获胜！'],
-  trackEg: '例如：你现在 0 分，刚刚成功骗到甜心海豹（3 分），就把计分标记从 0 移到 3。', mat: ['玩家垫', '计分标记'],
-  resNo: ['不得分。', '把受害者卡放到受害者牌堆底部。', '用掉的筹码都放回供应区。'], resBoth: ['骗子牌上的骗术一直保留，之后的回合照样能用。', '受害者来自游戏板时，补一张新的，让 5 位一直翻开。'],
-  faq: [['预约要花什么吗？', '要。预约的那个回合，你只拿 1 枚筹码（种类不限），而不是 3 枚。'], ['预约算额外的动作吗？', '不算。收集 + 预约是一个动作。预约的那个回合不能行骗。'], ['预约能保留多久？', '直到你对这位受害者行骗（无论成败，预约随后结束），或改为预约另一位。'], ['可以一直收集，先不骗预约的受害者吗？', '可以。预约会一直保留，直到你对它行骗，或改为预约另一位。'], ['能预约两位受害者吗？', '不能。一次只能预约一位。预约新的一位时，把原来那位放到受害者牌堆底部。'], ['别人能骗我预约的受害者吗？', '不能。只有你能对它行骗。'], ['对手能防御我对预约受害者的行骗吗？', '能。预约只是不让别人拿走这位受害者，并不能阻止别人防御。'], ['对预约受害者的行骗被挡住了怎么办？', '受害者放到受害者牌堆底部，你的筹码用掉了，预约也结束。'], ['预约结束时要补满游戏板吗？', '不用。预约时已经补过了。只有受害者从游戏板上被拿走时才补。'], ['我的防御牌上有 3 种骗术，能同时挡好几种吗？', '不能。只说出一种在你的防御牌和受害者卡上都有的骗术，那就是你挡住的骗术。'], ['能对同一次行骗打出两张防御牌吗？', '不能。每次行骗只能打出 1 张防御牌。'], ['没有对应的筹码也能防御吗？', '不能。要挡住一种骗术，就必须付 1 枚这种骗术的筹码。'], ['几位玩家能同时防御同一次行骗吗？', '不能。从攻击方开始按顺时针轮流决定，一旦有人防御，其他人就不能再防。'], ['没人防御会怎样？', '骗局成功。攻击方拿走受害者、得分，并把用掉的筹码放回供应区。'], ['攻击方能压过防御吗？', '能！攻击方可以再付 1 枚被挡住的那种骗术的筹码。付了，骗局就成功；防御者照样失去防御牌和那枚筹码。'], ['被挡住的骗术来自我的骗子牌，还能压过去吗？', '能，但你必须付一枚收集的这种骗术筹码。骗子牌上的骗术不能支付防御或反制的费用。'], ['打出防御牌之后呢？', '把它放进防御弃牌堆，再抽 1 张新的防御牌，这样手里又是 2 张。不管防御成功没有都这样做。'], ['不喜欢手里的防御牌怎么办？', '用你的回合换防御牌：把 1 张放进防御弃牌堆，再抽 1 张新的。'], ['某种筹码拿光了怎么办？', '在有人把这种筹码退回供应区之前，你不能拿它。'], ['我有预约时，别人到了 10 分？', '游戏立刻结束。预约不会推迟胜利。']],
-  ref: [['制造紧迫', '逼你马上行动'], ['冒充权威', '自称专家或官方'], ['限量诱惑', '说东西快没了'], ['小恩小惠', '让你觉得要还人情'], ['恐吓威胁', '用坏结果吓唬你'], ['冒充身份', '假装成别人'], ['金钱利诱', '承诺奖金或奖品'], ['甜言蜜语', '用过度夸奖骗取信任'], ['从众心理', '说别人都在做'], ['要求保密', '坚持让你保密']],
-  foot: ['SCAMBOO! · 游戏规则 · 按 100% 打印', '看看怎么玩：scamboo.rachelzhao.com'], qr: '扫码看怎么玩！', cards: ['骗子牌', '受害者卡', '防御牌'] },
- es: { lang: 'es', sub: 'Reglas del juego · Edición Imprime y juega', tag: 'Piensa como un estafador. Aprende a defenderte.', meta: ['3–4 jugadores', 'A partir de 13 años', 'Gana quien llegue antes a 10 puntos'],
-  intro: ['Eres un estafador. Conoces los secretos que hacen que la gente confíe en un desconocido, entre en pánico ante un plazo urgente o pulse un botón antes de pensar.', 'Pero tus rivales también: todos los estafadores de la mesa van a por las mismas víctimas, y solo uno saldrá ganando. Por el camino, quizá aprendas a reconocer los trucos que usan contigo.'],
-  H: { overview: 'Resumen', goal: 'Objetivo', comp: 'Componentes', setup: 'Preparación', turn: 'Tu turno', chips: 'Fichas y cartas', reserve: 'Reservar una víctima', scam: 'Intentar una estafa', def: 'Defender una estafa', ctr: 'Contradefensa', draw: 'Jugar una carta de defensa', res: 'Resultado de la estafa', ok: 'Estafa lograda', no: 'Estafa bloqueada', both: 'En ambos casos', faq: 'Preguntas frecuentes', ref: 'Tácticas de estafa: referencia rápida', build: 'Montar el tablero principal' },
-  buildLead: 'El tablero principal viene en seis piezas que encajan como un puzle: las clavijas redondas de una pieza entran en las ranuras de la siguiente. Cada pieza lleva una etiqueta por debajo: <b>F</b> para la fila de delante, <b>B</b> para la de atrás, y el paso en que se coloca.',
-  build: ['<b>Fila de delante:</b> une F1, después F2 y luego F3.', '<b>Fila de atrás:</b> añade B2, después B3 y, por último, B1.', 'Las flechitas de cada pieza apuntan hacia la otra fila.'], buildCap: 'Las seis piezas vistas por debajo, con sus etiquetas y pasos.',
-  overview: 'En Scamboo!, reunirás tácticas de estafa, buscarás a las víctimas que más fácilmente caen en ellas y contarás tus estafas en voz alta, mientras bloqueas a tus rivales antes de que se salgan con la suya.', overviewLead: 'En tu turno, elige una opción:',
-  overviewList: ['<b>Recoger:</b> toma fichas de táctica del banco.', '<b>Recoger + reservar:</b> toma solo 1 ficha, pero reserva una víctima para que nadie más que tú pueda estafarla.', '<b>Cambiar defensa:</b> cambia una carta de defensa por otra nueva.', '<b>Intentar una estafa:</b> cuenta la historia de tu estafa usando todas las tácticas a las que tu víctima es vulnerable.'],
-  overviewEnd: 'Cuando un rival intenta una estafa, puedes bloquearlo con una carta de defensa pagando una ficha de la táctica que bloqueas. ¡Pero cuidado! Puede superar tu defensa si ha guardado una ficha más de esa táctica.',
-  goal: 'Sé el primer estafador en llegar a <b>10 puntos</b> estafando a víctimas con éxito. La partida termina en cuanto alguien llega a 10 puntos. Todos ven las fichas que has recogido, pero tus cartas de defensa siguen ocultas. ¡Observa a tus rivales, adelántate a sus jugadas y planea bien tu próxima estafa!',
-  comp: ['<b>Tablero principal</b> (impreso en 3D: 6 piezas que encajan; Imprime y juega: 3 hojas de papel unidas con cinta): contiene las cartas de víctima boca arriba, el mazo de víctimas, el mazo y la pila de descarte de defensa, y el banco de fichas.', '<b>Tableros de jugador</b> (1 por jugador): contienen tu carta de estafador, tu víctima reservada, las víctimas que has estafado, tus fichas de táctica, tus cartas de defensa (boca abajo) y un marcador de puntos.', '<b>Cartas de estafador (6):</b> tu perfil de estafador. Sus tácticas son permanentes: úsalas en cada estafa. Nunca se gastan.', '<b>Cartas de víctima (27):</b> cada una muestra el rasgo de la víctima, sus puntos y las fichas de táctica necesarias para estafarla. Cada víctima es vulnerable a entre 1 y 3 tácticas, y vale 1 punto por cada una.', '<b>Fichas de táctica (50: 5 de cada una de las 10 tácticas):</b> recógelas y gástalas en estafas, defensas y contradefensas.', '<b>Cartas de defensa (20):</b> cada una indica 3 tácticas de estafa que puede bloquear. Mantén las tuyas ocultas.'],
-  setup: ['Coloca el tablero principal en el centro de la mesa.', '<b>Prepara el material.</b> Baraja las cartas de víctima. Pon 5 boca arriba en el tablero y el resto boca abajo como mazo de víctimas.', 'Separa las fichas de táctica en sus 10 montones del tablero.', 'Baraja las cartas de defensa y pon el mazo boca abajo en el tablero.', 'Da a cada jugador un tablero de jugador y 1 carta de estafador, boca arriba sobre su tablero. Devuelve a la caja las cartas de estafador que sobren. Pon el marcador de puntos de cada jugador en el 0: la clavija en el agujero 0 del tablero impreso en 3D, o un objeto pequeño, como una moneda, en el tablero de papel.', 'Reparte a cada jugador <b>2 cartas de defensa</b>. Mantenlas ocultas.', '<b>¡A jugar!</b> Empieza quien haya recibido un mensaje de estafa más recientemente. Se juega en el sentido de las agujas del reloj.'],
-  turnLead: 'En tu turno, elige UNA acción:',
-  turn: ['<b>Recoger 3 fichas distintas:</b> toma del banco 3 fichas de táctica distintas.', '<b>Recoger 2 fichas iguales:</b> toma 2 fichas de la misma táctica. Solo puedes hacerlo si quedan al menos 2 de esa ficha en el banco.', '<b>Recoger + reservar una víctima:</b> toma 1 ficha cualquiera y reserva 1 víctima boca arriba (ver Reservar una víctima).', '<b>Cambiar defensa:</b> cambia una de tus cartas de defensa. Ponla en el descarte de defensas y saca 1 carta nueva.', '<b>Estafar a una víctima:</b> estafa a una de las 5 víctimas boca arriba o a tu víctima reservada (ver Intentar una estafa).'],
-  chips: [['Fichas a la vista, defensas ocultas', 'Deja tus fichas donde todos puedan verlas. Tus cartas de defensa siguen ocultas hasta que las juegues.'], ['Límite de 10 fichas', 'Al final de tu turno no puedes tener más de 10 fichas. Si tienes más, devuelve al banco las que elijas. Las tácticas de tu carta de estafador no cuentan para este límite.'], ['Banco vacío', 'No puedes tomar una ficha si su montón del tablero principal está vacío.']],
-  resLead: '¿Quieres una víctima, pero aún no estás listo para estafarla? Resérvala para que nadie más pueda llevársela. Como tu acción:', resSteps: ['Toma 1 ficha de táctica cualquiera.', 'Coloca una carta de víctima boca arriba junto a tu tablero de jugador.', 'Saca una carta de víctima nueva para que sigan quedando 5 víctimas boca arriba en el tablero.'],
-  resRulesLead: 'Reglas de la reserva:', resRules: ['Solo tú puedes intentar estafar a tu víctima reservada.', 'No puedes estafar en el mismo turno en que reservas.', 'Tu reserva dura hasta que intentes estafar a esa víctima o la cambies por otra.', 'Solo puedes tener una víctima reservada a la vez. Si reservas una nueva, pon la anterior debajo del mazo de víctimas.', 'Tus rivales pueden defender cuando estafas a tu víctima reservada. Si tu estafa es bloqueada, la víctima va debajo del mazo de víctimas.'],
-  steps: [['Paso 1 · Elige una víctima', 'Elige una de las 5 cartas de víctima boca arriba o tu carta de víctima reservada.'], ['Paso 2 · Reúne las tácticas', 'Necesitas todas las tácticas que aparecen en la carta de víctima. Cada icono de ficha es una ficha. Combina las fichas que has recogido y las tácticas de tu carta de estafador. Las fichas recogidas se gastan; las tácticas de la carta de estafador nunca se gastan. Por ejemplo, Mapache Impulsivo muestra Secreto y Miedo, así que necesitas 1 ficha de Secreto y 1 ficha de Miedo.'], ['Paso 3 · Cuenta tu estafa', 'Cuenta a la mesa una breve historia de tu estafa: a quién finges ser, qué dices y por qué cae esta víctima. Usa todas las tácticas que gastas.'], ['Paso 4 · Enfréntate a la defensa', 'Tus rivales pueden bloquearte, y tú puedes seguir adelante (ver Defender una estafa).'], ['Paso 5 · Resuelve', 'Según tengas éxito o no, gana puntos y repón el tablero principal (ver Resultado de la estafa). Después termina tu turno.']],
-  storyLead: 'Por ejemplo, Yahooze! estafa a Elefante Entusiasta usando:', used: 'Tácticas usadas', story: '“Le escribo a Elefante Entusiasta sobre una inversión en la que [money-reward|100 dólares se convierten en 5000 en una semana]. Le envío capturas que muestran que [social-proof|2000 personas de su ciudad ya se han apuntado] y le digo que [urgency|la oferta se cierra en 10 minutos]. Elefante sueña a lo grande, ¡así que enviará el dinero antes de comprobar si es real!”', sell: 'No basta con nombrar las tácticas. ¡Tienes que venderla!',
-  defLead: 'Después de contar una estafa, los rivales pueden intentar detenerla con una carta de defensa que contrarreste una de las tácticas usadas (las que aparecen en la carta de víctima). Una carta de defensa no anula la estafa automáticamente: la encarece.',
-  def: ['Empezando por el jugador a la izquierda del atacante y en el sentido de las agujas del reloj, cada rival defiende o pasa.', 'Para defender, juega 1 carta de defensa y nombra una táctica que aparezca tanto en tu carta de defensa como en la carta de víctima.', 'Paga al banco 1 ficha de esa táctica.', 'Explica a la mesa en una frase cómo proteges a la víctima.'],
-  defEg: 'Por ejemplo, juegas Verifica la identidad, que bloquea Identidad falsa, Autoridad o Halagos. La víctima necesita Identidad falsa, así que nombras Identidad falsa y pagas 1 ficha de Identidad falsa: “Lagarto hace una videollamada con su nuevo ‘amigo’ y ve que no es quien dice ser.”',
-  ctrLead: 'El atacante puede seguir adelante pagando 1 ficha más de la táctica bloqueada.', ctr: ['<b>Si la paga → ¡estafa lograda!</b>', '<b>Si no puede o no quiere pagarla → ¡estafa bloqueada!</b>', 'Tiene que ser una ficha recogida, además de las fichas ya usadas en la estafa. Las tácticas de la carta de estafador no sirven para pagarla.'],
-  drawLead: 'Después de jugar una carta de defensa:', draw: ['Pon la carta de defensa usada en el descarte de defensas.', 'Saca <b>una</b> carta de defensa nueva.', 'Mantenla oculta. Vuelves a tener 2 cartas de defensa.', 'Si se acaba el mazo de defensas, baraja el descarte de defensas para formar un mazo nuevo.'],
-  resOk: ['Coloca la carta de víctima en el espacio de víctimas estafadas de tu tablero de jugador.', 'Sube tu marcador de puntos tantos puntos como valga la víctima.', 'Devuelve al banco todas las fichas usadas en la estafa, incluida la ficha de contradefensa si la hubo.', '¿Has llegado a 10 puntos? ¡Ganas al instante!'],
-  trackEg: 'Por ejemplo, tienes 0 puntos y acabas de estafar con éxito a Foca Dulce (3 puntos). Mueve tu marcador de puntos de 0 a 3.', mat: ['Tablero de jugador', 'Marcador de puntos'],
-  resNo: ['No ganas puntos.', 'Pon la carta de víctima debajo del mazo de víctimas.', 'Devuelve al banco todas las fichas usadas en la estafa.'], resBoth: ['Las tácticas de tu carta de estafador siguen disponibles en los próximos turnos.', 'Si la víctima venía del tablero, saca una nueva para que sigan quedando 5 boca arriba.'],
-  faq: [['¿Reservar cuesta algo?', 'Sí. En el turno en que reservas, solo tomas 1 ficha (cualquiera) en lugar de 3.'], ['¿Reservar es una acción extra?', 'No. Recoger + reservar es una sola acción. No puedes intentar una estafa en el mismo turno en que reservas.'], ['¿Cuánto dura una reserva?', 'Hasta que intentes estafar a esa víctima (ganes o pierdas, ahí termina) o hasta que reserves otra en su lugar.'], ['¿Puedo seguir recogiendo en vez de estafar a mi víctima reservada?', 'Sí. Tu reserva se mantiene hasta que estafes a esa víctima o reserves otra.'], ['¿Puedo reservar dos víctimas?', 'No. Solo puedes tener una víctima reservada. Si reservas una nueva, pon la anterior debajo del mazo de víctimas.'], ['¿Otra persona puede estafar a mi víctima reservada?', 'No. Solo tú puedes intentar estafarla.'], ['¿Los rivales pueden defender a mi víctima reservada?', 'Sí. Reservar impide que otros se lleven a esa víctima, pero no que la defiendan.'], ['¿Y si bloquean mi estafa a una víctima reservada?', 'La víctima va debajo del mazo de víctimas, tus fichas se gastan y tu reserva termina.'], ['¿Repongo el tablero cuando termina mi reserva?', 'No. Ya lo repusiste al reservarla. Solo se repone cuando se toma una víctima del tablero.'], ['Mi carta de defensa indica 3 tácticas. ¿Puedo bloquear más de una?', 'No. Nombra una táctica que aparezca tanto en tu carta de defensa como en la carta de víctima. Esa es la táctica que bloqueas.'], ['¿Puedo jugar mis dos cartas de defensa en la misma estafa?', 'No. Solo se puede jugar 1 carta de defensa por estafa.'], ['¿Puedo defender sin la ficha correspondiente?', 'No. Para bloquear una táctica, tienes que pagar 1 ficha de esa táctica.'], ['¿Pueden defender varios jugadores la misma estafa?', 'No. Los jugadores tienen su oportunidad por turnos desde el atacante, en el sentido de las agujas del reloj. En cuanto uno defiende, nadie más puede hacerlo.'], ['¿Qué pasa si nadie defiende?', 'La estafa se logra. El atacante se lleva a la víctima, gana sus puntos y devuelve al banco las fichas usadas.'], ['¿El atacante puede superar una defensa?', '¡Sí! El atacante puede pagar 1 ficha más de la táctica bloqueada. Si paga, la estafa se logra. El defensor pierde igualmente su carta de defensa y su ficha.'], ['La táctica bloqueada venía de mi carta de estafador. ¿Puedo seguir adelante?', 'Sí, pero tienes que pagar una ficha recogida de esa táctica. Las tácticas de la carta de estafador no sirven para pagar defensas ni contradefensas.'], ['¿Qué pasa después de jugar una carta de defensa?', 'Ponla en el descarte de defensas y saca 1 carta de defensa nueva: así vuelves a tener 2. Se hace tanto si tu defensa funcionó como si no.'], ['¿Y si no me gustan mis cartas de defensa?', 'Usa tu turno para Cambiar defensa: pon 1 en el descarte de defensas y saca 1 carta nueva.'], ['¿Y si el montón de una ficha está vacío?', 'No puedes tomar esa ficha hasta que alguien devuelva alguna al banco.'], ['¿Y si alguien llega a 10 puntos mientras tengo una víctima reservada?', 'La partida termina al instante. Las reservas no retrasan una victoria.']],
-  ref: [['Urgencia', 'Presión para actuar de inmediato'], ['Autoridad', 'Supuesta experiencia o poder oficial'], ['Escasez', 'Decir que algo se va a agotar'], ['Reciprocidad', 'Presión para devolver un favor'], ['Miedo', 'Amenaza de que pase algo malo'], ['Identidad falsa', 'Hacerse pasar por otra persona'], ['Recompensa económica', 'Promesa de dinero o de un premio'], ['Halagos', 'Elogios excesivos para ganarse tu confianza'], ['Prueba social', 'Decir que otros ya lo hacen'], ['Secreto', 'Insistir en que algo quede en secreto']],
-  foot: ['SCAMBOO! · Reglas del juego · imprimir al 100 %', 'Mira cómo se juega: scamboo.rachelzhao.com'], qr: '¡Mira las reglas aquí!', cards: ['Carta de estafador', 'Carta de víctima', 'Carta de defensa'] }
-};
-const TACTICS = ['money-reward', 'social-proof', 'urgency'];
-function story(t) {   // the scam told as a story, as in the working document: the words that use each tactic are marked with its chip
-  const said = t.story.replace(/\[([a-z-]+)\|([^\]]+)\]/g, (m, id, w) => `<span class="hl ${id}">${w}</span>${chipImg(id)}`);
-  const names = { en: { 'money-reward': 'Money Reward', 'social-proof': 'Social Proof', urgency: 'Urgency' }, zh: { 'money-reward': '金钱利诱', 'social-proof': '从众心理', urgency: '制造紧迫' }, es: { 'money-reward': 'Recompensa económica', 'social-proof': 'Prueba social', urgency: 'Urgencia' } }[t.lang];
-  return `<div class="story"><p><b>${t.storyLead}</b></p><div class="bubble">${said}</div>
-    <div class="who">${art('yahooze.webp')}<div class="used">${TACTICS.map(id => `<figure>${chipImg(id, 'c')}${names[id]}</figure>`).join('')}</div>${art('eager-elephant.webp')}</div></div>`;
-}
-function doc(t) {
-  const li = a => a.map(x => `<li>${x}</li>`).join('');
-  return `<section class="lang" lang="${t.lang}">
-  <div class="head"><div><h1>Scamboo!</h1><p>${t.sub} · ${t.tag}</p></div><div class="cast">${cast}</div><div class="qr">${art('qr-site.svg')}${t.qr}</div></div>
-  <div class="meta">${t.meta.map(m => `<span>${m}</span>`).join('')}</div>
-  <div class="cols">
-    ${t.intro.map(p => `<p>${p}</p>`).join('')}
-    <h2>${t.H.overview}</h2><p>${t.overview}</p><p><b>${t.overviewLead}</b></p><ul>${li(t.overviewList)}</ul><p>${t.overviewEnd}</p>
-    <h2>${t.H.goal}</h2><p>${t.goal}</p>${art('victims-banner.webp').replace('<img ', '<img class="banner" ')}
-    <h2>${t.H.comp}</h2><ul>${t.comp.map((x, i) => `<li>${x}${i === 0 ? `<div class="fig" style="padding:4px">${site('print3d/board.webp', 'width:78%;border-radius:6px;display:block')}</div>` : ''}${i === 1 ? `<div class="fig"><figure>${art('player-mat.webp', 'width:150px')}${t.mat[0]}</figure><figure>${art('point-tracker.webp', 'width:34px')}${t.mat[1]}</figure></div>` : ''}${i === 4 ? `<div class="chipsrow">${CHIPS.map(id => chipImg(id, 'c')).join('')}</div>` : ''}${i === 5 ? `<div class="fig">${[['yahooze', 52], ['rancid-raccoon', 52], ['fact-check', 72]].map((c, k) => `<figure><img src="${b64(CARDS + c[0] + '.png')}" style="height:${c[1]}px;border-radius:5px" alt="">${t.cards[k]}</figure>`).join('')}</div>` : ''}</li>`).join('')}</ul>
-    <h2>${t.H.setup}</h2><div class="box" style="overflow:hidden"><h3>${t.H.build}</h3><div style="float:right;width:47%;margin:0 0 2px 9px">${art('board-underside.webp', 'width:100%;border-radius:6px;display:block')}<p class="cap">${t.buildCap}</p></div><p>${t.buildLead}</p><ol>${li(t.build)}</ol></div><ol>${li(t.setup)}</ol>
-    <h2>${t.H.turn}</h2><div class="dark"><p><b>${t.turnLead}</b></p><ul>${li(t.turn)}</ul></div>
-    <h2>${t.H.chips}</h2>${t.chips.map((r, i) => `<h3>${r[0]}</h3><p>${i === 1 ? art('chip-stack.webp').replace('<img ', '<img class="stack" ') : ''}${r[1]}</p>`).join('')}
-    <div class="box"><h3>${t.H.reserve}</h3><p>${t.resLead}</p><ol>${li(t.resSteps)}</ol><p><b>${t.resRulesLead}</b></p><ul>${li(t.resRules)}</ul></div>
-    <h2>${t.H.scam}</h2>${t.steps.map((s, i) => `<h3>${s[0]}</h3><p>${s[1]}</p>${i === 1 ? card('rancid-raccoon') : ''}${i === 2 ? story(t) + `<p><b>${t.sell}</b></p>` : ''}`).join('')}
-    <h2>${t.H.def}</h2><p>${t.defLead}</p><ol>${li(t.def)}</ol><div class="pair">${card('verify-identity', 'x')}${card('lonely-lizard', 'x')}</div><p>${t.defEg}</p>
-    <h2>${t.H.ctr}</h2><p>${t.ctrLead}</p><ul>${li(t.ctr)}</ul>
-    <h2>${t.H.draw}</h2><p>${t.drawLead}</p><ol>${li(t.draw)}</ol>
-    <h2>${t.H.res}</h2><h3>${t.H.ok}</h3><ul>${t.resOk.map((x, i) => `<li>${x}${i === 1 ? `<div class="fig col">${art('sweet-seal.webp', 'width:48%;border-radius:7px')}${art('tracker-at-3.webp', 'width:100%')}<p>${t.trackEg}</p></div>` : ''}</li>`).join('')}</ul><h3>${t.H.no}</h3><ul>${li(t.resNo)}</ul><h3>${t.H.both}</h3><ul>${li(t.resBoth)}</ul>
-    <h2>${t.H.faq}</h2><dl class="faq">${t.faq.map(q => `<dt>${q[0]}</dt><dd>${q[1]}</dd>`).join('')}</dl>
-    <h2>${t.H.ref}</h2><table>${t.ref.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
-    <div class="foot"><span>${t.foot[0]}</span><span>${t.foot[1]}</span></div>
-  </div></section>`;
-}
+// The team's words, in their order. ● ○ ■ and 1. 2. 3. are the lists' own markers here.
+const body = `
+<div class="head"><div><h1>SCAMBOO!</h1><p>THINK LIKE A SCAMMER. LEARN TO DEFEND.</p></div><div class="qr">Watch the rules here!${art('qr')}</div></div>
+<div class="meta"><span>2–5 PLAYERS | AGES 13+</span></div>
+<div class="cols">
+<p>You're a scammer. You know the secrets that make people trust a stranger, panic over an urgent deadline, or click a button before they think.</p>
+<p>But so do your rivals—every scammer at the table targets the same victims, and only one comes out on top. Along the way, you might just learn to recognize the tricks being played on you.</p>
+
+<h2>OVERVIEW</h2>
+<p>In Scamboo!, you'll collect scam tactics, target the victims most likely to fall for them, and pitch your scams out loud—all while blocking rivals before they cash in.</p>
+<p>On your turn, choose one:</p>
+<ul>
+<li><b>Collect:</b> Take Scam Tactic Chips from the supply.</li>
+<li><b>Collect + Reserve:</b> Take 1 chip, and reserve a victim so no one else can scam them but you.</li>
+<li><b>Swap Defense</b>: Trade in a Defense Card for a newer one.</li>
+<li><b>Attempt a Scam:</b> Tell the story of your scam, using every tactic your victim is vulnerable to.</li>
+</ul>
+<p>When a rival attempts a scam, you can block them with a Defense Card by paying a chip of the tactic you block. But watch out! They can overcome your defense if they've saved one more chip of that tactic.</p>
+
+<h2>GOAL</h2>
+<p>Be the first scammer to reach <b>10 points</b> by successfully scamming victims. The game ends the moment someone reaches 10 points. Your collected chips are visible to everyone, but your Defense Cards stay hidden. Watch your rivals, anticipate their moves, and plan your next scam carefully!</p>
+${art('victims-banner', '', 'banner')}
+
+<h2>COMPONENTS</h2>
+<ul>
+<li class="withfig"><b>Main Board (1):</b> Holds face-up Victim Cards, the Victim pile, the Defense deck and discard pile, and the chip supply
+  <div class="fig">${art('main-board', 'width:84%;border-radius:6px;display:block')}</div></li>
+<li class="withfig"><b>Player Mats (5):</b> Hold your Scammer Card, reserved Victim Card, scammed Victim Cards, Scam Tactic Chips, Defense Cards (face down), and a point tracker.
+  <div class="fig"><figure>${art('player-mat', 'width:108px')}Player Mat</figure><figure>${art('point-tracker', 'width:26px')}Point Tracker</figure></div></li>
+<li class="withfig"><b>Scammer Cards (6)</b>: Your scammer profile. Gives you permanent Scam Tactics to use in every scam. They are never spent.
+  <div class="fig">${art('scammer-card', 'width:92px;border-radius:5px')}</div></li>
+<li class="withfig"><b>Victim Cards (27):</b> Each shows the victim's trait, their points, and the Scam Tactic Chips needed to scam them. Each chip icon is one chip: two Fear icons means you need 2 Fear chips.
+  <div class="fig">${art('victim-card', 'width:122px;border-radius:5px')}</div></li>
+<li class="withfig"><b>Defense Cards (20):</b> Each lists 3 Scam Tactics it can block. Keep yours hidden.
+  <div class="fig">${art('defense-card', 'width:62px;border-radius:5px')}</div></li>
+<li class="withfig"><b>Scam Tactic Chips (50: 5 of each of the 10 tactics):</b> Collect them and spend them on scams, defenses and counter-defenses.
+  <div class="fig col">${art('chips-row-1', 'width:78%')}${art('chips-row-2', 'width:78%')}</div></li>
+</ul>
+
+<h2>SET UP</h2>
+<ol>
+<li>Place the main board in the center of the table.
+  <div class="box"><ul>
+  <li><b>Print &amp; play</b>: Lay the 3 printed and cut tiles side by side, and tape.</li>
+  <li><b>3D-printed board</b>: The board comes in six tiles that lock together like a jigsaw: the round pegs on one tile slide into the slots on the next. Each tile is labelled on its underside: F for the front row, B for the back row.
+    <ul><li>Front row: join F1, then F2, then F3.</li><li>Back row: add B2, then B3, and last B1.</li><li>The little arrows on each tile point toward the other row.</li></ul></li>
+  </ul></div></li>
+<li>Shuffle the Victim Cards. Place 5 face up on the board and the rest face down as the Victim pile.</li>
+<li>Sort the Scam Tactic Chips into their 10 piles on the board.</li>
+<li>Shuffle the Defense Cards and place the deck face down on the board.</li>
+<li>Give each player a Player Mat, 1 Scammer Card, and a point tracker (placed on 0). Return any unused Scammer Cards to the box.</li>
+<li>Deal 2 Defense Cards to each player. Keep them hidden.</li>
+<li><b>Start playing!</b> The player who most recently got a real-life scam message (a text, email, or call) goes first. Play goes clockwise.</li>
+</ol>
+
+<h2>YOUR TURN</h2>
+<div class="dark"><p><b>On your turn, choose ONE action:</b></p>
+<ul>
+<li><b>COLLECT 3 DIFFERENT CHIPS:</b> Take <b>3</b> <b><i><u>different</u></i></b> Scam Tactic Chips from the supply.</li>
+<li><b>COLLECT 2 MATCHING CHIPS:</b> Take <b>2 chips of the</b> <b><i><u>same tactic</u></i></b>. You can do this only if that tactic's pile has at least 2 chips left on the main board supply.</li>
+<li><b>COLLECT + RESERVE A VICTIM:</b> Take 1 chip of any kind and reserve 1 face-up victim. (See RESERVE A VICTIM).</li>
+<li><b>SWAP DEFENSE</b>: Swap out one of your Defense Cards. Draw 1 from the main board Defense Card deck, and discard your old Defense Card in the Defense Discard pile.</li>
+<li><b>SCAM A VICTIM:</b> Scam one of the 5 face-up victims or your reserved victim. (see ATTEMPT A SCAM).</li>
+</ul></div>
+
+<h2>CHIPS AND CARDS</h2>
+<p><b>VISIBLE CHIPS, HIDDEN DEFENSE:</b> Keep your chips where everyone can see them. Your Defense Cards stay hidden until you play them.</p>
+<p>${art('chip-stack', '', 'stack')}<b>CHIP LIMIT is 10:</b> At the end of your turn, you may hold no more than 10 chips. If you have more, return the extras of your choice to the supply. Your Scammer Card tactics don't count toward this limit.</p>
+<p><b>EMPTY SUPPLY:</b> You can't take a chip if its pile on the main board is empty.</p>
+
+<div class="box"><h3>RESERVING A VICTIM</h3>
+<p>Want a victim, but not ready to scam them yet? Reserve them so no one else can take them.</p>
+<p>As your action:</p>
+<ol><li>Take 1 Scam Tactic Chip of any kind.</li><li>Place 1 face-up Victim Card next to your Player Mat to reserve it.</li><li>Draw a new Victim Card so 5 victims stay face up on the board.</li></ol>
+<p>Reservation rules:</p>
+<ul>
+<li>Only you may attempt to scam your reserved victim.</li>
+<li>You can't attempt a scam on the same turn you reserve.</li>
+<li><b>You may have only one reserved victim at a time.</b> Your reservation lasts until you attempt to scam that victim, or change the reserved victim for another one. If you reserve a new one, put your old one at the bottom of the Victim pile.</li>
+<li>Rivals can still defend when you scam your reserved victim. If your scam is blocked, the victim goes to the bottom of the Victim pile.</li>
+</ul></div>
+
+<h2>ATTEMPT A SCAM</h2>
+<h3>STEP 1: CHOOSE A VICTIM</h3>
+<p>Choose one of the 5 face-up Victim Cards, or your reserved Victim Card.</p>
+<h3>STEP 2: MATCH THE TACTICS</h3>
+<p>You need every tactic shown on the Victim Card. Each chip icon is one chip. Combine your collected chips and your Scammer Card tactics. Collected chips are spent; Scammer Card tactics are never spent.</p>
+<div class="fig col">${art('rancid-raccoon', 'width:52%;border-radius:6px')}<p class="cap">E.g. Rancid Raccoon shows 1 Secrecy and 1 Fear icon, so you need 1 Secrecy chip and 1 Fear chip.</p></div>
+<h3>STEP 3: TELL YOUR SCAM</h3>
+<p>Tell the table a short story of your scam: who you pretend to be, what you say, and why this victim falls for it. Use every tactic you're spending.</p>
+<div class="fig col">${art('yahooze-pitch', 'width:90%')}<p class="cap">E.g. Yahooze! Scamming Eager Elephant using:</p>${art('pitch-chips', 'width:72%')}</div>
+<p>Just naming the tactics isn't enough — Sell it!</p>
+<h3>STEP 4: FACE THE DEFENSE</h3>
+<p>Rivals may block you, and you may push through (See DEFENDING A SCAM).</p>
+<h3>STEP 5: RESOLVE</h3>
+<p>Depending on whether you succeed or fail your scam attempt, collect points and replenish missing Victim Cards on the main board (see SCAM RESULTS). Then your turn ends.</p>
+
+<h2>DEFENDING A SCAM</h2>
+<p>A Defense Card doesn't automatically cancel a scam — It raises the price.</p>
+<ol>
+<li>After a scam is pitched, each rival either defends or passes, starting with the player on the attacker's left and going clockwise. <b>Only one player may attempt to defend a scam.</b></li>
+<li>To defend, play 1 Defense Card and name one tactic that appears on both your Defense Card and the Victim Card. Pay 1 chip of that tactic to the supply. (Example below)</li>
+<li>Tell the story of how you protected that victim.</li>
+<li>After playing a Defense Card:
+  <ul style="list-style: disc"><li>Discard the used Defense Card into the Defense Discard pile on the main board.</li><li>Draw a new Defense Card. Remember to keep your Defense Card hidden.</li><li>If the Defense deck runs out, shuffle the discard pile to make a new deck.</li></ul></li>
+</ol>
+<p>E.g. You play Verify Identity, which blocks False Identity, Authority or Flattery. The victim needs False Identity, so you name False Identity and pay 1 False Identity chip.</p>
+<p class="say">"Lonely Lizard video-calls the new 'friend' and sees he isn't who he says he is."</p>
+<div class="fig" style="align-items:center">${art('lonely-lizard', 'width:122px;border-radius:5px')}${art('verify-identity', 'width:68px;border-radius:5px')}</div>
+
+<h2>COUNTER-DEFENSE</h2>
+<p>The attacker may push through by paying 1 more chip of the tactic that was blocked.</p>
+<ul>
+<li><b>Pay it → SCAM SUCCEEDS!</b></li>
+<li><b>Can't or won't pay → SCAM BLOCKED!</b></li>
+<li>This must be a collected chip, on top of the chips already used in the scam. <b><u>Scammer Card tactics can't pay for a counter-defense.</u></b></li>
+</ul>
+
+<h2>SCAM RESULTS</h2>
+<h3>SCAM SUCCEEDS</h3>
+<ul>
+<li>Keep the Victim Card next to your Player Mat.</li>
+<li>Move your point tracker up by the victim's points.</li>
+<li>Return all chips used in the scam, including any counter-defense chips, to the supply on the main board.</li>
+<li>Reached 10 points? You win immediately!</li>
+</ul>
+<div class="fig col"><div style="display:flex;gap:8px;align-items:center;justify-content:center">${art('mat-scored', 'width:56%')}${art('sweet-seal', 'width:32%;border-radius:5px')}</div>${art('tracker', 'width:88%')}<p class="cap">E.g. You are at 0 points, and just successfully scammed Sweet Seal (3 points). Move your point tracker from 0 to 3.</p></div>
+<h3>SCAM BLOCKED</h3>
+<ul>
+<li>No points are earned.</li>
+<li>Put the Victim Card at the bottom of the Victim pile.</li>
+<li>Return all chips used in the scam to the supply on the main board.</li>
+</ul>
+<h3>Either way:</h3>
+<ul>
+<li>Your Scammer Card tactics stay available for future turns.</li>
+<li>If the victim came from the board, draw a new one so 5 stay face up.</li>
+</ul>
+
+<h2>FAQ</h2>
+<dl class="faq">
+<div><dt>Does reserving cost anything?</dt><dd>Yes. On the turn you reserve, you can only take 1 chip.</dd></div>
+<div><dt>Is reserving an extra action?</dt><dd>Collect + Reserve is one action. You can't attempt a scam on the same turn you reserved a victim.</dd></div>
+<div><dt>How long does a reservation last?</dt><dd>Until you attempt to scam that victim or reserve a different one. Whether the scam succeeds or not, the reservation then ends.</dd></div>
+<div><dt>Can I keep collecting instead of scamming my reserved victim?</dt><dd>Yes. Your reservation stays until you scam that victim or reserve a different one.</dd></div>
+<div><dt>Can I reserve two victims?</dt><dd>No. You may have only one reserved victim. If you reserve a new one, put your old one at the bottom of the Victim pile.</dd></div>
+<div><dt>Can someone else scam my reserved victim?</dt><dd>No. Only you may attempt to scam it.</dd></div>
+<div><dt>Can opponents defend against my reserved victim?</dt><dd>Yes. Reserving stops others from taking that victim, but not from defending it.</dd></div>
+<div><dt>What happens if my scam on a reserved victim is blocked?</dt><dd>The victim goes to the bottom of the Victim pile, your chips are spent, and your reservation ends.</dd></div>
+<div><dt>Do I refill the board when my reservation ends?</dt><dd>No. You already refilled it when you reserved it. Only refill when a victim is taken from the board.</dd></div>
+<div><dt>My Defense Card lists 3 tactics. Can I block more than one?</dt><dd>No. Name one tactic that appears on both your Defense Card and the Victim Card. That's the tactic you block.</dd></div>
+<div><dt>Can I play both of my Defense Cards on the same scam?</dt><dd>No. Only 1 Defense Card can be played per scam.</dd></div>
+<div><dt>Can I defend without the matching chip?</dt><dd>No. To block a tactic, you must pay 1 chip of that tactic.</dd></div>
+<div><dt>Can more than one player defend the same scam?</dt><dd>No. Players get the chance clockwise from the attacker. Once one player defends, no one else may.</dd></div>
+<div><dt>What happens if nobody defends?</dt><dd>The scam succeeds. The attacker takes the victim, scores its points, and returns the chips used to the supply.</dd></div>
+<div><dt>Can the attacker push through a defense?</dt><dd>Yes! The attacker may pay 1 more chip of the blocked tactic. If they pay, the scam succeeds. The defender still loses their Defense Card and chip.</dd></div>
+<div><dt>The tactic that was blocked came from my Scammer Card. Can I still push through?</dt><dd>Yes, but you must pay a collected chip of that tactic. Scammer Card tactics can't pay defense or counter-defense costs.</dd></div>
+<div><dt>What happens after I play a Defense Card?</dt><dd>Discard it, and draw a new Defense Card. This happens whether your defense worked or not.</dd></div>
+<div><dt>What if I don't like my Defense Cards?</dt><dd>Use your turn to Swap Defense: discard 1, draw 1.</dd></div>
+<div><dt>What if a chip's pile is empty?</dt><dd>You can't take that chip until some are returned to the supply.</dd></div>
+<div><dt>What happens if another player reaches 10 points while I have a reserved victim?</dt><dd>The game ends immediately. Reservations don't delay a win.</dd></div>
+</dl>
+
+<h2>SCAM TACTICS: QUICK REFERENCE</h2>
+<table><tr><th>Tactic</th><th>Meaning</th></tr>
+${[['Urgency', 'Pressure to act immediately'], ['Authority', 'Claimed expertise or official power'], ['Scarcity', 'Claim that something will run out'], ['Reciprocity', 'Pressure to return a favor'], ['Fear', 'Threat of a bad outcome'], ['False Identity', 'Pretending to be someone else'], ['Money Reward', 'Promise of money or a prize'], ['Flattery', 'Excess praise to gain trust'], ['Social Proof', 'Claim that others are doing it'], ['Secrecy', 'Insistence on keeping something hidden']].map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}
+</table>
+</div>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage();
-  await p.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${doc(L.en)}${doc(L.zh)}${doc(L.es)}</body></html>`, { waitUntil: 'load' });
+  await p.setContent(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SCAMBOO! Rulebook</title><style>${css}</style></head><body>${body}</body></html>`, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
-  await p.pdf({ path: path.join(process.env.OUT || '.', 'Scamboo_Print_Rules.pdf'), format: 'Letter', printBackground: true, preferCSSPageSize: true });
-  await b.close(); console.log('ok');
+  const out = path.join(process.env.OUT || '.', 'scamboo-rules.pdf');
+  await p.pdf({ path: out, format: 'Letter', printBackground: true, preferCSSPageSize: true });
+  if (process.env.TEXT) fs.writeFileSync(process.env.TEXT, await p.evaluate(() => document.body.innerText));   // for tools/rules-check.py
+  await b.close(); console.log('wrote', out);
 })();

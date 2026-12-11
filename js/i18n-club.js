@@ -8,7 +8,12 @@
 
   Object.assign(D.en, {
     'club.name': 'Scamboo Club',
-    'club.enter.kicker': 'An interactive game night',
+    'club.enter.tag': 'Think like a scammer. Learn to defend.',
+    'club.enter.desc': 'Scamboo! is a board game where you play the scammer: collect scam tactics, pick your victim and pitch your scam out loud, and along the way learn to spot the tricks real scammers use.',
+    'club.enter.site': 'Step into the 3D club to learn the rules, meet the six scammers and play a round against the computer.',
+    'club.enter.players': '2–5 players', 'club.enter.ages': 'Ages 13+', 'club.enter.time': '20–45 min', 'club.enter.facts': 'About the game',
+    'club.enter.kit': 'Download the Print & Play kit',
+    'club.enter.boxAlt': 'The Scamboo! game box. The yellow lid shows the Scamboo! title, tactic chips and the six scammers; the front asks “Who will fall for it?” and the side says “Spot the trick. Stop the scam.”',
     'club.enter.go': 'Enter the club', 'club.enter.quiet': 'Enter without sound',
     'club.enter.loading': 'Setting up the tables…', 'club.enter.noGl': 'This device can’t show the 3D club, so you’ll see the simple version. Everything is still here.',
     'club.menu': 'Menu', 'club.room': 'Room view', 'club.sound': 'Sound', 'club.soundOn': 'Sound on', 'club.soundOff': 'Sound off',
@@ -72,7 +77,12 @@
 
   Object.assign(D.zh, {
     'club.name': 'Scamboo 俱乐部',
-    'club.enter.kicker': '一场互动游戏之夜',
+    'club.enter.tag': '像骗子一样思考，学会保护自己。',
+    'club.enter.desc': 'Scamboo! 是一款桌游，你来扮演骗子：收集骗术、挑选受害者、把你的骗局大声说出来，在玩的过程中学会识破现实中骗子的套路。',
+    'club.enter.site': '走进 3D 俱乐部，学会规则、认识六个骗子，还能和电脑玩一局。',
+    'club.enter.players': '2–5 人', 'club.enter.ages': '13 岁以上', 'club.enter.time': '20–45 分钟', 'club.enter.facts': '游戏信息',
+    'club.enter.kit': '下载打印版套件',
+    'club.enter.boxAlt': 'Scamboo! 游戏盒。黄色的盒盖上有 Scamboo! 标题、骗术筹码和六个骗子；正面写着“Who will fall for it?”（谁会上当？），侧面写着“Spot the trick. Stop the scam.”（识破骗术，阻止骗局。）',
     'club.enter.go': '进入俱乐部', 'club.enter.quiet': '静音进入',
     'club.enter.loading': '正在摆好牌桌……', 'club.enter.noGl': '这台设备无法显示3D俱乐部，将为你打开简易版，内容完全一样。',
     'club.menu': '菜单', 'club.room': '回到全景', 'club.sound': '声音', 'club.soundOn': '声音：开', 'club.soundOff': '声音：关',
@@ -136,7 +146,12 @@
 
   Object.assign(D.es, {
     'club.name': 'Club Scamboo',
-    'club.enter.kicker': 'Una noche de juegos interactiva',
+    'club.enter.tag': 'Piensa como un estafador. Aprende a defenderte.',
+    'club.enter.desc': 'Scamboo! es un juego de mesa en el que haces de estafador: reúnes tácticas de estafa, eliges a tu víctima y cuentas tu estafa en voz alta, y así aprendes a detectar los trucos que usan los estafadores de verdad.',
+    'club.enter.site': 'Entra en el club en 3D para aprender las reglas, conocer a los seis estafadores y jugar una partida contra la computadora.',
+    'club.enter.players': '2–5 jugadores', 'club.enter.ages': 'Desde 13 años', 'club.enter.time': '20–45 min', 'club.enter.facts': 'Sobre el juego',
+    'club.enter.kit': 'Descargar el kit Print & Play',
+    'club.enter.boxAlt': 'La caja de Scamboo!. La tapa amarilla muestra el título Scamboo!, fichas de táctica y los seis estafadores; el frente pregunta «Who will fall for it?» (¿Quién caerá?) y el lateral dice «Spot the trick. Stop the scam.» (Detecta el truco, para la estafa.)',
     'club.enter.go': 'Entrar al club', 'club.enter.quiet': 'Entrar sin sonido',
     'club.enter.loading': 'Preparando las mesas…', 'club.enter.noGl': 'Este dispositivo no puede mostrar el club en 3D, así que verás la versión sencilla. Todo sigue aquí.',
     'club.menu': 'Menú', 'club.room': 'Vista de la sala', 'club.sound': 'Sonido', 'club.soundOn': 'Sonido activado', 'club.soundOff': 'Sonido desactivado',

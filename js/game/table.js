@@ -121,11 +121,10 @@
         })}</ul>
       </div>
       <p><strong>${t('g3.say')}</strong></p>
-      <p class="pitch">${rich('pitch.scam', pp)}</p>
+      <div class="say-row"><p class="pitch">${rich('pitch.scam', pp)}</p><${U.ReadAloud} text=${t('pitch.scam', pp)} compact=${true} /></div>
       <div class="row">
         <button type="button" class="btn btn--pink btn--lg" onClick=${a.pitch}><${U.Icon} name="alarm" />${t('g3.pitch')}</button>
         <button type="button" class="btn btn--ghost" onClick=${function () { a.setMode('choose'); }}><${U.Icon} name="back" />${t('g3.back')}</button>
-        <${U.ReadAloud} text=${t('pitch.scam', pp)} compact=${true} />
       </div>
     </div>`;
   }
@@ -512,16 +511,17 @@
     return html`<${U.Modal} title=${t('def.trying', { name: a.name(pend.attacker), victim: L(v.name) })} kicker=${t('def.title')} alert=${true} id="def-title">
       <div class="row" style="flex-wrap:nowrap;align-items:flex-start">
         <${Avatar} player=${att} />
-        <div class="stack-sm" style="min-width:0">${att.npc ? html`<p class="quote">“${L(D.scammer[att.npc].quote)}”</p>` : null}<p class="pitch">${rich('pitch.scam', pp)}</p></div>
+        <div class="say-row" style="flex:1"><div class="stack-sm" style="min-width:0">${att.npc ? html`<p class="quote">“${L(D.scammer[att.npc].quote)}”</p>` : null}<p class="pitch">${rich('pitch.scam', pp)}</p></div>
+          <${U.ReadAloud} text=${(att.npc ? L(D.scammer[att.npc].quote) + ' ' : '') + t('pitch.scam', pp)} who=${att.npc || null} compact=${true} /></div>
       </div>
-      <div class="row"><${U.ChipList} ids=${pend.tactics} counts=${v.needs} size="lg" /><${U.ReadAloud} text=${t('pitch.scam', pp)} /></div>
+      <div class="row"><${U.ChipList} ids=${pend.tactics} counts=${v.needs} size="lg" /></div>
       <div class="item mini mini--def"><img src=${U.asset('defense/' + d.img + '.webp')} alt="" width="250" height="220" />
         <div><span class="eyebrow" style="color:var(--cyan-ink)">${t('def.yourCard')}</span><br /><span class="mini__name">${L(d.name)}</span><br /><span class="mini__sub">${t('def.protects')}:</span> <${U.ChipList} ids=${d.blocks} size="sm" /></div></div>
       ${m.step === 'ask' ? html`<p><strong>${t('def.q')}</strong></p><div class="row">
           <button type="button" class="btn btn--cyan btn--lg" data-autofocus onClick=${function () { a.defenseChoice(true); }}><${U.Icon} name="shield" />${t('def.block', { card: L(d.name) })}</button>
           <button type="button" class="btn btn--lg" onClick=${function () { a.defenseChoice(false); }}>${t('def.let')}</button></div>` : null}
-      ${m.step === 'say' ? html`<p><strong>${t('def.say')}</strong></p><p class="pitch pitch--def">${rich('pitch.defend', defendParams(me.defense))}</p>
-          <div class="row"><${U.ReadAloud} text=${a.defendText(me.defense)} /><button type="button" class="btn btn--gold btn--lg" data-autofocus onClick=${a.defenseConfirm}><${U.Icon} name="check" />${t('nav.continue')}</button></div>` : null}
+      ${m.step === 'say' ? html`<p><strong>${t('def.say')}</strong></p><div class="say-row"><p class="pitch pitch--def">${rich('pitch.defend', defendParams(me.defense))}</p><${U.ReadAloud} text=${a.defendText(me.defense)} compact=${true} /></div>
+          <div class="row"><button type="button" class="btn btn--gold btn--lg" data-autofocus onClick=${a.defenseConfirm}><${U.Icon} name="check" />${t('nav.continue')}</button></div>` : null}
       ${m.step === 'mismatch' ? html`<p class="callout callout--bad" role="alert">${t('def.mismatch', { tactic: U.blockNames(d.id) })}</p><div><button type="button" class="btn btn--gold btn--lg" data-autofocus onClick=${a.defenseConfirm}>${t('nav.continue')}</button></div>` : null}
       ${m.step === 'missed' ? html`<p class="callout" role="alert">${t('def.missed', { card: L(d.name), tactic: L(D.tactic[can].name) })}</p><div class="row">
           <button type="button" class="btn btn--cyan btn--lg" data-autofocus onClick=${function () { a.state.modal.step = 'ask'; a.defenseChoice(true); }}><${U.Icon} name="shield" />${t('def.block', { card: L(d.name) })}</button>
@@ -578,7 +578,7 @@
       var s = D.scammer[m.id];
       return html`<${U.Modal} title=${L(s.name)} kicker=${t('card.scammer')} kickerIcon="mask" id="insp-title" onClose=${a.closeModal}>
         <div class="detail"><img src=${U.asset('scammers/' + s.img + '.webp')} alt="" width="262" height="262" style="border-color:var(--pink)" />
-          <div class="stack-sm"><p class="quote">“${L(s.quote)}”</p><p class="eyebrow">${L(s.style)}</p><p>${t('deal.scammerHelp')}</p>
+          <div class="stack-sm"><div class="say-row"><p class="quote">“${L(s.quote)}”</p><${U.ReadAloud} text=${L(s.quote)} who=${m.id} what=${L(s.name)} compact=${true} /></div><p class="eyebrow">${L(s.style)}</p><p>${t('deal.scammerHelp')}</p>
             <${U.ChipList} ids=${s.tactics} size="lg" /><p class="callout"><strong>${t('g.realLife')}:</strong> ${L(s.real)}</p></div></div>
       <//>`;
     }

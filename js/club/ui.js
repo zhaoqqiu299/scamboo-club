@@ -334,48 +334,26 @@
     var touch = root.matchMedia && root.matchMedia('(pointer: coarse)').matches;
     return html`<p class="hint" role="status">${touch ? t('club.hintTouch') : t('club.hint')}</p>`;
   }
-  /* the home page: what the game is, the box itself, and the ways in (the club, the kit to print, the video) */
-  var HOME_CHIPS = ['moneyReward', 'urgency', 'authority', 'fear', 'secrecy', 'socialProof'];   // around the box, as on its lid
-  function LangPick(props) {
-    var a = A(), lang = a.settings().lang;
-    return html`<div class=${'seg-pill' + (props.cls ? ' ' + props.cls : '')} role="group" aria-label=${t('lang.switch')}>
-      <button type="button" lang="en" aria-pressed=${lang === 'en' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'en' }); }}>English</button>
-      <button type="button" lang="zh-Hans" aria-pressed=${lang === 'zh' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'zh' }); }}>中文</button>
-      <button type="button" lang="es" aria-pressed=${lang === 'es' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'es' }); }}>Español</button>
-    </div>`;
-  }
-  function KitButton(props) {
-    return html`<a class=${'btn btn--kit' + (props.lg ? ' btn--lg' : '')} href=${A().kitUrl()} download="Scamboo-Print-and-Play.pdf"><${U.Icon} name="download" />
-      <span class="btn--kit__txt"><span>${t('club.enter.kit')}</span><small>${t('club.print.meta')} · ${t('club.print.players')}</small></span></a>`;
-  }
   function Enter() {
     var a = A(), s = a.state;
-    return html`<div class="enter" role="dialog" aria-modal="true" aria-labelledby="enter-title" aria-describedby="enter-desc">
-      <${LangPick} cls="enter__lang" />
-      <div class="enter__home">
-        <div class="enter__art">
-          <span class="enter__rays" aria-hidden="true"></span>
-          ${HOME_CHIPS.map(function (id, i) { return html`<img class=${'enter__chip enter__chip--' + i} src=${chipSrc(id)} alt="" width="200" height="200" aria-hidden="true" />`; })}
-          <img class="enter__boximg" src=${U.asset('home/box.webp')} alt=${t('club.enter.boxAlt')} width="880" height="857" />
+    return html`<div class="enter" role="dialog" aria-modal="true" aria-labelledby="enter-title">
+      <div class="enter__box">
+        <${U.Logo} cls="enter__logo" />
+        <p class="eyebrow">${t('club.enter.kicker')}</p>
+        <h1 id="enter-title" class="neon-title">SCAMBOO<br />CLUB</h1>
+        <div class="enter__cast" aria-hidden="true">${D.SCAMMERS.map(function (x) { return html`<img src=${sc(x.id)} alt="" width="262" height="262" style=${'--c:' + a.NPC_COLORS[x.id]} />`; })}</div>
+        ${s.clubFailed ? html`<p class="callout">${t('club.enter.noGl')}</p>` : null}
+        <div class="enter__actions">
+          <button type="button" class="btn btn--gold btn--lg" data-autofocus onClick=${function () { a.enter(true); }}><${U.Icon} name="speaker" />${t('club.enter.go')}</button>
+          <button type="button" class="btn btn--lg" onClick=${function () { a.enter(false); }}>${t('club.enter.quiet')}</button>
         </div>
-        <div class="enter__text">
-          <p class="enter__tag">${t('club.enter.tag')}</p>
-          <h1 id="enter-title" class="neon-title">SCAMBOO<br />CLUB</h1>
-          <p id="enter-desc" class="enter__desc">${t('club.enter.desc')}</p>
-          <ul class="enter__facts" aria-label=${t('club.enter.facts')}>
-            <li><${U.Icon} name="users" />${t('club.enter.players')}</li>
-            <li><span class="enter__age" aria-hidden="true">13+</span>${t('club.enter.ages')}</li>
-            <li><${U.Icon} name="clock" />${t('club.enter.time')}</li>
-          </ul>
-          ${s.clubFailed ? html`<p class="callout">${t('club.enter.noGl')}</p>` : null}
-          <div class="enter__actions">
-            <button type="button" class="btn btn--gold btn--lg" data-autofocus onClick=${function () { a.enter(true); }}><${U.Icon} name="speaker" />${t('club.enter.go')}</button>
-            <button type="button" class="btn btn--lg" onClick=${function () { a.enter(false); }}>${t('club.enter.quiet')}</button>
-          </div>
-          <p class="enter__site">${t('club.enter.site')}</p>
-          <div class="enter__more"><${KitButton} lg=${true} /><${WatchGuide} cls="btn--cyan" /></div>
-          ${!s.clubReady && !s.clubFailed ? html`<p class="muted" role="status">${t('club.enter.loading')}</p>` : null}
+        <${WatchGuide} cls="btn--cyan" />
+        <div class="seg-pill" role="group" aria-label=${t('lang.switch')}>
+          <button type="button" lang="en" aria-pressed=${a.settings().lang === 'en' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'en' }); }}>English</button>
+          <button type="button" lang="zh-Hans" aria-pressed=${a.settings().lang === 'zh' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'zh' }); }}>中文</button>
+          <button type="button" lang="es" aria-pressed=${a.settings().lang === 'es' ? 'true' : 'false'} onClick=${function () { a.updateSettings({ lang: 'es' }); }}>Español</button>
         </div>
+        ${!s.clubReady && !s.clubFailed ? html`<p class="muted" role="status">${t('club.enter.loading')}</p>` : null}
       </div>
     </div>`;
   }
@@ -383,10 +361,7 @@
     var a = A(), sec = a.state.section || { id: 'why' };
     if (!a.state.section) a.state.section = sec;
     return html`<div class="plain"><div class="plain__inner">
-      <div class="plain__top"><${LangPick} /></div>
-      <div class="plain__hero"><img class="plain__box" src=${U.asset('home/box.webp')} alt=${t('club.enter.boxAlt')} width="880" height="857" />
-        <div class="stack-sm"><p class="eyebrow">${t('club.enter.tag')}</p><h1 style="font-size:var(--t-2xl)">${t('club.plain.title')}</h1><p class="lead">${t('club.enter.desc')}</p><p class="muted">${t('club.plain.lead')}</p>
-          <div class="row"><${KitButton} /><${WatchGuide} cls="btn--cyan" /></div></div></div>
+      <div class="stack-sm"><p class="eyebrow">${t('club.enter.kicker')}</p><h1 style="font-size:var(--t-2xl)">${t('club.plain.title')}</h1><p class="lead">${t('club.plain.lead')}</p><div><${WatchGuide} cls="btn--cyan" /></div></div>
       <nav class="plain__nav" aria-label=${t('club.menu')}>
         ${NAV.concat([['play', 'play']]).map(function (n) { return html`<button type="button" class=${'pill' + (n[0] === 'play' ? ' pill--play' : '')} aria-current=${sec.id === n[0] ? 'true' : null} onClick=${function () { if (n[0] === 'video') a.set({ modal: { type: 'video' } }); else a.openSection(n[0]); }}><${U.Icon} name=${n[1]} />${t('club.nav.' + n[0])}</button>`; })}
       </nav>
